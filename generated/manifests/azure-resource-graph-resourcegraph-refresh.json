@@ -5,10 +5,10 @@
       "receipt": {
         "bytes": 23221,
         "path": "specification/common-types/resource-management/v5/types.json",
-        "revision": "1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea",
+        "revision": "300510576539e8e8aa1e3e5c03bbf779539ce8da",
         "sha256": "66767620b8edfbc04093c76b78d168cc59822cd9da1e726d35a9d45b73e642c1",
         "source": "azure-resource-graph",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/common-types/resource-management/v5/types.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/300510576539e8e8aa1e3e5c03bbf779539ce8da/specification/common-types/resource-management/v5/types.json"
       },
       "status": "dependency"
     }
@@ -18,10 +18,10 @@
       "receipt": {
         "bytes": 18276,
         "path": "specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json",
-        "revision": "1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea",
+        "revision": "300510576539e8e8aa1e3e5c03bbf779539ce8da",
         "sha256": "b9cc4a440858bb51f10474cd36208dee324ddbddb8ce06fd31378efea5a6d111",
         "source": "azure-resource-graph",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/300510576539e8e8aa1e3e5c03bbf779539ce8da/specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json"
       },
       "status": "imported"
     }
@@ -33,11 +33,11 @@
         "blob_sha": "9de6392a2cc1f1cf8a2423d3c48ed63b1fd2e4a1",
         "bytes": 18276,
         "path": "specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/300510576539e8e8aa1e3e5c03bbf779539ce8da/specification/resourcegraph/resource-manager/Microsoft.ResourceGraph/ResourceGraph/stable/2024-04-01/resourcegraph.json"
       }
     ],
-    "revision": "1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea",
+    "revision": "300510576539e8e8aa1e3e5c03bbf779539ce8da",
     "source": "azure-resource-graph",
-    "tree_sha": "1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea"
+    "tree_sha": "300510576539e8e8aa1e3e5c03bbf779539ce8da"
   }
 }
