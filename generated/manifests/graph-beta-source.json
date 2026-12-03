@@ -1,8 +1,8 @@
 {
-  "bytes": 71740180,
+  "bytes": 72027619,
   "path": "openapi/beta/openapi.yaml",
-  "revision": "ecf8ae31295b715e4a624febde79d71112814d23",
-  "sha256": "906f72ba16b7351f0459397828082ebbaa0baa7e08a0c903a0b63f8a30eff67e",
+  "revision": "060cc9c14be4c609042c96681794009353d936a6",
+  "sha256": "340c21ab5b061a04d84149b393e8958fd74f8cf357b9c10f512440808bab692b",
   "source": "graph",
-  "upstream": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/ecf8ae31295b715e4a624febde79d71112814d23/openapi/beta/openapi.yaml"
+  "upstream": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/060cc9c14be4c609042c96681794009353d936a6/openapi/beta/openapi.yaml"
 }

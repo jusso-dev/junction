@@ -512,9 +512,9 @@
     },
     {
       "receipt": {
-        "bytes": 16313,
+        "bytes": 63267,
         "path": "api/get-assessment-software-inventory",
-        "sha256": "9cff88f122cad4b7600daf4e7ef822fb1d879d780797b66e9c0f105c1dd30444",
+        "sha256": "2f8d770d799135ece59c0d75af7fd3435bb13bb146f03099347e09b9efbf62ad",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-inventory"
       },
