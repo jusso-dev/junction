@@ -1,11 +1,11 @@
 {
   "beta": 0,
   "deprecated": 0,
-  "operations": 98,
+  "operations": 100,
   "preview": 0,
   "products": 1,
   "retired": 0,
   "services": 1,
-  "stable": 98,
-  "versions": 98
+  "stable": 100,
+  "versions": 100
 }

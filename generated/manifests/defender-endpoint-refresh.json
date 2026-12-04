@@ -2,9 +2,9 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 9328,
+        "bytes": 7712,
         "path": "api/add-a-new-scan-definition",
-        "sha256": "5ef0c7da371fda5a9bf2fa558d3c034fc5e8ba8cb5350c032bbb6b9862498197",
+        "sha256": "844c0bcdb17673d2b68d5fb4882573015057058d22e6f93969115340549998ba",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/add-a-new-scan-definition"
       },
@@ -12,9 +12,9 @@
     },
     {
       "receipt": {
-        "bytes": 4282,
+        "bytes": 2662,
         "path": "api/add-or-remove-machine-tags",
-        "sha256": "53d71762b821d450450122730d0fdadcfc38e920ff3bd7a803b45a24df3a3351",
+        "sha256": "157bb778769b60ae0e64f45935b8cb987055f3a7e12dfd1117bf798a09cc5afa",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/add-or-remove-machine-tags"
       },
@@ -22,9 +22,9 @@
     },
     {
       "receipt": {
-        "bytes": 5025,
+        "bytes": 3369,
         "path": "api/add-or-remove-multiple-machine-tags",
-        "sha256": "96b83ad27da868bf9cd2c5abaa91c758dc8f47fbc77f8ef9f25dd80e749b92e6",
+        "sha256": "1d848bd360f450b24f4c6bd336271ee2c4d093e3cce9e24a80a8e049f7ba1ca2",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/add-or-remove-multiple-machine-tags"
       },
@@ -32,9 +32,9 @@
     },
     {
       "receipt": {
-        "bytes": 11680,
+        "bytes": 11665,
         "path": "api/alerts",
-        "sha256": "b9d755f0a1558491a88ba29f6accebc6aacbc9b65450d302258a34e2f1275a6b",
+        "sha256": "73ac9624d4948bc0a26abe168a666a6ab77d94f62199066f8d314f474623c109",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/alerts"
       },
@@ -42,9 +42,9 @@
     },
     {
       "receipt": {
-        "bytes": 4580,
+        "bytes": 2816,
         "path": "api/api-explorer",
-        "sha256": "440615ad337a9499a7d8a7129406227d539497dca49c2a313d1a47f52522de65",
+        "sha256": "2b529d639f221f90a1676d9212ff9b141702aaaf372b22d870be7820c1fca48c",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/api-explorer"
       },
@@ -52,9 +52,9 @@
     },
     {
       "receipt": {
-        "bytes": 10738,
+        "bytes": 8721,
         "path": "api/api-hello-world",
-        "sha256": "842398403d1cc66a9ef563c676c94703492fe0a3a8c41f1e586bc1da633023b1",
+        "sha256": "27f88337c5f88f226c9b31ec67920e3e0a5da0e20ea65185216bb326786817c8",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/api-hello-world"
       },
@@ -62,9 +62,9 @@
     },
     {
       "receipt": {
-        "bytes": 7894,
+        "bytes": 6077,
         "path": "api/api-power-bi",
-        "sha256": "8af68ef6a844b23e0458b84afa3cbd6c5c5969e88e110baafd79bfe2c8fd99a0",
+        "sha256": "a3dcc41bfdab2f8f513fd98dad39a8f2bfe63d366b5506bb2ea10638b768532d",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/api-power-bi"
       },
@@ -72,9 +72,9 @@
     },
     {
       "receipt": {
-        "bytes": 4102,
+        "bytes": 2518,
         "path": "api/api-release-notes",
-        "sha256": "68a52a9a0499467e4987cdb0470f1e168e760ca2f5a05f438bae47620ec99101",
+        "sha256": "37ac4f31c4c0dc565022e30dacafae7083c54765007e70908029d963b2469efd",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/api-release-notes"
       },
@@ -82,9 +82,9 @@
     },
     {
       "receipt": {
-        "bytes": 3928,
+        "bytes": 2102,
         "path": "api/batch-delete-ti-indicators",
-        "sha256": "9869bfb60a9c2d01780ddfcb78980d1efef600f9b96650a6cf07222975148a61",
+        "sha256": "d8bf5e8e0fed60db3159cf6dbd8516e83b15fa3f7e4b73a5b9bbb182348b780e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/batch-delete-ti-indicators"
       },
@@ -92,9 +92,9 @@
     },
     {
       "receipt": {
-        "bytes": 6507,
+        "bytes": 4729,
         "path": "api/batch-update-alerts",
-        "sha256": "2999658d16480bdee3dfe83b1abc20508dab7fac1dad2adbb1c679a9ab454aa7",
+        "sha256": "13326f31f1658923be57949736d55318a0604fce8ca701124a4b536c9753798c",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/batch-update-alerts"
       },
@@ -102,9 +102,9 @@
     },
     {
       "receipt": {
-        "bytes": 4300,
+        "bytes": 2700,
         "path": "api/cancel-machine-action",
-        "sha256": "f85fa0cac4a12e5454929bdab8c5932738a9bfa69b8f122c529e157880d69466",
+        "sha256": "7f52f17be247dfb76f3c3e3daaf519b7b5bdf9fda05e2448fd3aa679abc3d637",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/cancel-machine-action"
       },
@@ -112,9 +112,9 @@
     },
     {
       "receipt": {
-        "bytes": 4091,
+        "bytes": 2459,
         "path": "api/collect-investigation-package",
-        "sha256": "7ac1e6f1867acfe279b0ae6b506217decac006ef1903e837dd15bebdced09075",
+        "sha256": "25b4857beef633827d0839c3a11fcd4e7d04c976555ef5879a9384bd870a63cf",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/collect-investigation-package"
       },
@@ -122,9 +122,9 @@
     },
     {
       "receipt": {
-        "bytes": 6690,
+        "bytes": 4936,
         "path": "api/common-errors",
-        "sha256": "c77bf0093ab3aa4b33b025ce9d83bf1998b12e159746dd7f653c0cf461e61f14",
+        "sha256": "d028e1781536d1215c3e905509677256dc885049c15399aa7fcfe9f77098bc2e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/common-errors"
       },
@@ -132,9 +132,9 @@
     },
     {
       "receipt": {
-        "bytes": 5759,
+        "bytes": 4143,
         "path": "api/create-alert-by-reference",
-        "sha256": "b692367e02df2f67a5af4f598f20fc85a796b09a53a1e3c8b7040cab3cbdaf47",
+        "sha256": "4a593b1cce1cdb90c26272b0a7d5ace73e920b3f21e7b93a279ac0586dec7376",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/create-alert-by-reference"
       },
@@ -142,9 +142,9 @@
     },
     {
       "receipt": {
-        "bytes": 3615,
+        "bytes": 2043,
         "path": "api/delete-library",
-        "sha256": "b198423c370eb92f3ac58ed96657ddc18d9956a8c243fa1d67e0a0430e2b9c30",
+        "sha256": "a801478045e5086cfe7fbbb804da478c824341501336b70edf9b977561407905",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/delete-library"
       },
@@ -152,9 +152,9 @@
     },
     {
       "receipt": {
-        "bytes": 3131,
+        "bytes": 1515,
         "path": "api/delete-ti-indicator-by-id",
-        "sha256": "596e652a14917cd7c22052ea652f518ba498e2ef355ad35ca35658b322bd36ed",
+        "sha256": "90978013c59a17ef3a72729562c4821372567ee2f0e665c37667682cb1897d24",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/delete-ti-indicator-by-id"
       },
@@ -162,9 +162,9 @@
     },
     {
       "receipt": {
-        "bytes": 11391,
+        "bytes": 11376,
         "path": "api/device-health-api-methods-properties",
-        "sha256": "a4dc0acde0b951659ea0c59c29010c340eb8905d032c3f8a5122d7e7300c8d7e",
+        "sha256": "fac3c526966e2cee27e04437a0938c60bee00b83b3b0486db2d56b690a8cb280",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/device-health-api-methods-properties"
       },
@@ -172,9 +172,9 @@
     },
     {
       "receipt": {
-        "bytes": 14508,
+        "bytes": 12411,
         "path": "api/device-health-export-antivirus-health-report-api",
-        "sha256": "cf6e7c914f84255cc49c164b959364e9309aeea6e606344a8364be3378cc04c9",
+        "sha256": "90d8b41077fdf34ae867b1649492f81470a9f33ab0efc16ea383b495e6649841",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/device-health-export-antivirus-health-report-api"
       },
@@ -182,9 +182,9 @@
     },
     {
       "receipt": {
-        "bytes": 8594,
+        "bytes": 6571,
         "path": "api/download-assessment-export-files",
-        "sha256": "53388edc0f040200c72cfdfd3fb940a7d5ee44433458f388d7fcd5510041d95a",
+        "sha256": "12faa7ba5c43c715e9906a430533f1f52c7151d2aad4b4be24f723aff53c561f",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/download-assessment-export-files"
       },
@@ -192,9 +192,9 @@
     },
     {
       "receipt": {
-        "bytes": 26498,
+        "bytes": 24443,
         "path": "api/export-assessment-server-side-filtering",
-        "sha256": "81dd6fdf6bfbf0c31acd5f5bc3dd91dfe32444c6e8165b9fbf8fcae2e28903b9",
+        "sha256": "4a0ab28a7e0ee6250e48f23e641a1702baf2fbf64dbcfe7b5a6713c2fc62e8cd",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/export-assessment-server-side-filtering"
       },
@@ -202,9 +202,9 @@
     },
     {
       "receipt": {
-        "bytes": 12312,
+        "bytes": 10252,
         "path": "api/export-certificate-inventory-assessment",
-        "sha256": "d6434ece137e90e33492393448594166bced9eac5e0edf5bdf1fc6ec01cbe384",
+        "sha256": "f40850f5c0131c51a2e585e837a4db4810526e519d2dff5929e269f5e0cdb03c",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/export-certificate-inventory-assessment"
       },
@@ -212,9 +212,9 @@
     },
     {
       "receipt": {
-        "bytes": 11477,
+        "bytes": 9433,
         "path": "api/export-security-baseline-assessment",
-        "sha256": "8bc122052ea99c68276952b6ad5fcab5c582fb486f8af3f869df6c16b4dee77d",
+        "sha256": "cf3731e2d0434c16bc6a76e1d22fe50d80490fdf6aa3172f91a327e2818d86a0",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/export-security-baseline-assessment"
       },
@@ -222,9 +222,9 @@
     },
     {
       "receipt": {
-        "bytes": 14958,
+        "bytes": 12907,
         "path": "api/exposed-apis-create-app-nativeapp",
-        "sha256": "3db86ea588f1d84bf1d855f23dde71eeeb148d937e2abca0c8bfc934ba5147eb",
+        "sha256": "ab6619c0ff72833132b051d6f9e43b867b60233bec72a28a82915c1edf5eff6e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-create-app-nativeapp"
       },
@@ -232,9 +232,9 @@
     },
     {
       "receipt": {
-        "bytes": 14380,
+        "bytes": 12515,
         "path": "api/exposed-apis-create-app-partners",
-        "sha256": "8ed1cd895dc6fb94f5e850144c5e9223be67c9c3c1154a9383d80fb6a62ae364",
+        "sha256": "0cbb4cf5aafa3c06a6bfbbb1c99833c9e4e90ca990bb1e5d43ee3891debf14fb",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-create-app-partners"
       },
@@ -242,9 +242,9 @@
     },
     {
       "receipt": {
-        "bytes": 11066,
+        "bytes": 9004,
         "path": "api/exposed-apis-create-app-webapp",
-        "sha256": "0c475e00b685065175ff2b03a567c67356245e0d0c9fd7e08638242ceca7c448",
+        "sha256": "9a0e91271832531e478f447f33cff8c8a11887b3d1f5450eb4328cdd6007e468",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-create-app-webapp"
       },
@@ -252,9 +252,9 @@
     },
     {
       "receipt": {
-        "bytes": 6898,
+        "bytes": 5026,
         "path": "api/exposed-apis-full-sample-powershell",
-        "sha256": "07ee79ffd8d74930429135082e7e7a86c0f4694308d45108dc81a9939418c8ac",
+        "sha256": "b9a30dbc47e7e976875fadabd9527c63b5937f8b7fcee4b683c2dfbac495daa6",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-full-sample-powershell"
       },
@@ -262,9 +262,9 @@
     },
     {
       "receipt": {
-        "bytes": 3557,
+        "bytes": 1959,
         "path": "api/exposed-apis-list",
-        "sha256": "0c1814f50c0ba04f34dbb2da2db06ceedb99a43e481fc9ef349a984f803f2871",
+        "sha256": "0254585b9c96af015132e1073dbdef3eae71842ec09e5d1ba1253f735c833511",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-list"
       },
@@ -272,9 +272,9 @@
     },
     {
       "receipt": {
-        "bytes": 20581,
+        "bytes": 20566,
         "path": "api/exposed-apis-odata-samples",
-        "sha256": "f9317aa83af06506887d0879bbdbd9233a4990f30469f4a0f2e7d598ea182e24",
+        "sha256": "fe4315c1c8e1893ad9a0fba6c934a8e84a68e32d6d9521fed4a90c9d2ca06ae9",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/exposed-apis-odata-samples"
       },
@@ -282,9 +282,9 @@
     },
     {
       "receipt": {
-        "bytes": 10119,
+        "bytes": 8104,
         "path": "api/fetch-alerts-mssp",
-        "sha256": "db4dcf770f376f88805bac6e33d9ceb16508eb009a1f7b21b1f48e1a7ab777c4",
+        "sha256": "35e5bb6fdecbc7da26f3dd14c1453d4e4f07bcbef464b0a2d8427b4a902243de",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/fetch-alerts-mssp"
       },
@@ -292,9 +292,9 @@
     },
     {
       "receipt": {
-        "bytes": 3813,
+        "bytes": 2277,
         "path": "api/files",
-        "sha256": "dfce1383eeb2fbc448b8fd69d6927a9890fc878edff6ba48ab07ea8ebc937b98",
+        "sha256": "e2a97b9078f771354c1b73dc9e9924ce4afd6c37edbdaea5d61de0c5db882bfb",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/files"
       },
@@ -302,9 +302,9 @@
     },
     {
       "receipt": {
-        "bytes": 3702,
+        "bytes": 2094,
         "path": "api/find-machine-info-by-ip",
-        "sha256": "7c27292c383c1cf57a63dac0fde7ba071051575d514d3bdac9f4d3b350502499",
+        "sha256": "677a5b24658f1daebb0de17a81f2fd5e09777c56ca79cf78954a3aa19eb119e7",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/find-machine-info-by-ip"
       },
@@ -312,9 +312,9 @@
     },
     {
       "receipt": {
-        "bytes": 4176,
+        "bytes": 2398,
         "path": "api/find-machines-by-ip",
-        "sha256": "22b3174f093de14c0d6daf9ee42413bd6d390cfe80423c9f3468fe280ad96ba5",
+        "sha256": "b4d6fc7af3ac750fbe6d32cb08841a6752263c657c8e2cdcc26ebf1e7a7e3c04",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/find-machines-by-ip"
       },
@@ -322,9 +322,9 @@
     },
     {
       "receipt": {
-        "bytes": 4236,
+        "bytes": 2454,
         "path": "api/find-machines-by-tag",
-        "sha256": "97f42ef1a796a7f6a6f71d0b16041958f2d0451fcd0e180f72ea4e565c9861e7",
+        "sha256": "fa185719a7a5b02de4b93ba723a7108d918a4253b0af16d73ce4ad6cf012de44",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/find-machines-by-tag"
       },
@@ -332,9 +332,9 @@
     },
     {
       "receipt": {
-        "bytes": 4327,
+        "bytes": 2674,
         "path": "api/get-agent-details",
-        "sha256": "eaeed2b3dce8ee159bf7bc017704465387ae29442ba2847f339500c1115c8bdf",
+        "sha256": "376b759c5aa70b4b8a540ccbdc754d555781d08661f3439674076f195539eb46",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-agent-details"
       },
@@ -342,9 +342,9 @@
     },
     {
       "receipt": {
-        "bytes": 3555,
+        "bytes": 1959,
         "path": "api/get-alert-info-by-id",
-        "sha256": "9b1546df505dc3dc9779e470f0d853e1dee85dbeae14abf159ed09d3cdf2e084",
+        "sha256": "a60bc05afae2a25206a5cd77830d4fca2441ee5f4a3ac7a4f5ba42dffd2de0fb",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-info-by-id"
       },
@@ -352,9 +352,9 @@
     },
     {
       "receipt": {
-        "bytes": 3967,
+        "bytes": 2335,
         "path": "api/get-alert-related-domain-info",
-        "sha256": "632c043846622abad865f90594695e7ed4785b46442bec0a5534a4f290d5d424",
+        "sha256": "c896109a3f724d8200317857d7144738069d591229edf69f8778ac1259156064",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-related-domain-info"
       },
@@ -362,9 +362,9 @@
     },
     {
       "receipt": {
-        "bytes": 4791,
+        "bytes": 3163,
         "path": "api/get-alert-related-files-info",
-        "sha256": "4ee801e5cb9db037e15134a0fbf8ad26c7fa0ab08d8a5be229ac8b97479ae55a",
+        "sha256": "bad3ea97da835bd5ea3f7659fe9e76768163d37fa86cbf1c511a0bd242fcc04e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-related-files-info"
       },
@@ -372,9 +372,9 @@
     },
     {
       "receipt": {
-        "bytes": 4003,
+        "bytes": 2387,
         "path": "api/get-alert-related-ip-info",
-        "sha256": "01f8f6443d8cb99649a0174660ec2488b88a4f022811da808d75deedbb1f1d9c",
+        "sha256": "a40baba5f1c000582b2dd8b12f9f57dfe3aa8675bf41eb669a10f8d4601e16cf",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-related-ip-info"
       },
@@ -382,9 +382,9 @@
     },
     {
       "receipt": {
-        "bytes": 5020,
+        "bytes": 3384,
         "path": "api/get-alert-related-machine-info",
-        "sha256": "28bf9d29330a288d3df83198984bbb6ff2bf1a51e7c605463b908a33b8723f6c",
+        "sha256": "d38011d4c905d7468db816a46c3066346a7227824d8bff86b9a6d515a3aced3f",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-related-machine-info"
       },
@@ -392,9 +392,9 @@
     },
     {
       "receipt": {
-        "bytes": 4426,
+        "bytes": 2802,
         "path": "api/get-alert-related-user-info",
-        "sha256": "76ff1cfe3cd6b636b804db6bda5d2e3420a66ee053ba6e53a71c302a4725ba8c",
+        "sha256": "5bc7171f0a2e086c6fc79a03cf149f1c8d67665385f44faca18fc9af121f4c0e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alert-related-user-info"
       },
@@ -402,9 +402,9 @@
     },
     {
       "receipt": {
-        "bytes": 13290,
+        "bytes": 13275,
         "path": "api/get-alerts",
-        "sha256": "e2a79b97191910d5b1d493117612d4e6e2e78901d28d9b0e3f76c64cd47381af",
+        "sha256": "be4deccdee34abff02115c9c3951f57ba9982e68e7db5d0026a813dd035cfa2b",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-alerts"
       },
@@ -412,9 +412,9 @@
     },
     {
       "receipt": {
-        "bytes": 5328,
+        "bytes": 3720,
         "path": "api/get-all-recommendations",
-        "sha256": "d85848c7096f22389c5e585e50dd8b12834c07a1e32c871842fb2d7bf41cd7d3",
+        "sha256": "c8f84d7a3e440a117ec9f3043a1e85c1198244ddcb20073ad62b547ac2b89351",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-recommendations"
       },
@@ -422,9 +422,9 @@
     },
     {
       "receipt": {
-        "bytes": 4846,
+        "bytes": 3254,
         "path": "api/get-all-scan-agents",
-        "sha256": "2acaf28f52416f514fadb28d34d5e7f68ba4ce9a5afb609a03e4116cb5af5334",
+        "sha256": "94d4863e2f178bb9817f75296a9760755ad2fb589789728c8987358dc0be3272",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-scan-agents"
       },
@@ -432,9 +432,9 @@
     },
     {
       "receipt": {
-        "bytes": 5226,
+        "bytes": 3614,
         "path": "api/get-all-scan-definitions",
-        "sha256": "88a6666bcce3f74666757733951d8487110d5f284791c32b21fb29a1c51ce481",
+        "sha256": "0b538ab2aa5fa09fcd1eaddf88d090ed56c743c0bd9c3c7628d8e0795e9b8593",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-scan-definitions"
       },
@@ -442,9 +442,9 @@
     },
     {
       "receipt": {
-        "bytes": 5260,
+        "bytes": 3652,
         "path": "api/get-all-vulnerabilities",
-        "sha256": "4554e892a637256b1cb10f4f35af939ba104e3b2a83b4ce62bcdc936cb5ae3f3",
+        "sha256": "fd49d9ba8960c133269d57293379db183f9e028cd9fc5eab404d797d4b707fc4",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities"
       },
@@ -452,9 +452,9 @@
     },
     {
       "receipt": {
-        "bytes": 5214,
+        "bytes": 5199,
         "path": "api/get-all-vulnerabilities-by-machines",
-        "sha256": "a286f631fa1225c11dc92da7424280d3cb495c3d93654bd88edb0e14d55ea8b2",
+        "sha256": "a6657408877f13f1bbb3e3e6bf41e80901c391920b54a3cc6a5ecca0eb9090c2",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines"
       },
@@ -462,9 +462,9 @@
     },
     {
       "receipt": {
-        "bytes": 12185,
+        "bytes": 10351,
         "path": "api/get-assessment-browser-extensions",
-        "sha256": "11e4388db02f04b508c2c72fa565ba4815dcec307a3222c1b742a824acbd982b",
+        "sha256": "0f5a5f4793ed3c0b279738d06ac35373ff8894e411790788f53db9c69670dfa1",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-browser-extensions"
       },
@@ -472,9 +472,9 @@
     },
     {
       "receipt": {
-        "bytes": 7060,
+        "bytes": 5214,
         "path": "api/get-assessment-information-gathering",
-        "sha256": "dda63c4bcda9cac6b6354baf515b06d74cefea46307b38f59b00153e5722f455",
+        "sha256": "aa31ff903577c10f7858023ad81cba3154bd49686fabf39e3e1c7ffe1edbef43",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-information-gathering"
       },
@@ -482,9 +482,9 @@
     },
     {
       "receipt": {
-        "bytes": 24104,
+        "bytes": 22083,
         "path": "api/get-assessment-methods-properties",
-        "sha256": "38a85f97864911ee75f52647080756570b758dab0543e87c98b5f6a20e320ac7",
+        "sha256": "4941e335a82642abe3f5d032e2627512c372358b30938f0508a90870924627b8",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-methods-properties"
       },
@@ -492,9 +492,9 @@
     },
     {
       "receipt": {
-        "bytes": 14515,
+        "bytes": 12648,
         "path": "api/get-assessment-non-cpe-software-inventory",
-        "sha256": "b7b162a48637308554ad7c38bffe803ad2f13ae612285fd33c92134580708ca2",
+        "sha256": "49d47e3418871fd54d4692dcfcb2ea9ddfc7b149c49abfb566f23452bb7bda78",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-non-cpe-software-inventory"
       },
@@ -502,9 +502,9 @@
     },
     {
       "receipt": {
-        "bytes": 15687,
+        "bytes": 15672,
         "path": "api/get-assessment-secure-config",
-        "sha256": "ee6cc45fcc8c50dfe0c330652469e3cf1a3bfa372ad3d1ed656b909f327fca15",
+        "sha256": "8a3d003bd4208d0f23925091224f798619c9d8e733724e98d34d32940cbe9ab7",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-secure-config"
       },
@@ -512,9 +512,9 @@
     },
     {
       "receipt": {
-        "bytes": 63267,
+        "bytes": 16298,
         "path": "api/get-assessment-software-inventory",
-        "sha256": "2f8d770d799135ece59c0d75af7fd3435bb13bb146f03099347e09b9efbf62ad",
+        "sha256": "115f359dc778cf799b2542e582af958b45d37782b42974b7f2eba1a38486f1d7",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-inventory"
       },
@@ -522,9 +522,9 @@
     },
     {
       "receipt": {
-        "bytes": 37878,
+        "bytes": 35817,
         "path": "api/get-assessment-software-vulnerabilities",
-        "sha256": "709de61f0d1c2f0d25d3519b4940979c6f3e2c0386f58ecddec444aae35c714a",
+        "sha256": "9cf8b5591860bbb16b35275e5a8eecb56d313ee0f1a1d138b4aee881a02480b8",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-vulnerabilities"
       },
@@ -532,9 +532,9 @@
     },
     {
       "receipt": {
-        "bytes": 5556,
+        "bytes": 3706,
         "path": "api/get-authenticated-scan-properties",
-        "sha256": "156d382346d55cefeb40d365847c2b476914ccd026be0e79d9c0decb1c45dad5",
+        "sha256": "159a878963b49dc61e84e152e2c112aa165786fb0bb4a030597ed1a40370cc98",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-authenticated-scan-properties"
       },
@@ -542,9 +542,9 @@
     },
     {
       "receipt": {
-        "bytes": 5498,
+        "bytes": 3830,
         "path": "api/get-browser-extensions-permission-info",
-        "sha256": "bbf1d2abe8fbcb90264c88e1b2202b9fb7aa45f8207a677d38eb9032389f5774",
+        "sha256": "0b376a61006c91187ad6c15687ca4ebee2ce94adf9ebf6fbddff8eb7dd0b7ef9",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-browser-extensions-permission-info"
       },
@@ -552,9 +552,9 @@
     },
     {
       "receipt": {
-        "bytes": 3692,
+        "bytes": 1898,
         "path": "api/get-device-secure-score",
-        "sha256": "8657ea2f028818ae6802a672063953675c75829422f00798bb3d9ee1e16fb381",
+        "sha256": "69c8335caa9a6f66d97fad5c1ec012ca35b25d2a75ecccbd1ad2936593b5b1ea",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-device-secure-score"
       },
@@ -562,9 +562,9 @@
     },
     {
       "receipt": {
-        "bytes": 4386,
+        "bytes": 2750,
         "path": "api/get-discovered-vulnerabilities",
-        "sha256": "f1e607a309858f8bdbfa3991d1a48a02b93215c6e7237c57d3d0fdac2352742e",
+        "sha256": "13a9f0cb26764992c510a181d87b9e569c8271721f0d573b755690bb16d375d9",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-discovered-vulnerabilities"
       },
@@ -572,9 +572,9 @@
     },
     {
       "receipt": {
-        "bytes": 3733,
+        "bytes": 2117,
         "path": "api/get-domain-related-alerts",
-        "sha256": "75bfcc0409a6238dccedb51246fc856d1dd401c2ada03d4f7ed6f1287515cdea",
+        "sha256": "832946700a8ebc9f86aef1155f163015b3777f1de5867a073f2c8c5589b8906d",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-domain-related-alerts"
       },
@@ -582,9 +582,9 @@
     },
     {
       "receipt": {
-        "bytes": 3911,
+        "bytes": 2287,
         "path": "api/get-domain-related-machines",
-        "sha256": "57f691d141a93e0f6fd57f1debe9c53930a60715f5d92fc09c4c5aef45aa7317",
+        "sha256": "abc08ad75f901e6d71754b7081d61f9d3ef28d30bfdddca3bc08f840fcf71f2b",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-domain-related-machines"
       },
@@ -592,9 +592,9 @@
     },
     {
       "receipt": {
-        "bytes": 4023,
+        "bytes": 2423,
         "path": "api/get-domain-statistics",
-        "sha256": "9aa75a06c5db0d21fb265b44dd9590b040c6d32e5842f3759be7795729783e43",
+        "sha256": "709d9379cab96657a2efd93f088802f71c340509e276e1293f273cecba10b4d8",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-domain-statistics"
       },
@@ -602,9 +602,9 @@
     },
     {
       "receipt": {
-        "bytes": 3465,
+        "bytes": 1877,
         "path": "api/get-exposure-score",
-        "sha256": "50cf4e8772ad4cf2b55ed2a85bab8197d3652b4cc5504c418d0e437185f26481",
+        "sha256": "9b667155589a8e5e0ad630987e473b81e38cfa05f8a4f4f1cae81f76fbcbb85a",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-exposure-score"
       },
@@ -612,9 +612,9 @@
     },
     {
       "receipt": {
-        "bytes": 4365,
+        "bytes": 2769,
         "path": "api/get-file-information",
-        "sha256": "12b14fdd0c58ed7a54c3c8f4bf916e9628c7cbe360302a4bdbc029d8eafb2ab1",
+        "sha256": "169d11cec320b6133b9fb2fe11f19233d8f0124559a28d9c3729999e5993d6ce",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-file-information"
       },
@@ -622,9 +622,9 @@
     },
     {
       "receipt": {
-        "bytes": 3750,
+        "bytes": 2142,
         "path": "api/get-file-related-alerts",
-        "sha256": "96a87da9b4f670e3ae83988619c9b507bf6476a2895e2da479d4ebf9f5ed2300",
+        "sha256": "1dd246444998459878d8454bb3a88a70ba57fb12baad20861d94f9e584407b9a",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-file-related-alerts"
       },
@@ -632,9 +632,9 @@
     },
     {
       "receipt": {
-        "bytes": 3798,
+        "bytes": 2182,
         "path": "api/get-file-related-machines",
-        "sha256": "31b22e6a6a454601a7800d731ff56cd4cd903d2dee2baf63bfb5ac10d1847ecc",
+        "sha256": "26587a27f4c41a6c4aaa360c6c6f76a8dcf94f86f12786f29c26fc6958990c4e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-file-related-machines"
       },
@@ -642,9 +642,9 @@
     },
     {
       "receipt": {
-        "bytes": 4262,
+        "bytes": 2670,
         "path": "api/get-file-statistics",
-        "sha256": "09e495fefde903d6e76f773c7fbbc75a6a626e3c6f42873d803f5d623c8edb90",
+        "sha256": "b7cb1e59662e08a3b574f1443b81a072c47e434ce8e1fbe7acfa49fd2ff70d23",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-file-statistics"
       },
@@ -652,9 +652,9 @@
     },
     {
       "receipt": {
-        "bytes": 3821,
+        "bytes": 3806,
         "path": "api/get-installed-software",
-        "sha256": "c4d2d3f494b78b0315a9d291ad2b7ec89f105fee3389f6ca7b249d4f70a58019",
+        "sha256": "2ae1eb2dbc93465ad66cbc4ac3956cd9392c8157882cadbf1321aae4249a0511",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-installed-software"
       },
@@ -662,9 +662,9 @@
     },
     {
       "receipt": {
-        "bytes": 4483,
+        "bytes": 2855,
         "path": "api/get-investigation-collection",
-        "sha256": "2677e2493bf671071c8cd6145496b32631b1982013d61e22a9b611725fb41d50",
+        "sha256": "eb0b3fc9860b259f7ac27fa66c2b808009692b31a7d6912d9e8574e6f3f0c1c6",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-investigation-collection"
       },
@@ -672,9 +672,9 @@
     },
     {
       "receipt": {
-        "bytes": 3311,
+        "bytes": 1699,
         "path": "api/get-investigation-object",
-        "sha256": "16df5c2b3a95525b3c468e54708bf369238226c480d4ffa8a17b01ea6fed087e",
+        "sha256": "40dcb6322d41868faf78830dcb619c55dafc50a5c3751b795c48f35e5e7f4e0b",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-investigation-object"
       },
@@ -682,9 +682,9 @@
     },
     {
       "receipt": {
-        "bytes": 3799,
+        "bytes": 2199,
         "path": "api/get-ip-related-alerts",
-        "sha256": "fd51cd2e23154b65704723539276a85f4351f60d32fee9fcfe28be70f60dc011",
+        "sha256": "1c2fdd5c55be1e38b37f569e60d0bfa51463f5927b16496a0fac32aff027d3cb",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-ip-related-alerts"
       },
@@ -692,9 +692,9 @@
     },
     {
       "receipt": {
-        "bytes": 4344,
+        "bytes": 2760,
         "path": "api/get-ip-statistics",
-        "sha256": "e9ad9af37ad8dada523bb04a6f5acbe61a50f8a81820f14366b9a5d02e9e01ac",
+        "sha256": "5a77886a844e0cd9b86ee6f0c5ee0c75e4a89fbaf53b7c3149c5fd57c9cb5c04",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-ip-statistics"
       },
@@ -702,9 +702,9 @@
     },
     {
       "receipt": {
-        "bytes": 6927,
+        "bytes": 4927,
         "path": "api/get-live-response-result",
-        "sha256": "7fce5947a034a6661443a1eae13260f6eaa74027458c27ecd926e7d5b6253f6d",
+        "sha256": "cc97f8e5394c352223206b6fa82016ac41ea06d5ba28c3c2068e6b8a3222d37a",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-live-response-result"
       },
@@ -712,9 +712,9 @@
     },
     {
       "receipt": {
-        "bytes": 4647,
+        "bytes": 3063,
         "path": "api/get-machine-by-id",
-        "sha256": "ec83e5f40107641f2c873eb28fc4d40f6ef5e089d48f6ec8c17272d33cc18e5f",
+        "sha256": "40998ee713577b3a14c17652900e869285fdfdd3356e9ca358a238a63b3060ca",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machine-by-id"
       },
@@ -722,9 +722,9 @@
     },
     {
       "receipt": {
-        "bytes": 3915,
+        "bytes": 2271,
         "path": "api/get-machine-group-exposure-score",
-        "sha256": "6c46d3e7d9a8b2971813ed234ef327094dc9d3c18fd83fd33c302db8c85e72ca",
+        "sha256": "331f07cc3303d212672e7b11a9ecf4b223eced374ed656eca435afe8838900c0",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machine-group-exposure-score"
       },
@@ -732,9 +732,9 @@
     },
     {
       "receipt": {
-        "bytes": 4352,
+        "bytes": 2740,
         "path": "api/get-machine-log-on-users",
-        "sha256": "e44fb97713da40dc53b6a94455c8d8145bbe1362de9ab7bf1b89b6f60689ae80",
+        "sha256": "c8fab05aed7bc6da4c4bbe7d60102215d472d380e40bbe29a54b606f53376dec",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machine-log-on-users"
       },
@@ -742,9 +742,9 @@
     },
     {
       "receipt": {
-        "bytes": 3470,
+        "bytes": 1850,
         "path": "api/get-machine-related-alerts",
-        "sha256": "e98b8b8d09ad47d480fa04213da99c18ca4458b89086f9bd385edac270db0884",
+        "sha256": "a8f3bd6a18b02ec78fe5cff56157574177c01d31b44b8564de45fef106acd9f3",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machine-related-alerts"
       },
@@ -752,9 +752,9 @@
     },
     {
       "receipt": {
-        "bytes": 4295,
+        "bytes": 2683,
         "path": "api/get-machineaction-object",
-        "sha256": "1e868ea8018acf2d0af2fd265d9dcb01007c69fadcfc903e49b9f10da96be93f",
+        "sha256": "5da4e67a2e949ee295b9a0470fc17859ddaeb80dcafc00bbdb3fe9602c0f15f9",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machineaction-object"
       },
@@ -762,9 +762,9 @@
     },
     {
       "receipt": {
-        "bytes": 7882,
+        "bytes": 6250,
         "path": "api/get-machineactions-collection",
-        "sha256": "627b3fa2dbbe600fe51b16b8caa5b646f46d8d17e337108db759de4364d6349f",
+        "sha256": "1a18b21b947c446edd330aa63499e8b923a6b47b0e21eb6d62f4c6989ca52a6d",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machineactions-collection"
       },
@@ -772,9 +772,9 @@
     },
     {
       "receipt": {
-        "bytes": 5483,
+        "bytes": 5468,
         "path": "api/get-machines",
-        "sha256": "7cfebc2b8b227596ba67bfee3c4c43b1539db032db64dc1f79fe374e43940980",
+        "sha256": "7bdcf3db6c98f6a557d40d77d8ef60751ccbaef8ddc14f2f498711f5a723add7",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines"
       },
@@ -782,9 +782,9 @@
     },
     {
       "receipt": {
-        "bytes": 4069,
+        "bytes": 2457,
         "path": "api/get-machines-by-software",
-        "sha256": "6f98c719c1d9ee01b56dc2e3e71142a30ea60b21d5441b2ac42168144326beb4",
+        "sha256": "db61008a40cfb2c52dd4a1700aaa20839b1dc17f6dc2b1b796a66d235030055b",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines-by-software"
       },
@@ -792,9 +792,9 @@
     },
     {
       "receipt": {
-        "bytes": 4104,
+        "bytes": 2472,
         "path": "api/get-machines-by-vulnerability",
-        "sha256": "de78d15a0798e7f866ecdb472f91ce09569fe55072253a309f1889278ef1ad92",
+        "sha256": "b96f733e8cca4056fca1e61600cb5ee8032d256f5796d5f9bdc0ec6788ad2c9f",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-machines-by-vulnerability"
       },
@@ -802,9 +802,9 @@
     },
     {
       "receipt": {
-        "bytes": 3641,
+        "bytes": 3626,
         "path": "api/get-missing-kbs-machine",
-        "sha256": "ad937c89f107768510cbebd7f4c9e82fcdffe50e23c51ae40f46a495e3ed46a5",
+        "sha256": "dd37f1b2f92bcf65b928cce7c8c18348d073c8c170ff34f0defbdc68421f50bc",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-missing-kbs-machine"
       },
@@ -812,9 +812,9 @@
     },
     {
       "receipt": {
-        "bytes": 3715,
+        "bytes": 2103,
         "path": "api/get-missing-kbs-software",
-        "sha256": "7bab1a52118c176075a89d09e3408b037e6095ca4e870c81abe3bbac9f09c482",
+        "sha256": "724895414e118081885a54488f423b7856c1c1a064a99f007549f18458aaa66b",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-missing-kbs-software"
       },
@@ -822,9 +822,9 @@
     },
     {
       "receipt": {
-        "bytes": 6411,
+        "bytes": 4447,
         "path": "api/get-package-sas-uri",
-        "sha256": "f919b70d46f051a15f4071d1e3aa67584a53da65740f56a26aa4e804c9628a59",
+        "sha256": "f19d74746554e718e1baa6c859f9ca73bda68c0fc17ae74e3ae64af2845f3622",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-package-sas-uri"
       },
@@ -832,9 +832,9 @@
     },
     {
       "receipt": {
-        "bytes": 4293,
+        "bytes": 4278,
         "path": "api/get-recommendation-by-id",
-        "sha256": "41aa1123dcf629da2b0c0d8839f01d16f1fc54c3ff34440dbccd4e4911ce91d7",
+        "sha256": "b78cc1d38e7d86233f4b1ad447ea1df6e2b9dde70bc6d1a8546c751ef6dbf5e8",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-recommendation-by-id"
       },
@@ -842,9 +842,9 @@
     },
     {
       "receipt": {
-        "bytes": 3966,
+        "bytes": 2342,
         "path": "api/get-recommendation-machines",
-        "sha256": "914eee1b9dc2a8c13fcb3964289ad17339241ab2f9d8408b5abbc344f209e889",
+        "sha256": "57b13100c955ce7c8ecd99d1299aff6a595b13645fb1f120d936e71ccc62124a",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-recommendation-machines"
       },
@@ -852,9 +852,9 @@
     },
     {
       "receipt": {
-        "bytes": 4556,
+        "bytes": 2904,
         "path": "api/get-recommendation-vulnerabilities",
-        "sha256": "21a4b7bad69896091ca199130e59f85aade7bc66a8bfbbf1491e945a6fd2cc2f",
+        "sha256": "47c2fc304d79de626a3975ef60254acf5f49978e12685cb1d6fe862b60a31659",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-recommendation-vulnerabilities"
       },
@@ -862,9 +862,9 @@
     },
     {
       "receipt": {
-        "bytes": 8285,
+        "bytes": 6649,
         "path": "api/get-remediation-all-activities",
-        "sha256": "1a5fdc3cdb262a542ea2ce94b59797defab6921016382188569594d816564983",
+        "sha256": "7f35ba9901a4ef025cf44109571c4c7f5eb7806d15f1b43478186476959efcaa",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-remediation-all-activities"
       },
@@ -872,9 +872,9 @@
     },
     {
       "receipt": {
-        "bytes": 5440,
+        "bytes": 3756,
         "path": "api/get-remediation-exposed-devices-activities",
-        "sha256": "9d5d9e34a9408ecaf4a1a533b055fef1cce8cc20a1faf30fa732e704c9a7d492",
+        "sha256": "e6223135db9238948677c17325215e18f4317d77ddb27851a8019e0850f30880",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-remediation-exposed-devices-activities"
       },
@@ -882,9 +882,9 @@
     },
     {
       "receipt": {
-        "bytes": 5535,
+        "bytes": 3681,
         "path": "api/get-remediation-methods-properties",
-        "sha256": "229a70ba0bdca0032b83120727c870e0b11bba2d3db1df2dc81cd83001bdc2a9",
+        "sha256": "225415fcfcc2dff69b108dfe7afb769cbfecfbc0b1b036a4d8b06819c134095e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-remediation-methods-properties"
       },
@@ -892,9 +892,9 @@
     },
     {
       "receipt": {
-        "bytes": 8132,
+        "bytes": 6318,
         "path": "api/get-remediation-one-activity",
-        "sha256": "c0d187904eea025fb31f14652a1b8f08785308101239ce72c18b5ec35ea198c6",
+        "sha256": "1bd66398fff1c0e20a8393e1ed70d8ea2a1d9ec1987e7d2daf5bfcec72d96976",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-remediation-one-activity"
       },
@@ -902,9 +902,9 @@
     },
     {
       "receipt": {
-        "bytes": 5920,
+        "bytes": 4284,
         "path": "api/get-scan-history-by-definition",
-        "sha256": "6b537298f0178ea7f92802a62b583a3b6a9ec016fcf5420531af0d999c054a40",
+        "sha256": "f169213e6e33d12426c388b986d7922a739c0b7e35e350144cec83dd5e6cf8d5",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-scan-history-by-definition"
       },
@@ -912,9 +912,9 @@
     },
     {
       "receipt": {
-        "bytes": 5328,
+        "bytes": 3704,
         "path": "api/get-scan-history-by-session",
-        "sha256": "d496816cd00fd574bf3962dd7eb096b175a96e8a00283d564f90e5992937ab0a",
+        "sha256": "e31a29909529eba1cbf93f3a8fb43ffb35f6cd44ae27ed67b69367ac117ea4c0",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-scan-history-by-session"
       },
@@ -922,9 +922,9 @@
     },
     {
       "receipt": {
-        "bytes": 7424,
+        "bytes": 5514,
         "path": "api/get-security-baselines-assessment-configurations",
-        "sha256": "5ab3557341f48c5e8e6bf6dc7a18c951ccb72e0b44f21c6a9a1b87fc6d826712",
+        "sha256": "735cf2539f31847c7bddad430e87197b177447062310acb427be0504394606c5",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-security-baselines-assessment-configurations"
       },
@@ -932,9 +932,9 @@
     },
     {
       "receipt": {
-        "bytes": 5660,
+        "bytes": 3774,
         "path": "api/get-security-baselines-assessment-profiles",
-        "sha256": "8fc230ac6d2bffef04366e79563a51acd5cc8cce1346876d3ad668d2d6d7ad4f",
+        "sha256": "2b8b791927fe4e30f1cae2c80de0101b0888d70e7ee5e6f055c2028e7df8e2cc",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-security-baselines-assessment-profiles"
       },
@@ -942,9 +942,9 @@
     },
     {
       "receipt": {
-        "bytes": 4538,
+        "bytes": 2910,
         "path": "api/get-security-recommendations",
-        "sha256": "2360a2c7c777e119cd70c9bf42a28309301a2d9fb00be5c1e19ca7613313184f",
+        "sha256": "9fb9fafde742cee96a656c5383fc0bdb135e71c997cbf3299b3d3bc8bcfabfbd",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-security-recommendations"
       },
@@ -952,9 +952,9 @@
     },
     {
       "receipt": {
-        "bytes": 3856,
+        "bytes": 3841,
         "path": "api/get-software",
-        "sha256": "36e3961b9203c385ddd4bde7f462c79d805c7af4f5066f9ce7431ca25ff8cee7",
+        "sha256": "7d8cbca7cedd48ff5d22c8561c07badf79fa68cd4121388e87173b8dd2440410",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-software"
       },
@@ -962,9 +962,9 @@
     },
     {
       "receipt": {
-        "bytes": 3652,
+        "bytes": 2064,
         "path": "api/get-software-by-id",
-        "sha256": "76169b30150b90e97684283fb801148ec59e187094ae530fdd846e893789e2ab",
+        "sha256": "c52c89795e67158fdfd7d1ed9f98007f30f4ddc38c3eea1171182b1e1f10f233",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-software-by-id"
       },
@@ -972,9 +972,9 @@
     },
     {
       "receipt": {
-        "bytes": 3924,
+        "bytes": 2292,
         "path": "api/get-software-ver-distribution",
-        "sha256": "836d600af34a4100507c4cb83bec7a709b889cf2607ebe8c4700e6507dbc3e3f",
+        "sha256": "d379e900c32268065a756b6955500f98a25535207b2bcac7e08a261efda4c2eb",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-software-ver-distribution"
       },
@@ -982,9 +982,9 @@
     },
     {
       "receipt": {
-        "bytes": 7196,
+        "bytes": 5568,
         "path": "api/get-ti-indicators-collection",
-        "sha256": "df7ed2d9277865d9b3ed800f98aeab2a196e10128eec6f5591379ed666ae3572",
+        "sha256": "7fdb75663f70518ec725648421df20d3ba93fd9d86d012a55b6c80ba19037599",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-ti-indicators-collection"
       },
@@ -992,9 +992,9 @@
     },
     {
       "receipt": {
-        "bytes": 3831,
+        "bytes": 2223,
         "path": "api/get-user-related-alerts",
-        "sha256": "a7cdf8b8e05bec11e888605bbac2b047d6d28b25b9d34729cee13c613d620294",
+        "sha256": "8b6ad364c67603dc272a923728fcc27e640237d5a6ecb54303758e74476bc3f1",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-user-related-alerts"
       },
@@ -1002,9 +1002,9 @@
     },
     {
       "receipt": {
-        "bytes": 3829,
+        "bytes": 2213,
         "path": "api/get-user-related-machines",
-        "sha256": "b42e1384747fc4dad9c6cfb7a8840fa068b841cff6968ca6a9296462a16194af",
+        "sha256": "9b3ee950b3acac6b996e79d372b7fcd4ba1db96d6234098338542e81f3d8e5ae",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-user-related-machines"
       },
@@ -1012,9 +1012,9 @@
     },
     {
       "receipt": {
-        "bytes": 5177,
+        "bytes": 3581,
         "path": "api/get-vuln-by-software",
-        "sha256": "93cec2053e217264e58d55ac63610b985d0bd856297b1d586f41f41eb664918b",
+        "sha256": "73994bea45b350660cabfe16cd108b5b563c58284504aa4e12a60012b81bf39e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-vuln-by-software"
       },
@@ -1022,9 +1022,9 @@
     },
     {
       "receipt": {
-        "bytes": 5046,
+        "bytes": 3438,
         "path": "api/get-vulnerability-by-id",
-        "sha256": "1a2cd4a5ffb3c136e90407f040f3161d277c37b89eabd11b40e3573cef66824c",
+        "sha256": "0f94db9fe0a6f0269ff21ca6d183c751b37b7dd43e43c2bd0d6313a3003a7eea",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-vulnerability-by-id"
       },
@@ -1032,9 +1032,9 @@
     },
     {
       "receipt": {
-        "bytes": 5420,
+        "bytes": 3638,
         "path": "api/import-ti-indicators",
-        "sha256": "7967aec039edfd85640eb397bb20486258d76c12690b43b4dfc56c992d14debb",
+        "sha256": "8588aab41acde69774b36354daf80b31dc0685b638dc7477e1abdbec5d5a4e24",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/import-ti-indicators"
       },
@@ -1042,9 +1042,9 @@
     },
     {
       "receipt": {
-        "bytes": 4976,
+        "bytes": 3158,
         "path": "api/initiate-autoir-investigation",
-        "sha256": "7507415d5b2f36c76448ecb67f55febec6b88a6451537e2fac419eedf0a1e348",
+        "sha256": "5103ab0a95f0c8581aad14c04afc6a0ce4787b7f43f9cea7d29bff8dc191846e",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/initiate-autoir-investigation"
       },
@@ -1052,9 +1052,9 @@
     },
     {
       "receipt": {
-        "bytes": 3678,
+        "bytes": 2110,
         "path": "api/investigation",
-        "sha256": "5f26092b6643f8be86c3cd8c0b306ebcbb614d8ff54478a01e0958f5b7655e87",
+        "sha256": "2c1e8f0a0ed596452fcdc1551630b5a52de699ffe5ea204fc76b53c6dac89bfc",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/investigation"
       },
@@ -1062,9 +1062,9 @@
     },
     {
       "receipt": {
-        "bytes": 5700,
+        "bytes": 3946,
         "path": "api/isolate-machine",
-        "sha256": "fe31bae89e8663f8e4de7e81386a7fb4fa2c99ab1a2bad3c808ea88b829d4436",
+        "sha256": "84b61fbeb94e6eac49aca3ce8e2efd525409ff427034c55fb1a20e7e78d9dfa7",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/isolate-machine"
       },
@@ -1072,9 +1072,9 @@
     },
     {
       "receipt": {
-        "bytes": 4775,
+        "bytes": 3187,
         "path": "api/list-library-files",
-        "sha256": "4f1cfd443e903fcbe53983def51d40ec26eb489d7183246f0779269e85a621f7",
+        "sha256": "a90e21eb519156f81422f3c47b79ec4abd01b0c6d9445276afe88c50f1e62005",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/list-library-files"
       },
@@ -1082,9 +1082,9 @@
     },
     {
       "receipt": {
-        "bytes": 3909,
+        "bytes": 2281,
         "path": "api/list-recommendation-software",
-        "sha256": "da0b6e42f98f520096a1fd01f3ad277153cd31ed2a9ffa4d733e42030f3901db",
+        "sha256": "e7b26d82fd07d0d86d6b28ff1b2e382cdfc37c3dbedfc421e84540e3089a455c",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/list-recommendation-software"
       },
@@ -1092,9 +1092,9 @@
     },
     {
       "receipt": {
-        "bytes": 4663,
+        "bytes": 4648,
         "path": "api/machine",
-        "sha256": "7eafdc4ceb125079b6ae7247bd4f36554ebf05fed18383e2aa0e5540a5cd2ce4",
+        "sha256": "79a9f9442af02444d07c66470dc9abf7abc4e6500579ea09040c74d2987e424a",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/machine"
       },
@@ -1102,9 +1102,9 @@
     },
     {
       "receipt": {
-        "bytes": 4606,
+        "bytes": 3050,
         "path": "api/machineaction",
-        "sha256": "91b3a0963ea260265881b058a81d3343a09f11839a1c7830bcaead0dcfa30e85",
+        "sha256": "5a479ab3618ceb466739bc2f739cbf69913c2523b7869cea0c558373eb3b1f16",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/machineaction"
       },
@@ -1112,9 +1112,9 @@
     },
     {
       "receipt": {
-        "bytes": 6826,
+        "bytes": 5236,
         "path": "api/management-apis",
-        "sha256": "c7a4a5b5f82d435143e27a943452b81ef0b581fed611e7887cf30d80486d5b98",
+        "sha256": "a801bd7190a3a3330554a9ba581d54b95a9de47f4ec426db7b18c68338e7e0cd",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/management-apis"
       },
@@ -1122,9 +1122,9 @@
     },
     {
       "receipt": {
-        "bytes": 5543,
+        "bytes": 5528,
         "path": "api/offboard-machine-api",
-        "sha256": "ed615ebc47414ccae2a44ef570281250b9554423b5ed436365404fe295356a8f",
+        "sha256": "1dc0ca67c1c60f397f44dad1837a1567fe0321da36d566cd25d3ae0611d2ca1b",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/offboard-machine-api"
       },
@@ -1132,9 +1132,9 @@
     },
     {
       "receipt": {
-        "bytes": 5748,
+        "bytes": 4164,
         "path": "api/post-ti-indicator",
-        "sha256": "3eb965b947b8f08885cea0da9cfa148d922000606fc6e97890b8cc0cd03ce45b",
+        "sha256": "a3c4246d6c65ddd7464251a405d6644d635f335799bf693442795ba1e0b879fc",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/post-ti-indicator"
       },
@@ -1142,9 +1142,9 @@
     },
     {
       "receipt": {
-        "bytes": 3110,
+        "bytes": 1162,
         "path": "api/raw-data-export",
-        "sha256": "ba151be8bb6b3ac996e06c5d64d265909a50c816e9881fcab9c031163b9f9f3c",
+        "sha256": "a6dd8af469f44ecd0160d2988b09831bdb81004db98e117d239300cddb057558",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/raw-data-export"
       },
@@ -1152,9 +1152,9 @@
     },
     {
       "receipt": {
-        "bytes": 6568,
+        "bytes": 4539,
         "path": "api/raw-data-export-event-hub",
-        "sha256": "8b8cb04a0b765f21618e594f3aee1e8fe9b0b1b228ac9ef7395482400f0c680b",
+        "sha256": "039cf8f91e546407ff9c46e8ec18d96a1ea14664de737c0ae28a6aa6839c8cc3",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/raw-data-export-event-hub"
       },
@@ -1162,9 +1162,9 @@
     },
     {
       "receipt": {
-        "bytes": 6225,
+        "bytes": 4188,
         "path": "api/raw-data-export-storage",
-        "sha256": "f613e2542a912792a3c9a86f336edfb49c48e2f68c2e8e3151f8c011986d4c1d",
+        "sha256": "3ccd572a55fcaf6b15edc0ed92fadef03ba007ddb545b6e08340f0acab801fb8",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/raw-data-export-storage"
       },
@@ -1172,9 +1172,9 @@
     },
     {
       "receipt": {
-        "bytes": 4283,
+        "bytes": 4268,
         "path": "api/recommendation",
-        "sha256": "f29b8841807c8c99b2c8521bac6bfb6ee6781d2bbc01654a076d5eeaeb4bea6c",
+        "sha256": "74c1c7559043daed9c7e6d5f0dad1b81d974052e82a0435bd644e7ceecbd4655",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/recommendation"
       },
@@ -1182,9 +1182,9 @@
     },
     {
       "receipt": {
-        "bytes": 5155,
+        "bytes": 3159,
         "path": "api/restrict-code-execution",
-        "sha256": "b096ab62576e8555d96fdc0e1a0cb3c2d951fed322420318c347dd759e9e6967",
+        "sha256": "13c54fa612325ed70e52a3a419d441d4dd1cc263386118814dc5c240a7bc1973",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/restrict-code-execution"
       },
@@ -1192,9 +1192,9 @@
     },
     {
       "receipt": {
-        "bytes": 7717,
+        "bytes": 7702,
         "path": "api/run-advanced-query-api",
-        "sha256": "1bc7af5b76eb63044e68266eec174c0cc7c81721dd4d27f7feac209c469fdb9e",
+        "sha256": "3939d887789d0c433d82f0074b1472b99578326c78c6a3f2e3df06db58184bb7",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/run-advanced-query-api"
       },
@@ -1202,9 +1202,9 @@
     },
     {
       "receipt": {
-        "bytes": 6067,
+        "bytes": 4191,
         "path": "api/run-advanced-query-sample-powershell",
-        "sha256": "bd1ca7c441757d637499f195d28c08d31fce4fb25946cd8268a6a11e43f79f38",
+        "sha256": "e0088db0bffab4d99a6f0f845c96af8a83e8032e0dd56c31324f32affb8586d1",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/run-advanced-query-sample-powershell"
       },
@@ -1212,9 +1212,9 @@
     },
     {
       "receipt": {
-        "bytes": 6461,
+        "bytes": 4803,
         "path": "api/run-advanced-query-sample-python",
-        "sha256": "7aa8167907df83086931af4081cdd501565f8e30b31f708d34bcb5b2c7bc2256",
+        "sha256": "87626678752f5728641d529ee4336f7db555c7cba7b2ea5e5b904ace8581cbfb",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/run-advanced-query-sample-python"
       },
@@ -1222,9 +1222,9 @@
     },
     {
       "receipt": {
-        "bytes": 5185,
+        "bytes": 3423,
         "path": "api/run-av-scan",
-        "sha256": "700449b76e0e8e11f62589cde7d3168182748d4eae866129ebbbc5a8f9dde9e9",
+        "sha256": "75df9d64e69836be6bb0a523c3b51e830a0f4066242e9c7246df62c8c3b10b70",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/run-av-scan"
       },
@@ -1232,9 +1232,9 @@
     },
     {
       "receipt": {
-        "bytes": 10153,
+        "bytes": 8165,
         "path": "api/run-live-response",
-        "sha256": "4ef13a8db55c12554506a770e5b12e0fa4abc94dca359395f959b19900afe7de",
+        "sha256": "33fb05da65685ece01f1e4b8e5e0922d47734bd0e7b664b94f5a820c82f667ee",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/run-live-response"
       },
@@ -1242,9 +1242,9 @@
     },
     {
       "receipt": {
-        "bytes": 2714,
+        "bytes": 993,
         "path": "api/score",
-        "sha256": "e44fba0b76ebf961c12286a71b20d31d3568b4e6932447d2153ff33ae1669c2e",
+        "sha256": "1f05050d69bccb1f817a73f48bdfad13140ccdf2dbb22ae55e243c53a6296145",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/score"
       },
@@ -1252,9 +1252,9 @@
     },
     {
       "receipt": {
-        "bytes": 4172,
+        "bytes": 2592,
         "path": "api/set-device-value",
-        "sha256": "531f75ee0bf98642d00a13c1b080a5b790bb9b463a219fd9b194933e6b091236",
+        "sha256": "0926d3f4a8c8563565aac2ab7356409a2ca59c02c658549944e8f43d2cae06a3",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/set-device-value"
       },
@@ -1262,9 +1262,9 @@
     },
     {
       "receipt": {
-        "bytes": 2709,
+        "bytes": 2694,
         "path": "api/software",
-        "sha256": "d7ddeb5d70630a116e2afd349aaf85099667272564fac75fba36249a6c671908",
+        "sha256": "287ff86b67b8378e105e710e6d87aa4a5951d58b6500a688f4049dedb7c5b257",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/software"
       },
@@ -1272,9 +1272,9 @@
     },
     {
       "receipt": {
-        "bytes": 4939,
+        "bytes": 3125,
         "path": "api/stop-and-quarantine-file",
-        "sha256": "29bd4375add383f8e86926b3e892090b24cf96c1f4cfa8c55d7a41c38d6b47fe",
+        "sha256": "4a553e82f02ccc751fcdef66583bb9f5947eaf15d4cb49d68079e98c0f36a4b6",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/stop-and-quarantine-file"
       },
@@ -1282,9 +1282,9 @@
     },
     {
       "receipt": {
-        "bytes": 5329,
+        "bytes": 3765,
         "path": "api/ti-indicator",
-        "sha256": "0399bb5b6577b04673226d96d469ce1399bb7c6952de8547e98b4d48f34bac03",
+        "sha256": "5ac1d7e284bae18efc207457367e2f1fefad5ff4521072e8c3843e38efc927d1",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/ti-indicator"
       },
@@ -1292,9 +1292,9 @@
     },
     {
       "receipt": {
-        "bytes": 4844,
+        "bytes": 3260,
         "path": "api/unisolate-machine",
-        "sha256": "8501a44c1122b6d45ba4c921698bdd4f0af985540930d25f3545a09dc7ef1202",
+        "sha256": "726a054d8d089c09995c7f207648a89dd95766c83cc803658e538efbef4e0535",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/unisolate-machine"
       },
@@ -1302,9 +1302,9 @@
     },
     {
       "receipt": {
-        "bytes": 4828,
+        "bytes": 3212,
         "path": "api/unrestrict-code-execution",
-        "sha256": "439534f21c95315e23b6b2c45b4a6a3bc54bb261cfeff3cfb45746026e5736de",
+        "sha256": "12d4dbac1ed754df03a5f197cef8998d4708048c536c2cbf0d8ebaf75ed08a80",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/unrestrict-code-execution"
       },
@@ -1312,9 +1312,9 @@
     },
     {
       "receipt": {
-        "bytes": 6076,
+        "bytes": 4512,
         "path": "api/update-alert",
-        "sha256": "2d063fc14129ec5ae95c5b054efe7d15663a460bc00a6b3d7d6025c01d65e372",
+        "sha256": "e687f28958bc4b576afc9f48fed0b6a294bf28c16ceb1510b709899b7599ce83",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/update-alert"
       },
@@ -1322,9 +1322,9 @@
     },
     {
       "receipt": {
-        "bytes": 5057,
+        "bytes": 3457,
         "path": "api/update-machine-method",
-        "sha256": "dce79b58c9d8052bfaf60453152083dd83a9ff747788aad6639e392c3d8254c8",
+        "sha256": "161c14bdcf748f4ec28fc25e15b910d3f4c6da9f60b90db0dc1f33fabfd07592",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/update-machine-method"
       },
@@ -1332,9 +1332,9 @@
     },
     {
       "receipt": {
-        "bytes": 4661,
+        "bytes": 2887,
         "path": "api/upload-library",
-        "sha256": "1ba015f6de770e1284c1240dfa76fe05f983f5e12a1625b64b6187c3e9fca3de",
+        "sha256": "b0a04d862e8da518035590e567f823110edabfc44fd22f6e30b334be2aa6625a",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/upload-library"
       },
@@ -1342,9 +1342,9 @@
     },
     {
       "receipt": {
-        "bytes": 3574,
+        "bytes": 2006,
         "path": "api/vulnerability",
-        "sha256": "3df06d004c2513d804da4c2cb2f2541afd866ab23ea762f3095b582a92cab034",
+        "sha256": "fe9f3a13968cf45f4abb6405b3472dac4aa727265c73a7875ee0903eac6969b6",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/vulnerability"
       },
@@ -1353,5 +1353,5 @@
   ],
   "imported": 135,
   "kind": "documentation",
-  "revision": "f89f1faa3789a352b1ccf149b91d7aafd46669f92eb6667f9c33d8678246f6ae"
+  "revision": "b5d608f31f9accf501a55f56198cef2485a720cd7d318ad76aabfdd98e689b76"
 }

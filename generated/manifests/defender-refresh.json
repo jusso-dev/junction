@@ -2,9 +2,9 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 5086,
+        "bytes": 5068,
         "path": "api-access",
-        "sha256": "0f1a3db41cdbd092c4e49d09dc9486eecd0999c9336ae26838abbd4248104542",
+        "sha256": "740b933dae136905f9c40306a1112995e1ab48a3b805a1830d1c5d17d6d47160",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-access"
       },
@@ -12,9 +12,9 @@
     },
     {
       "receipt": {
-        "bytes": 8244,
+        "bytes": 8226,
         "path": "api-advanced-hunting",
-        "sha256": "795f0e7132681d2c77b3c0da9e8b25268fb5c688de10d498e39aa031a9890660",
+        "sha256": "ffc24feab3201a20f301670a6909ac92808d573f65f9c4357d7a67b796224955",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-advanced-hunting"
       },
@@ -22,9 +22,9 @@
     },
     {
       "receipt": {
-        "bytes": 3117,
+        "bytes": 1454,
         "path": "api-articles",
-        "sha256": "3d75d6c616e45ebdf324946234e7c777826ceaf13dd9ec50ef26794965e4a52f",
+        "sha256": "96e8133c177d00392880084474bfebe2ac82a96adebbea45c0f62bc16da4b380",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-articles"
       },
@@ -32,9 +32,9 @@
     },
     {
       "receipt": {
-        "bytes": 9927,
+        "bytes": 8001,
         "path": "api-create-app-user-context",
-        "sha256": "425002e6f01645e906f1fd352a637a1e26302f3b25f1c1221db7c5e95cdae9c5",
+        "sha256": "10a0f1993d2f94905930ba7919c54d87d940b55faeb62ce665912e2cfb15e2f3",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-create-app-user-context"
       },
@@ -42,9 +42,9 @@
     },
     {
       "receipt": {
-        "bytes": 15475,
+        "bytes": 13584,
         "path": "api-create-app-web",
-        "sha256": "35fca8118ece4d74996449402e3fe3e5411e2725b3a76c85357d19888d67565f",
+        "sha256": "b3c5ff29191d5a0ea002f934e9ea6b34b59f9f70b948b4dc41440b7dfec1add9",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-create-app-web"
       },
@@ -52,9 +52,9 @@
     },
     {
       "receipt": {
-        "bytes": 6188,
+        "bytes": 4310,
         "path": "api-error-codes",
-        "sha256": "4e2766bc90705e3d987e9e3afd7f773758ec662b84d88888689d35a66f59556b",
+        "sha256": "5d0353a33538ce498da293658d128c89f1335ec3c4e622479625d9261347a003",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-error-codes"
       },
@@ -62,9 +62,9 @@
     },
     {
       "receipt": {
-        "bytes": 4188,
+        "bytes": 2508,
         "path": "api-get-incident",
-        "sha256": "558d631fb5e846401e3d8c865b270c7c1d733778f8551c89f149b545e1153cc2",
+        "sha256": "85660589cec38f9a31ee2f53aa4fd898d9d9028311e102c4f6216a98c3f7c9e1",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-get-incident"
       },
@@ -72,9 +72,9 @@
     },
     {
       "receipt": {
-        "bytes": 9927,
+        "bytes": 8251,
         "path": "api-hello-world",
-        "sha256": "b231014dc85f30af568430edd032214bb6c3ba028a794a2cec5297b4345f21f9",
+        "sha256": "7bf27f4b89fb49f8f4e8f2e2bbb2262f6144c853a6298fe70a5932c9906b41b1",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-hello-world"
       },
@@ -82,9 +82,9 @@
     },
     {
       "receipt": {
-        "bytes": 6717,
+        "bytes": 5053,
         "path": "api-incident",
-        "sha256": "fd854e749038507a541a6c324aa9525cefc9d0855e4e10692531136ae6567406",
+        "sha256": "ea7e79e538fa1c6e08c9dafc3a0d5d8b8cc0ea49d719d34235a9549df1fee9e9",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-incident"
       },
@@ -92,9 +92,9 @@
     },
     {
       "receipt": {
-        "bytes": 41278,
+        "bytes": 39589,
         "path": "api-list-incidents",
-        "sha256": "37d76e6ebd21bef11a7cbebd967646afce262df474785cacc53d99f2e2eb4297",
+        "sha256": "2063e3c8964effbb133bf64e30637454263478c3971c8a652f9c57b6946a439d",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-list-incidents"
       },
@@ -102,9 +102,9 @@
     },
     {
       "receipt": {
-        "bytes": 5334,
+        "bytes": 3468,
         "path": "api-overview",
-        "sha256": "9a78bcf0f74a2b7f219e9d34c07998bcf72d57738f0426ff41ab9418e65d1eed",
+        "sha256": "4df3278d6dd17df702054dadbb16fc1d117ac3fb14f93d28d818e5d510836ba3",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-overview"
       },
@@ -112,9 +112,9 @@
     },
     {
       "receipt": {
-        "bytes": 16910,
+        "bytes": 15019,
         "path": "api-partner-access",
-        "sha256": "a32bbefe2b9a46703988e24be191d80e9a2cc6f80f9a1eb23c103b96af034450",
+        "sha256": "8319cae765d559b6b810579bde4c9191788f8810d9be1d540c27615bf8714661",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-partner-access"
       },
@@ -122,9 +122,9 @@
     },
     {
       "receipt": {
-        "bytes": 3445,
+        "bytes": 1777,
         "path": "api-supported",
-        "sha256": "5356452ad6719a8f43895f76f6326f3b9d8f0e8aa2aea3e8e30053edb42877cb",
+        "sha256": "4cbb04781c06f681d6cd98a5a161ffbeffe4713fd53bcce5edff67ba5480a770",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-supported"
       },
@@ -132,9 +132,9 @@
     },
     {
       "receipt": {
-        "bytes": 6703,
+        "bytes": 5007,
         "path": "api-update-incidents",
-        "sha256": "47681108197ec830155caa4a613f18277ffa8dfea8880c2f3b8e2ca07c14b9f7",
+        "sha256": "eede33257b7485cbda1b74c23e8b124f758fbc33b5c5aaf4e0a6e7ac1f714968",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-update-incidents"
       },
@@ -143,5 +143,5 @@
   ],
   "imported": 14,
   "kind": "documentation",
-  "revision": "69e6ad0df84621c1795d9a4ed6109f74898c2cc76dc75dc698e76555acf889b2"
+  "revision": "ba770d3633a43135dd93f78b2f36b9fe89fdef1f424fdd405608ac7308f73653"
 }

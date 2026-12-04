@@ -2,9 +2,9 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 7287,
+        "bytes": 5472,
         "path": "api-activities",
-        "sha256": "2c128acecc231a8f592dfcf740be14b5b16179d11625e9d821ad8683bad8f442",
+        "sha256": "e463bff9b1f8ec731d994c3c8195d48049fedae64275d2a5e095fa24b0a1b236",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-activities"
       },
@@ -12,9 +12,9 @@
     },
     {
       "receipt": {
-        "bytes": 3526,
+        "bytes": 1675,
         "path": "api-activities-feedback",
-        "sha256": "d707a01d72ae2b1ea5b7e42874633fa5c9a7ab7fdd00b12de4d670ecd8145a41",
+        "sha256": "54673ab99037cfd8da99eed4157d7cfee38dce29cabddabf505d2d9ed35ab8e3",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-activities-feedback"
       },
@@ -22,9 +22,9 @@
     },
     {
       "receipt": {
-        "bytes": 3036,
+        "bytes": 1198,
         "path": "api-activities-fetch",
-        "sha256": "0a881bdc5cbe23ec5166bb99e9898feac151049d0dc5e26fccce40b93b8f3779",
+        "sha256": "e12fd2c9f59d1efd48e357ffa36602fa55165767fd9b44c5e24c6169448314ab",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-activities-fetch"
       },
@@ -32,9 +32,9 @@
     },
     {
       "receipt": {
-        "bytes": 6128,
+        "bytes": 4154,
         "path": "api-activities-investigate-script",
-        "sha256": "e09a80e9851c65d40bd3399b44234e1a8e47fc9ab709b27b45994c6e8cafd927",
+        "sha256": "5c473f259133f4c733a39d226725e42e0689f0046fe1fa7192a269041000be1b",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-activities-investigate-script"
       },
@@ -42,9 +42,9 @@
     },
     {
       "receipt": {
-        "bytes": 3853,
+        "bytes": 2018,
         "path": "api-activities-list",
-        "sha256": "77fba3feef30c2655df310c6846cf5bda4b74abe4d27000b31aa127d915fde7d",
+        "sha256": "bd4cc3f792b1f2bf29dbce8577d5158562d5f5a6e5f31b4676ef8bb890687115",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-activities-list"
       },
@@ -52,9 +52,9 @@
     },
     {
       "receipt": {
-        "bytes": 7555,
+        "bytes": 5756,
         "path": "api-alerts",
-        "sha256": "b23e34974700634db5d27908b883e06c80f9661ed1679d44ebe7a6234e8a6786",
+        "sha256": "49e07d843a91530d0553584ad7e2ec571a91d554cf57ad2efabc9c3796370de8",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts"
       },
@@ -62,9 +62,9 @@
     },
     {
       "receipt": {
-        "bytes": 4499,
+        "bytes": 2648,
         "path": "api-alerts-close-benign",
-        "sha256": "16523cb9d6f37542c0fd9c0bc1f0cba5d4607feecf509411eeffee95e41e868d",
+        "sha256": "536b54a333fb8fab04a4e49e56b250b602d0df73cb53c023d206061db506c4d9",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-close-benign"
       },
@@ -72,9 +72,9 @@
     },
     {
       "receipt": {
-        "bytes": 4542,
+        "bytes": 2659,
         "path": "api-alerts-close-false-positive",
-        "sha256": "75820a96018e859c3742b64f0750c45a3a87f8c6b02f135fe25c58658c483c43",
+        "sha256": "df3aa8314f7c2cd4217b37ee77f9079aec2d76ad89495ae89bc28e20b5834877",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-close-false-positive"
       },
@@ -82,9 +82,9 @@
     },
     {
       "receipt": {
-        "bytes": 4235,
+        "bytes": 2356,
         "path": "api-alerts-close-true-positive",
-        "sha256": "24cf2e077c4c4f3624af4f498e32dc50abb780409470c1351b7c59b102778042",
+        "sha256": "76849f43c0f3b55e1d11d32f8801c3c62129e4a12ff169c2f2ffd30044f10c9f",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-close-true-positive"
       },
@@ -92,9 +92,9 @@
     },
     {
       "receipt": {
-        "bytes": 4994,
+        "bytes": 3171,
         "path": "api-alerts-fetch",
-        "sha256": "faa9be02938358d87b23b1c40267c862fcb0cb8a95f5bd991af86dfd40b51cc2",
+        "sha256": "506c34f840080718c73561a197b7212a7fe6923ce8eb2d966da2686abfec40e1",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-fetch"
       },
@@ -102,9 +102,9 @@
     },
     {
       "receipt": {
-        "bytes": 5999,
+        "bytes": 4180,
         "path": "api-alerts-list",
-        "sha256": "6597510d2968f07b011774852ba7c12bf3882c66012592d9fa2c0a06fa888877",
+        "sha256": "b83876ce2c8b33a755c9379bfdbf0bc155241c774ecdf021cb639d452b981084",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-list"
       },
@@ -112,9 +112,9 @@
     },
     {
       "receipt": {
-        "bytes": 2984,
+        "bytes": 1146,
         "path": "api-alerts-mark-read",
-        "sha256": "a7419ea353f38630aa0c913d4d7c177bdd75bda739de63306e23d7e413331a98",
+        "sha256": "2dc0542eba51a0fb04f88934de4418be3ded19503bdb83e2473ef4b37cc85752",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-mark-read"
       },
@@ -122,9 +122,9 @@
     },
     {
       "receipt": {
-        "bytes": 3006,
+        "bytes": 1160,
         "path": "api-alerts-mark-unread",
-        "sha256": "0ed4bee94dfcebeac571b297f8d6382e9db3a442772611c99331a9e605688106",
+        "sha256": "17ffe44c568edda034b5e3b1ec4e69d3660fd4ae837aa53da3f100cd67f0e9c1",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-alerts-mark-unread"
       },
@@ -132,9 +132,9 @@
     },
     {
       "receipt": {
-        "bytes": 4501,
+        "bytes": 2872,
         "path": "api-authentication",
-        "sha256": "6452812585dbe6421554ee764fa7b4431ba28c02ccf92f829ac7bac6f954c475",
+        "sha256": "14e27a28d32baf912c96a594ad54e1b57cff3d3164af29292d9ea16454961915",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-authentication"
       },
@@ -142,9 +142,9 @@
     },
     {
       "receipt": {
-        "bytes": 14175,
+        "bytes": 12281,
         "path": "api-authentication-application",
-        "sha256": "ef59d824686cfdbc38f72bca23f35b06e599a7c33c21af4e5b38139d3957ffa8",
+        "sha256": "8a780e15eb7978c6adc5a478deecde98058bfa4d9c28dc5be4234248532bebb1",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-authentication-application"
       },
@@ -152,9 +152,9 @@
     },
     {
       "receipt": {
-        "bytes": 13184,
+        "bytes": 11280,
         "path": "api-authentication-user",
-        "sha256": "0e64ff5bb612c2da0572c79e5b35cf706814e20883c959ab463b0bacfbee6b18",
+        "sha256": "763842f672a02b7d4d3716d361351a53fbaf7e7e8515ba220a80c8a15215ea38",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-authentication-user"
       },
@@ -162,9 +162,9 @@
     },
     {
       "receipt": {
-        "bytes": 4721,
+        "bytes": 2886,
         "path": "api-data-enrichment",
-        "sha256": "2d979cd02202024251aee3096358b43d446c525c5c8626a168b2d9b04ca540d5",
+        "sha256": "f9a39e83ab0751c4ed363151cc0f82243019ee72c234a1bbf29d1676b7002eb7",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-data-enrichment"
       },
@@ -172,9 +172,9 @@
     },
     {
       "receipt": {
-        "bytes": 3799,
+        "bytes": 1936,
         "path": "api-data-enrichment-create",
-        "sha256": "c3b14dfe6fec0e917d193ec81b31796516b66f999e5f254f10ebe16a708d847c",
+        "sha256": "7740b2edc2bd2151981a5d0440db0a024c6ace031d6870ee970a84c72d838939",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-data-enrichment-create"
       },
@@ -182,9 +182,9 @@
     },
     {
       "receipt": {
-        "bytes": 2917,
+        "bytes": 1055,
         "path": "api-data-enrichment-delete",
-        "sha256": "1c6494e03c8f8a4e304d14b5dd8aed132c9f6392fe9ec83642afcee6378f55b9",
+        "sha256": "3732d5585e9952613dcb37a842fa06dec8d205f5d301cf60132df0f67ff09c4a",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-data-enrichment-delete"
       },
@@ -192,9 +192,9 @@
     },
     {
       "receipt": {
-        "bytes": 5139,
+        "bytes": 3284,
         "path": "api-data-enrichment-list",
-        "sha256": "baccceac7d8441972e4676c95f88b361afd395925d86526e93333e7d3ace38db",
+        "sha256": "68c6e0fe430518f09a257b05ec4ae6849edd812b9d5b7154c3147dd3de1b3443",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-data-enrichment-list"
       },
@@ -202,9 +202,9 @@
     },
     {
       "receipt": {
-        "bytes": 10893,
+        "bytes": 8947,
         "path": "api-data-enrichment-manage-script",
-        "sha256": "9e816d5202ad2c0a9e5a52807b59d42d2d299934c8aaab2f76e7d066e78630af",
+        "sha256": "ebec6f46df668a973f856bb057149a3cb61c26f46efc53dc8d155e62c86c8931",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-data-enrichment-manage-script"
       },
@@ -212,9 +212,9 @@
     },
     {
       "receipt": {
-        "bytes": 3992,
+        "bytes": 2129,
         "path": "api-data-enrichment-update",
-        "sha256": "c6b85ce1afd0c7b60eeb53e9811a18d732d6aa5366694ca1c5bcb1c3aa021d44",
+        "sha256": "9bf871b947bc8573d6a00e7178816eed4f7706c25695d12093e189a1656532a4",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-data-enrichment-update"
       },
@@ -222,9 +222,9 @@
     },
     {
       "receipt": {
-        "bytes": 4255,
+        "bytes": 2444,
         "path": "api-discovery",
-        "sha256": "5bffeaa196ed6aff7730c6eee8e28b171e30f80219c676c6f2496675563b80be",
+        "sha256": "62a5287a7e9c845f33a13d19d4d5b03d7e799174d9a656e87a9ae120dec3cefa",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery"
       },
@@ -232,9 +232,9 @@
     },
     {
       "receipt": {
-        "bytes": 3615,
+        "bytes": 1768,
         "path": "api-discovery-finalize",
-        "sha256": "91ea9e446884e1276d94d36b91b24cef97f5bda499b39983a1c54718dfbd1241",
+        "sha256": "e722dfefe7835723a3f16ca7aebed4aa676cea8cbb8442a106cd783d3e251ae8",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery-finalize"
       },
@@ -242,9 +242,9 @@
     },
     {
       "receipt": {
-        "bytes": 5522,
+        "bytes": 3675,
         "path": "api-discovery-initiate",
-        "sha256": "4376d14b95c74e6094148447c92917412f28bf5ec2cccf864f32ecd5bce4a94c",
+        "sha256": "29e4d29f7233793e40291da3f662b2e800694f5cb1f204af9c9c8bd063ef1eb1",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery-initiate"
       },
@@ -252,9 +252,9 @@
     },
     {
       "receipt": {
-        "bytes": 7159,
+        "bytes": 5284,
         "path": "api-discovery-list-categories",
-        "sha256": "206696cef0eb6fc71cf173574898cd2be44bf6830f98c0281f7eefedb613f81d",
+        "sha256": "be4ad92c46fb448183a87854123aadfe2c72619bdb835d0db11caafc9f0a7ee7",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery-list-categories"
       },
@@ -262,9 +262,9 @@
     },
     {
       "receipt": {
-        "bytes": 10147,
+        "bytes": 8284,
         "path": "api-discovery-list-streams",
-        "sha256": "ba0ee96cb7cf400a86a458e82b620887293f021a80fec238a513944dfc882ab3",
+        "sha256": "0a0b3bf8a533cb8515f1b46e7cd837510bd8e844fb7e5b94f8107c6c349016ef",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery-list-streams"
       },
@@ -272,9 +272,9 @@
     },
     {
       "receipt": {
-        "bytes": 3935,
+        "bytes": 2092,
         "path": "api-discovery-perform",
-        "sha256": "663a1d84cf580bfca7b30c618aa58206aba668c025c8f01c7799c7770ed16047",
+        "sha256": "05f6dc29570c545389a02d9c9506fc26fd061626957bf7389d3c124b578f736c",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery-perform"
       },
@@ -282,9 +282,9 @@
     },
     {
       "receipt": {
-        "bytes": 4131,
+        "bytes": 2292,
         "path": "api-discovery-script",
-        "sha256": "874ff2e1cf284c98de267e1ece7093100779dc6f2d904345c9992261ebb96a1c",
+        "sha256": "47fbb54e1b44ce384ab40d746505152eb13688c375f180d227df65b52ad588d2",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-discovery-script"
       },
@@ -292,9 +292,9 @@
     },
     {
       "receipt": {
-        "bytes": 4165,
+        "bytes": 2358,
         "path": "api-entities",
-        "sha256": "ba3d78b31bf23c46eeb8c9486d3fecfa8ec80141449b6473448971b0dff0d724",
+        "sha256": "18417939ac6d9d4a1e5c477cb00edfa81ff27d4efba13421f7d1b96c5ebb003d",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-entities"
       },
@@ -302,9 +302,9 @@
     },
     {
       "receipt": {
-        "bytes": 3274,
+        "bytes": 1443,
         "path": "api-entities-fetch",
-        "sha256": "45d170d26b1794a835944871b55712a791a8962b92bf680717fc354d3cb39cf2",
+        "sha256": "94dec017420cb197a390bbb3ab963ee4aa8eb427129d770eb149870df3051af2",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-entities-fetch"
       },
@@ -312,9 +312,9 @@
     },
     {
       "receipt": {
-        "bytes": 3362,
+        "bytes": 1511,
         "path": "api-entities-fetch-tree",
-        "sha256": "e3e99478e139633520c912ecc99286b5dbaf992f0dd407da36987939a4640e9c",
+        "sha256": "bbd53f5c4fbba88999aa75f6794cc6fcb5da90caeac6908dce8d05a704a0146c",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-entities-fetch-tree"
       },
@@ -322,9 +322,9 @@
     },
     {
       "receipt": {
-        "bytes": 3853,
+        "bytes": 2026,
         "path": "api-entities-list",
-        "sha256": "a9938cafef0e3de2b781ed735291f21b143c9cf5624668fd5a3d04a5da2bba9f",
+        "sha256": "075b083e1952a2b995b6830dd59ad9cbb119d2157ce77e2fe0ad82f8039b0cec",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-entities-list"
       },
@@ -332,9 +332,9 @@
     },
     {
       "receipt": {
-        "bytes": 5856,
+        "bytes": 4061,
         "path": "api-files",
-        "sha256": "d82699669a939e27e867822013f4d5c5a5feba675bb9fd85ab2bfa40995b9fbe",
+        "sha256": "b34f03eeb9f0964008cc7ff38ea9975b9cc9e40e869296ffcbab70dc4f63bedd",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-files"
       },
@@ -342,9 +342,9 @@
     },
     {
       "receipt": {
-        "bytes": 3001,
+        "bytes": 1183,
         "path": "api-files-fetch",
-        "sha256": "ded2f78c062a817b84c4fc9e9dbf2655b067757d8d1836d8d0628dc47855b4e0",
+        "sha256": "12d9c7da72c8115f8bfd349568036db184c2100ce1abeb7aabaae818a97fbe16",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-files-fetch"
       },
@@ -352,9 +352,9 @@
     },
     {
       "receipt": {
-        "bytes": 3641,
+        "bytes": 1826,
         "path": "api-files-list",
-        "sha256": "49faff159b53a5a21139b6510ae36913cf11767b709e069d91ada6769d3741bd",
+        "sha256": "2e44a40c07bdb25d614b6d6f650afe8f753b8d95853072e56be1c888b5fd3b3f",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-files-list"
       },
@@ -362,9 +362,9 @@
     },
     {
       "receipt": {
-        "bytes": 8718,
+        "bytes": 7253,
         "path": "api-introduction",
-        "sha256": "1a30c2ae20c19a6aee57875da6fb33e3b61a655285ca1da4a8dac74033c46735",
+        "sha256": "6ecffd2fe41c571d0c6b3009b558a142df2efb8806a55a16b06cb3f63297d857",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-introduction"
       },
@@ -372,9 +372,9 @@
     },
     {
       "receipt": {
-        "bytes": 5059,
+        "bytes": 3232,
         "path": "api-tokens-legacy",
-        "sha256": "f128438bb5e87022bd83029e90ad2301a5e01c2d5ae734c9a70c91ea183dcc73",
+        "sha256": "48329592cd5fd1b21f0fc290b14241c21abf1e10abefb8a340ac15d787da5cfe",
         "source": "defender-cloud-apps",
         "upstream": "https://learn.microsoft.com/en-us/defender-cloud-apps/api-tokens-legacy"
       },
@@ -383,5 +383,5 @@
   ],
   "imported": 38,
   "kind": "documentation",
-  "revision": "bc8e7d2854c13601dcf685f31acddd21fe36a96a03a7e5414ff6b4dc1a64c46a"
+  "revision": "e24acb50a3e62b3079a9262f983fabdf621c35c629f47a5a9e22337f68c921ff"
 }
