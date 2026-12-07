@@ -2,9 +2,9 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 39264,
+        "bytes": 37631,
         "path": "office-365-management-activity-api-reference",
-        "sha256": "24070380587487a4cb9bf9a689c35b6fd93118fcfa6a9c6b55f4445096cc6845",
+        "sha256": "a34b291d61f537e69a8b16f9dc12353ebd3a6af8e382453e7d726daf9ed285bb",
         "source": "office-365-management",
         "upstream": "https://learn.microsoft.com/en-us/office/office-365-management-api/office-365-management-activity-api-reference"
       },

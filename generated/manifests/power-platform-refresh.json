@@ -2,9 +2,9 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 2703,
+        "bytes": 1176,
         "path": "power-platform/analytics/recommendations",
-        "sha256": "cd4ff78b53eb8e710a961a122704ae0748b46880140a1a36835d5abb5903bd69",
+        "sha256": "3cf85599d6bb7eb2c1f7ebf60e7e8071db0f309a6ec05d62b9cdacfa32f8a7d7",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/analytics/recommendations"
       },
@@ -32,9 +32,9 @@
     },
     {
       "receipt": {
-        "bytes": 5005,
+        "bytes": 3337,
         "path": "power-platform/analytics/recommendations/get-recommendation-resources",
-        "sha256": "a09f27a8670f5d2e2a3e552c1969f2fcddc13265c5a61fdb9f79a1e601f229e2",
+        "sha256": "803692e3f1f24ae2bc29de6e87b7bd583879f7f636435ee0740083614a1efeca",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/analytics/recommendations/get-recommendation-resources"
       },
@@ -52,9 +52,9 @@
     },
     {
       "receipt": {
-        "bytes": 4337,
+        "bytes": 2713,
         "path": "power-platform/analytics/recommendations/get-recommendations",
-        "sha256": "ac0fe4780629b8e34fa9f59f51948086487076c218176e5c596515d2761dee62",
+        "sha256": "cdc8d0141ad678c6de5f0d6095f83a40b2260b38fce52f614681252856b5e6cd",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/analytics/recommendations/get-recommendations"
       },
@@ -82,9 +82,9 @@
     },
     {
       "receipt": {
-        "bytes": 4518,
+        "bytes": 2797,
         "path": "power-platform/appmanagement/applications/get-application-package-install-status",
-        "sha256": "6d480141f5000df9826e25940717ff5705744ff361131fb57c0e1243b5f1d0eb",
+        "sha256": "7cb0f1ccb746a413b80b4370e0842e0342138f391531b632864d03b9d0a4c2b5",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/appmanagement/applications/get-application-package-install-status"
       },
@@ -212,9 +212,9 @@
     },
     {
       "receipt": {
-        "bytes": 3870,
+        "bytes": 2170,
         "path": "power-platform/authorization/role-based-access-control/list-role-assignments",
-        "sha256": "6508d2fd055fa6843b01641693ae958cc3984289bad5efcddef8859a52a5e242",
+        "sha256": "159a6c3b05ecd5ccc12e90befb3a9692f2c701be98d535fd3c339ad352d2a46b",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/list-role-assignments"
       },
@@ -232,9 +232,9 @@
     },
     {
       "receipt": {
-        "bytes": 7619,
+        "bytes": 5648,
         "path": "power-platform/authorization/role-based-access-control/search-environment-role-assignments",
-        "sha256": "fe62a38ef7bb09fddd21a892ede2d1e47600019257e0a41b213ad8d8171d01fd",
+        "sha256": "d90d36f8256a75c654619bebe46c20835eda41668e06dee27fad8250e9738f2b",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/authorization/role-based-access-control/search-environment-role-assignments"
       },
@@ -282,9 +282,9 @@
     },
     {
       "receipt": {
-        "bytes": 3178,
+        "bytes": 4790,
         "path": "power-platform/connectivity/connectors/get-connector-by-id",
-        "sha256": "33942744b7a1e01d6ad65834b4999ef6c1bd8687221b6135862fd305b23d07fc",
+        "sha256": "f7234436d1f39b3652c4c44b7aa672631ede0306c8198cff110259e4fe7a414e",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/connectivity/connectors/get-connector-by-id"
       },
@@ -292,9 +292,9 @@
     },
     {
       "receipt": {
-        "bytes": 4859,
+        "bytes": 3265,
         "path": "power-platform/connectivity/connectors/list-connectors",
-        "sha256": "558b99a54b08434860857b26c7053d50ab88a5cca6c83fd13d78b9945bf2ec9f",
+        "sha256": "31ef39b01a5229f579a1097a4cdbc72e70a22d5d6e28f354ef859013ee8ff65b",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/connectivity/connectors/list-connectors"
       },
@@ -322,9 +322,9 @@
     },
     {
       "receipt": {
-        "bytes": 11370,
+        "bytes": 9501,
         "path": "power-platform/copilotgovernance/copilot-settings/get-copilot-setting",
-        "sha256": "b450252616f5a5481e8478b0206e2301cf14197a74796328f31fc008cf3f83d0",
+        "sha256": "5f1fcfc57a9fd990fc9f0d1ea36582f6ec3897fd322f00a40d8268973c1fa714",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotgovernance/copilot-settings/get-copilot-setting"
       },
@@ -362,9 +362,9 @@
     },
     {
       "receipt": {
-        "bytes": 2181,
+        "bytes": 640,
         "path": "power-platform/copilotstudio/agent-channels",
-        "sha256": "41b4803c3d77f643c5da2daef3c810bce5ffb2a30a11b0f5a05d62281e11e6da",
+        "sha256": "b26d814550482835c37896feabe7835bd1196c53ecc20851dfcf3fb7f9c6e3a4",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotstudio/agent-channels"
       },
@@ -382,9 +382,9 @@
     },
     {
       "receipt": {
-        "bytes": 3568,
+        "bytes": 1874,
         "path": "power-platform/copilotstudio/bots",
-        "sha256": "cce311d13ab919fa9f0ecadbbd1396bb17af548049be4a6e1e197df4cc324917",
+        "sha256": "0463d6868f80a6f4d97138ae740b602e96ad78f2d6b11e662b52fd52aff0a1ea",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotstudio/bots"
       },
@@ -412,9 +412,9 @@
     },
     {
       "receipt": {
-        "bytes": 3330,
+        "bytes": 1713,
         "path": "power-platform/copilotstudio/bots/get-bot-quarantine-status",
-        "sha256": "4b8f4c32017ef2338d40e604590aebb46acda28bb3005abd9abd58505e3b3ab6",
+        "sha256": "3a8e03a615fa84a958d0af6c2752145dd41e1a3fe5e8cf7a79f6c6ffe736568f",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotstudio/bots/get-bot-quarantine-status"
       },
@@ -462,9 +462,9 @@
     },
     {
       "receipt": {
-        "bytes": 4861,
+        "bytes": 3215,
         "path": "power-platform/copilotstudio/bots/list-maker-evaluation-test-sets",
-        "sha256": "ba19b67aca5e5f350b85d9c0706ae3b04168bc2a6d08904631bb54269f5d7cc2",
+        "sha256": "4e9e894fa162d6d9b97585ca55712a9adc570c62b68e5f298c46c61df2839069",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotstudio/bots/list-maker-evaluation-test-sets"
       },
@@ -522,9 +522,9 @@
     },
     {
       "receipt": {
-        "bytes": 939,
+        "bytes": 2495,
         "path": "power-platform/copilotstudio/licensing-reports",
-        "sha256": "71b7fad89c01e02f4b6fa92d41eef580639cc1d56612ee75163fa1e2d5205838",
+        "sha256": "597e479387b66e36121f394f83de73deb3830831ed44866b612a2363fe33c3fd",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotstudio/licensing-reports"
       },
@@ -552,9 +552,9 @@
     },
     {
       "receipt": {
-        "bytes": 3270,
+        "bytes": 4976,
         "path": "power-platform/copilotstudio/licensing-reports/get-licensing-report-operation",
-        "sha256": "6176c22cf5f7bf24138f84f09b83fed8133124a504418c3018e9f169e8eff2e7",
+        "sha256": "be1f4bdf7542bbea90fb78c1192f628ac7c3291ae575e1f34a752b9d851a5971",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/copilotstudio/licensing-reports/get-licensing-report-operation"
       },
@@ -622,9 +622,9 @@
     },
     {
       "receipt": {
-        "bytes": 5635,
+        "bytes": 3730,
         "path": "power-platform/dynamics/finance-and-operations-properties/get-fin-ops-properties",
-        "sha256": "6c577c13a14d491a65694e9f5db2a4704d5a61a7e7ceb12692d6f63231754e60",
+        "sha256": "b07f9f1745a4a1590d80a87b02c5baa994e54c9b7e7a37baafb3131f96f64451",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/dynamics/finance-and-operations-properties/get-fin-ops-properties"
       },
@@ -632,9 +632,9 @@
     },
     {
       "receipt": {
-        "bytes": 2634,
+        "bytes": 849,
         "path": "power-platform/dynamics/finance-and-operations-versions",
-        "sha256": "a1afe66bfece5b04a515fd859740af0b53617c5efe358a11d6e5d006dff71533",
+        "sha256": "a022d64b8d8761a27bebdb4b541103dc24d9bda03e196e6915d496fc9aeb95f0",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/dynamics/finance-and-operations-versions"
       },
@@ -642,9 +642,9 @@
     },
     {
       "receipt": {
-        "bytes": 4664,
+        "bytes": 3170,
         "path": "power-platform/dynamics/finance-and-operations-versions/apply-fin-ops-version",
-        "sha256": "00f6ef3859646f9b7261be6f56abd41d5f3fde39c63c34daade00a40811154c7",
+        "sha256": "a984402b59ea4abdf5b83392f77b3f9d15047f3bb2b623a53ab33a96b3e3dc80",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/dynamics/finance-and-operations-versions/apply-fin-ops-version"
       },
@@ -692,9 +692,9 @@
     },
     {
       "receipt": {
-        "bytes": 6240,
+        "bytes": 4337,
         "path": "power-platform/environmentmanagement/environment-backup/get-environment-backups",
-        "sha256": "71eba7e644001124152a52584627b3c7bda2b761f8ae6e07ace2a29d8fd37146",
+        "sha256": "d0f7059f45abb955cc02d2c115e1a7db103fce115227a1aafe7bcee1792ffbd4",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-backup/get-environment-backups"
       },
@@ -752,9 +752,9 @@
     },
     {
       "receipt": {
-        "bytes": 3106,
+        "bytes": 1505,
         "path": "power-platform/environmentmanagement/environment-groups",
-        "sha256": "b2e2804a43c3985111abb8869ec24e91835f6d4b43fef19de5d00dc307d5dd65",
+        "sha256": "26745e32288ef67aa366c85c93fc4a290c0f840aa5e1c023169eb0942aca232c",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-groups"
       },
@@ -772,9 +772,9 @@
     },
     {
       "receipt": {
-        "bytes": 4567,
+        "bytes": 2845,
         "path": "power-platform/environmentmanagement/environment-groups/create-environment-group",
-        "sha256": "e18768808e63f88c93b7f9153f3f597c64b35fdae1e8f921a6de26e4ee606c72",
+        "sha256": "74bf752f6a3b5dcf67bb81c65a29f56849901f527a1b84c373d17f8464c4d252",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-groups/create-environment-group"
       },
@@ -782,9 +782,9 @@
     },
     {
       "receipt": {
-        "bytes": 3475,
+        "bytes": 1753,
         "path": "power-platform/environmentmanagement/environment-groups/delete-environment-group",
-        "sha256": "f1750533043dace25baa4fbd5001676a0f502b1fc037adb445bd33383b27b8ce",
+        "sha256": "509ae6c4dacbde34ecb9c7e4595a895278c3340edb676b7bf0a637b8f57663e9",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-groups/delete-environment-group"
       },
@@ -812,9 +812,9 @@
     },
     {
       "receipt": {
-        "bytes": 4432,
+        "bytes": 2715,
         "path": "power-platform/environmentmanagement/environment-groups/list-environment-groups",
-        "sha256": "ebdfae12078d640b6f4ee0d764bb200ff2f3a4bf2e80c1680eaf3fc40a925588",
+        "sha256": "f11fc79e626e3e4caa1ae801cf104f8bab811ff679f8c9ed316d934c14edca1d",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-groups/list-environment-groups"
       },
@@ -892,9 +892,9 @@
     },
     {
       "receipt": {
-        "bytes": 9738,
+        "bytes": 7893,
         "path": "power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings",
-        "sha256": "32169e658752a45d2bab6f6c4b68f6963da47722bd5bc1864d53e2349cc18785",
+        "sha256": "7c47a378e2d65252460c87fad1ea49c17815a3f84a85ab39512c219adf3c6cb2",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-management-settings/list-environment-management-settings"
       },
@@ -1002,9 +1002,9 @@
     },
     {
       "receipt": {
-        "bytes": 2208,
+        "bytes": 612,
         "path": "power-platform/environmentmanagement/environment-reset",
-        "sha256": "1896fe3e831948394ae6516a55616adbc3545c90cc7de6431e964df8073ed84e",
+        "sha256": "b29a7308a036f5b83657040b41044d0150c38675414300b8c2f62880cd5fd2fe",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environment-reset"
       },
@@ -1052,9 +1052,9 @@
     },
     {
       "receipt": {
-        "bytes": 2369,
+        "bytes": 797,
         "path": "power-platform/environmentmanagement/environments",
-        "sha256": "752d5a03965ddbd158485d9cae4a8dc03b988e9ce9363a4aefc97fc537246b3e",
+        "sha256": "a4f4a01edef660492b25f7cc7239157635fe1fd276633708d6673fc9486983f2",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environments"
       },
@@ -1062,9 +1062,9 @@
     },
     {
       "receipt": {
-        "bytes": 8706,
+        "bytes": 6800,
         "path": "power-platform/environmentmanagement/environments/get-environment-by-id-for-user",
-        "sha256": "e78988eb66eccd3045a06a9b7711175a398656639e0ecc621017b78bc9d70793",
+        "sha256": "59e6c55e53cf2a752afb523c6bd1fcda760d9d387c44b78558fa9ec13955bbcb",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environments/get-environment-by-id-for-user"
       },
@@ -1072,9 +1072,9 @@
     },
     {
       "receipt": {
-        "bytes": 9876,
+        "bytes": 7802,
         "path": "power-platform/environmentmanagement/environments/list-environments-for-user",
-        "sha256": "7deae2d45c514fdc3f24c3de5493a4084580bbe3e086465ceeb8de109f889b57",
+        "sha256": "46af9a6a393cb79f7a40113d20393116496257519e3ef667a849be9ea594079e",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/environments/list-environments-for-user"
       },
@@ -1082,9 +1082,9 @@
     },
     {
       "receipt": {
-        "bytes": 2878,
+        "bytes": 1326,
         "path": "power-platform/environmentmanagement/failover",
-        "sha256": "09be9583c537120242ff9831e04506c6cd21bc9df017808d1b1ac2e88e92b7b0",
+        "sha256": "074141c469d758fa69673ddf6cf8a8d598cfa0ed2fd75b0d5deba67a4f76c40e",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/failover"
       },
@@ -1122,9 +1122,9 @@
     },
     {
       "receipt": {
-        "bytes": 4976,
+        "bytes": 3343,
         "path": "power-platform/environmentmanagement/failover/perform-dr-drill",
-        "sha256": "7a0b8177c579d750c9eaa28b19cecfcdb508838323ddee6f4edab67aac4e3b1e",
+        "sha256": "bf3d0010b53bb6c649509292fdca11bb4816a2aa79bce467696fdd0be4c5c2f9",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/failover/perform-dr-drill"
       },
@@ -1172,9 +1172,9 @@
     },
     {
       "receipt": {
-        "bytes": 7861,
+        "bytes": 6150,
         "path": "power-platform/environmentmanagement/operation/get-environment-operation-by-id",
-        "sha256": "95e4cbb55fa1478c536d1f6cd6901b56646591f6c2701ed49dae6a1e4dfda8b9",
+        "sha256": "f7820c26262002ed7c9e74250e3ae958547f34e089066ef445384e7a4fc7bcf1",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/environmentmanagement/operation/get-environment-operation-by-id"
       },
@@ -1222,9 +1222,9 @@
     },
     {
       "receipt": {
-        "bytes": 4602,
+        "bytes": 2824,
         "path": "power-platform/governance/cross-tenant-connection-reports/get-cross-tenant-connection-report",
-        "sha256": "31be3754ee5b1f4e546f3b72e3f6c250fd9a01065b1d04d2b3c029c177cd5cfe",
+        "sha256": "897a1946f0454fd492e1b535b0b0622a23ea0a857bb690559b05dccda29c5d58",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/governance/cross-tenant-connection-reports/get-cross-tenant-connection-report"
       },
@@ -1242,9 +1242,9 @@
     },
     {
       "receipt": {
-        "bytes": 3804,
+        "bytes": 2254,
         "path": "power-platform/governance/rule-based-policies",
-        "sha256": "310fb7b6230628a1820ce9d92c59081660e6e963d29b4d9a6254a92b98f2562c",
+        "sha256": "7bd4adaa9b6676ea316f82c2002406989109e61e315e1714f3d7825be8db43e3",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/governance/rule-based-policies"
       },
@@ -1332,9 +1332,9 @@
     },
     {
       "receipt": {
-        "bytes": 4313,
+        "bytes": 2643,
         "path": "power-platform/governance/rule-based-policies/list-rule-based-policies",
-        "sha256": "cd92051a6cf8906657310feb3f8bb75da40451f1ed67c5a4bb67c360aa02b81f",
+        "sha256": "2d949eefb8cc9233b682db5be0295625f279e082cdce8085d70adf8298897647",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/governance/rule-based-policies/list-rule-based-policies"
       },
@@ -1402,9 +1402,9 @@
     },
     {
       "receipt": {
-        "bytes": 6572,
+        "bytes": 5010,
         "path": "power-platform/governance/rule-sets/get-rule-set",
-        "sha256": "9458a11d1be130350505f1d7fbf5ba2f5159dfebafb9e47373fa47acf25cf635",
+        "sha256": "8f1920e99468592da6869fbcb9440354b34e72cc3f6b001271415d2e63f8667d",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/governance/rule-sets/get-rule-set"
       },
@@ -1422,9 +1422,9 @@
     },
     {
       "receipt": {
-        "bytes": 6402,
+        "bytes": 4825,
         "path": "power-platform/governance/rule-sets/update-rule-set",
-        "sha256": "01308dff55c436602728ec3dd7347c30cb25834f8786899a8eebc6143ddfe758",
+        "sha256": "90b64252abeeeaf9147fcd02c37617a88ca2a066ca5a328b9a40ea86dbdf2fd1",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/governance/rule-sets/update-rule-set"
       },
@@ -1472,9 +1472,9 @@
     },
     {
       "receipt": {
-        "bytes": 2695,
+        "bytes": 1115,
         "path": "power-platform/licensing/allocations-by-environment",
-        "sha256": "0cce6ed0e2444aa1b06a4bb80cf895a8f79114a54eb96ed48ffcd5689eb568f4",
+        "sha256": "f69ef86baa362b75f660a6b909aeafef8bddad0ac17bd09f2c7bf6a77ae7f0b7",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/allocations-by-environment"
       },
@@ -1602,9 +1602,9 @@
     },
     {
       "receipt": {
-        "bytes": 5004,
+        "bytes": 3377,
         "path": "power-platform/licensing/billing-policy/list-billing-policies",
-        "sha256": "cc039d70620f5e226e49d5014850779a82fdb524fd6bffbe53458b0de4e62660",
+        "sha256": "6978a7fb97eec280f0ebb4b36bbe0c19a9f8eca6e797b786cb7b35335b52ca79",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/billing-policy/list-billing-policies"
       },
@@ -1642,9 +1642,9 @@
     },
     {
       "receipt": {
-        "bytes": 4859,
+        "bytes": 3124,
         "path": "power-platform/licensing/currency-allocation/get-currency-allocation-by-environment",
-        "sha256": "fe4f7515d7a0eb22957a2fb1ffffcb48196d0040d0bab60d212e8a3fe2565f21",
+        "sha256": "d91b94da07f30dc905894a57e800ecbdb093f445ffa7bec9b90c142038e85241",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/currency-allocation/get-currency-allocation-by-environment"
       },
@@ -1672,9 +1672,9 @@
     },
     {
       "receipt": {
-        "bytes": 4573,
+        "bytes": 2936,
         "path": "power-platform/licensing/currency-reports/list-currency-reports",
-        "sha256": "d9756bf109dc82bddd3234bcc0c76e5a7e1090d2226c35231746abcc592730a2",
+        "sha256": "0b5a96b5df5200b21d1fe449bd19f6a309bd1291840e5514dc8cca10e84cd636",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/currency-reports/list-currency-reports"
       },
@@ -1722,9 +1722,9 @@
     },
     {
       "receipt": {
-        "bytes": 5274,
+        "bytes": 3535,
         "path": "power-platform/licensing/entitlement-insight/get-tenant-resource-consumption-by-user",
-        "sha256": "a99ac66152e2bb7cb0fd4beb9c89daac1c096b057e7e817e0abbf4356ef04c5c",
+        "sha256": "26571891d225819ea561e92e1ad0fbc7bfb5ccae070dd657124228d56b0fb8cb",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/entitlement-insight/get-tenant-resource-consumption-by-user"
       },
@@ -1752,9 +1752,9 @@
     },
     {
       "receipt": {
-        "bytes": 5223,
+        "bytes": 3596,
         "path": "power-platform/licensing/entitlement-insight/get-tenant-users",
-        "sha256": "a29e9196a67f0d53e71ec07038c5ddd210c33f45620ff9d602d8d47fc96bafc8",
+        "sha256": "70162ef473b5d314e8eb26fc44865ac94b8183f3a6f4803ce4e9ad13ac0b88a2",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/entitlement-insight/get-tenant-users"
       },
@@ -1792,9 +1792,9 @@
     },
     {
       "receipt": {
-        "bytes": 4785,
+        "bytes": 3055,
         "path": "power-platform/licensing/environment-billing-policy/get-environment-billing-policy",
-        "sha256": "155d3982bc948c3c402295e553137f839d955252d11bf2eb29bf1f281680fbeb",
+        "sha256": "15dd29510509fbf2d22b8269b994e3eda864cb267efddf01cea87b34ad38443b",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/environment-billing-policy/get-environment-billing-policy"
       },
@@ -1812,9 +1812,9 @@
     },
     {
       "receipt": {
-        "bytes": 6896,
+        "bytes": 5213,
         "path": "power-platform/licensing/fin-ops-licensing/get-fin-ops-license-summary-v2",
-        "sha256": "1903de7e09d5323bf8574fbeef6966e78885aa1e05a68cb6269cc697129d4dce",
+        "sha256": "9f23f9fec4f199da820d279ac03635e0148d16a5eba9fc7f58fb457130c7d30b",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/fin-ops-licensing/get-fin-ops-license-summary-v2"
       },
@@ -1822,9 +1822,9 @@
     },
     {
       "receipt": {
-        "bytes": 2542,
+        "bytes": 1031,
         "path": "power-platform/licensing/isv-contract",
-        "sha256": "b4abea82c0e955e00f6da8db756491fb29a4cfc005b623d415af4eb9617d4ab1",
+        "sha256": "30c4a7e2c26d0ccff8b8c37ecb2112109dbd4bc7fec193e761f6c9d782ee45e9",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/isv-contract"
       },
@@ -1952,9 +1952,9 @@
     },
     {
       "receipt": {
-        "bytes": 2391,
+        "bytes": 791,
         "path": "power-platform/licensing/temporary-currency-entitlement",
-        "sha256": "ba7abb1c5c4e5e0394fd160d0a3eab3a989e0f6224a6b0dfdb082df0ed63fa0e",
+        "sha256": "6b3ed1333d2888bc8598bd4114e7d41ddf1e5a9685882dec0dcaa9c73225bf2b",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/temporary-currency-entitlement"
       },
@@ -1982,9 +1982,9 @@
     },
     {
       "receipt": {
-        "bytes": 9274,
+        "bytes": 7574,
         "path": "power-platform/licensing/tenant-capacity-details/get-tenant-capacity-details",
-        "sha256": "5b0bb5b6e8047ae0ed12c4e7732ddebd96ecc0a63503bd2e54887a703e370fa0",
+        "sha256": "547a3d7da60399847bc7b49b5959d902053b9410964e4beee63ea5bf5538b5c9",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/licensing/tenant-capacity-details/get-tenant-capacity-details"
       },
@@ -2102,9 +2102,9 @@
     },
     {
       "receipt": {
-        "bytes": 2080,
+        "bytes": 608,
         "path": "power-platform/powerapps/apps",
-        "sha256": "65dac10fb338a74d1fff09a91fec46b216a64770982606dd06b7acda4d930ed7",
+        "sha256": "fa0b7b905de9ee63df8676e684a0ba234b39ea3af964e2226d714e13b88b2a5e",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerapps/apps"
       },
@@ -2122,9 +2122,9 @@
     },
     {
       "receipt": {
-        "bytes": 11578,
+        "bytes": 10034,
         "path": "power-platform/powerapps/apps/get-admin-apps",
-        "sha256": "666d51c005564fb6fbc26f8aeec2e427cbde64511fa63559f2704ecbdf133760",
+        "sha256": "7af7a13c8f810bd879d3eb8590bf8410110c98d6abc957cd845ce6acddfc8ac2",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerapps/apps/get-admin-apps"
       },
@@ -2142,9 +2142,9 @@
     },
     {
       "receipt": {
-        "bytes": 5076,
+        "bytes": 3283,
         "path": "power-platform/powerautomate/cloud-flows/list-cloud-flows",
-        "sha256": "49a014dcb40386f58c28d61bf65d513a00e77facc67c60e420f3c6404d26f1ec",
+        "sha256": "363c3b0299b650300d14e7aa05c8f9c5bcf345ccbac63aed88c20434724d61b5",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerautomate/cloud-flows/list-cloud-flows"
       },
@@ -2162,9 +2162,9 @@
     },
     {
       "receipt": {
-        "bytes": 3140,
+        "bytes": 4943,
         "path": "power-platform/powerautomate/flow-actions/list-flow-actions",
-        "sha256": "4849394f0103e6081a756a46c1aa299812964dff8868ab98564a58c523f9937c",
+        "sha256": "53a2caff5c3650d660b4a63ccf58a980bc5c7c80b58a8f10269387fbcfdddf68",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerautomate/flow-actions/list-flow-actions"
       },
@@ -2172,9 +2172,9 @@
     },
     {
       "receipt": {
-        "bytes": 2268,
+        "bytes": 566,
         "path": "power-platform/powerautomate/flow-runs",
-        "sha256": "143dce5c6c8a19d251ff497e0732d5ed6a3e53f63c57fa6b07e89cdce0665e9f",
+        "sha256": "e75e91fc56c039826dde960fe2c8cdd24ecefbc6496cd0ae2cd0e52852d5e4c9",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerautomate/flow-runs"
       },
@@ -2182,9 +2182,9 @@
     },
     {
       "receipt": {
-        "bytes": 2271,
+        "bytes": 4044,
         "path": "power-platform/powerautomate/flow-runs/list-flow-runs",
-        "sha256": "dc4d086f06c78854393f19e71a8de0975ec06a1dfb89fd7e004b97ece30d0a49",
+        "sha256": "2d3198907f23bfe28c27e8609fc586182c20c71fa8ba3c7e89677f9213b8e362",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerautomate/flow-runs/list-flow-runs"
       },
@@ -2222,9 +2222,9 @@
     },
     {
       "receipt": {
-        "bytes": 5159,
+        "bytes": 3139,
         "path": "power-platform/powerpages/websites/convert-trial-to-production",
-        "sha256": "425cd198ad36439716d8797b43206174e1500f2378cd3d53e28693e4a16c20f0",
+        "sha256": "ddfd472947792ab24b2d1e3ec1bec368903d6368dd8fade1d9dafc978b5e5ea6",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerpages/websites/convert-trial-to-production"
       },
@@ -2272,9 +2272,9 @@
     },
     {
       "receipt": {
-        "bytes": 4274,
+        "bytes": 2457,
         "path": "power-platform/powerpages/websites/delete-host-name-for-portal",
-        "sha256": "997dbbe68b7e3d81b85ba8962ae6b76181ad0a93d0fcb50942ac18b93c7f3995",
+        "sha256": "bd9a33a948993cbcc9b0615a1684a88433296a53e42cd023fdcfd9c9775e0b4f",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerpages/websites/delete-host-name-for-portal"
       },
@@ -2302,9 +2302,9 @@
     },
     {
       "receipt": {
-        "bytes": 4199,
+        "bytes": 2428,
         "path": "power-platform/powerpages/websites/delete-website",
-        "sha256": "2d5e4b4c73fa465f2deddb9e102292a2f5d5e7387b6407412b9bc99d5dc23142",
+        "sha256": "bd9df87f5aa57d50146ffeb10c82ccd1edbc86d56b66b6d2df8c9b53d8d50531",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerpages/websites/delete-website"
       },
@@ -2352,9 +2352,9 @@
     },
     {
       "receipt": {
-        "bytes": 4573,
+        "bytes": 2946,
         "path": "power-platform/powerpages/websites/get-certificates-by-portal",
-        "sha256": "4f67892c9fc38d6608474114babc4a42c548fe56fddd8beacd3e4245cf64379e",
+        "sha256": "2fbb1328ff0bf3480977e34c8baf12223d46b217ceffaa0a0d509dae5c415b02",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerpages/websites/get-certificates-by-portal"
       },
@@ -2452,9 +2452,9 @@
     },
     {
       "receipt": {
-        "bytes": 4425,
+        "bytes": 2769,
         "path": "power-platform/powerpages/websites/list-ssl-bindings-by-thumbprints",
-        "sha256": "2ba829635e0981fba1c563cf64fbd4abd17a965970b994408c56cf2b4ebdb60d",
+        "sha256": "423d34406728fcb646b75ccd2e095d837a96e207fddf5805ededd0386f076c68",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerpages/websites/list-ssl-bindings-by-thumbprints"
       },
@@ -2502,9 +2502,9 @@
     },
     {
       "receipt": {
-        "bytes": 4192,
+        "bytes": 2551,
         "path": "power-platform/powerpages/websites/set-portal-data-model-version",
-        "sha256": "f4c0cf408bf0d9125349ebedf6dc431633d610302cea38a2cc2bb79a48cf4c9f",
+        "sha256": "5c9c86b8c3223e41bc52b2fbe994a3690ade5d97e1aef4b987714942fd84cb86",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/powerpages/websites/set-portal-data-model-version"
       },
@@ -2622,9 +2622,9 @@
     },
     {
       "receipt": {
-        "bytes": 672,
+        "bytes": 2173,
         "path": "power-platform/support/known-issues",
-        "sha256": "8dac8d13957c5989c6296cff144ed81c45442af0b40235027bbdff3840f16d82",
+        "sha256": "d4c3b4c320988e554319cc83c58834821a68493c1113a6d06464caaf0ede5c34",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/support/known-issues"
       },
@@ -2632,9 +2632,9 @@
     },
     {
       "receipt": {
-        "bytes": 3768,
+        "bytes": 5531,
         "path": "power-platform/support/known-issues/get-known-issue",
-        "sha256": "61aed762f40a1dc240248bce546d3c92cff5c77164e070c3ad008c706645535e",
+        "sha256": "ed8eea06517015abebc90e4bf495fe4fa9578be9358561d5ca52b29d30635825",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/support/known-issues/get-known-issue"
       },
@@ -2672,9 +2672,9 @@
     },
     {
       "receipt": {
-        "bytes": 4129,
+        "bytes": 2397,
         "path": "power-platform/workflowsagent/dsr-compliance",
-        "sha256": "d57e69c84a2079b9622a83762c7a117db74f2bdde0f126bd2b4b73e1c0ea81f7",
+        "sha256": "ebbf2d380b0bb21c69f5b77d76330ff197d7a381cef33504583a27eb106c834f",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/workflowsagent/dsr-compliance"
       },
@@ -2712,9 +2712,9 @@
     },
     {
       "receipt": {
-        "bytes": 3286,
+        "bytes": 1673,
         "path": "power-platform/workflowsagent/dsr-compliance/delete-prompt",
-        "sha256": "6395b2f41261ec7e31787396f60613cf82c9d6abe18b0a8ee0bcb08f8dcfccd6",
+        "sha256": "628067ffe3aa32acebc195d78d2f28af2fdbb70c353faf58256c47e294f50174",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/workflowsagent/dsr-compliance/delete-prompt"
       },
@@ -2782,9 +2782,9 @@
     },
     {
       "receipt": {
-        "bytes": 2363,
+        "bytes": 4229,
         "path": "power-platform/workflowsagent/dsr-compliance/get-flow-runs-non-singleton",
-        "sha256": "8aedd90d5be8f40a9fbcd7992c484071eae4533a5599b19f049ced97f6a4fea9",
+        "sha256": "56de0cbe1a80cd5fdc2be613da91ba7ef8cf5c22148afc858f89ec04356e8260",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/workflowsagent/dsr-compliance/get-flow-runs-non-singleton"
       },
@@ -2792,9 +2792,9 @@
     },
     {
       "receipt": {
-        "bytes": 4119,
+        "bytes": 2272,
         "path": "power-platform/workflowsagent/dsr-compliance/get-flow-runs-singleton",
-        "sha256": "efa597bc853d854da502fdcacdbd4b3060e9ca0811113adbc04c321883880af1",
+        "sha256": "97ab3d0f72fa4dbc29e7e45feac0aa0354a639974cf3a68e203e0a044ead9ebb",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/workflowsagent/dsr-compliance/get-flow-runs-singleton"
       },
@@ -2832,9 +2832,9 @@
     },
     {
       "receipt": {
-        "bytes": 2532,
+        "bytes": 4432,
         "path": "power-platform/workflowsagent/dsr-compliance/get-run-history-data-non-singleton",
-        "sha256": "5e7224ef24d3a374ae04168d78f9949fd441af1127cf136bc9a4b148911cbdb6",
+        "sha256": "b3d5324c4e42c41c840e3ae3b2427d3782503b7cd3ea4c3e21cc79cf27e96505",
         "source": "power-platform",
         "upstream": "https://learn.microsoft.com/en-us/rest/api/power-platform/workflowsagent/dsr-compliance/get-run-history-data-non-singleton"
       },
