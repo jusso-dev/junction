@@ -6,10 +6,10 @@
       "receipt": {
         "bytes": 49561,
         "path": "specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json",
-        "revision": "c68d20cafe9d892414aadedb197a38562aabc438",
+        "revision": "3dc6e93c2b2521f438d5c79f6fd394d07da84200",
         "sha256": "a204fb911757d795a636de7e47bc9285f672744bd0c037db8191272c95654235",
         "source": "azure-log-analytics-query",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/c68d20cafe9d892414aadedb197a38562aabc438/specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/3dc6e93c2b2521f438d5c79f6fd394d07da84200/specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json"
       },
       "status": "imported"
     }
@@ -21,11 +21,11 @@
         "blob_sha": "47bffb5f2a7f4ddd3de28a32aa9590023ee71121",
         "bytes": 49561,
         "path": "specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/c68d20cafe9d892414aadedb197a38562aabc438/specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/3dc6e93c2b2521f438d5c79f6fd394d07da84200/specification/monitor/data-plane/OperationalInsights/stable/v1/OperationalInsights.json"
       }
     ],
-    "revision": "c68d20cafe9d892414aadedb197a38562aabc438",
+    "revision": "3dc6e93c2b2521f438d5c79f6fd394d07da84200",
     "source": "azure-log-analytics-query",
-    "tree_sha": "c68d20cafe9d892414aadedb197a38562aabc438"
+    "tree_sha": "3dc6e93c2b2521f438d5c79f6fd394d07da84200"
   }
 }

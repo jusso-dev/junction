@@ -12,9 +12,9 @@
     },
     {
       "receipt": {
-        "bytes": 8226,
+        "bytes": 6487,
         "path": "api-advanced-hunting",
-        "sha256": "ffc24feab3201a20f301670a6909ac92808d573f65f9c4357d7a67b796224955",
+        "sha256": "10fb904a0e48c746ed35dc4d04b98c500aa3afacee2bf4c36549aef9b3d97134",
         "source": "defender",
         "upstream": "https://learn.microsoft.com/en-us/defender-xdr/api-advanced-hunting"
       },
