@@ -18,7 +18,7 @@ anyhow.workspace = true
 clap.workspace = true
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "signal", "net", "sync", "process", "io-util"] }
 url = "2"
-toml = "0.8"
+toml = "1.1"
 rusqlite = { version = "0.43", features = ["bundled", "fallible_uint"] }
 sha2 = "0.11"
 ring = "0.17.14"

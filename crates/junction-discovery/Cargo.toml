@@ -11,7 +11,7 @@ serde_json.workspace = true
 anyhow.workspace = true
 junction-schema = { path = "../junction-schema" }
 serde.workspace = true
-toml = "0.8"
+toml = "1.1"
 url = "2"
 serde-saphyr = "2"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
