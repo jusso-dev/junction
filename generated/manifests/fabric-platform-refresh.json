@@ -1,14 +1,14 @@
 {
-  "bytes": 1162677,
+  "bytes": 1195955,
   "dependencies": [
     {
       "receipt": {
-        "bytes": 53310,
+        "bytes": 53458,
         "path": "common/definitions.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
-        "sha256": "d577540785228c0faa66d1022ae5efcb3f352e98ebbe85df36b58da5ad2bc214",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "sha256": "4070bdd96e281f585ef0aee96ada1e2b98ccac85aaa719698613b97a5125481f",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/common/definitions.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/common/definitions.json"
       },
       "status": "dependency"
     },
@@ -16,10 +16,10 @@
       "receipt": {
         "bytes": 7873,
         "path": "platform/definitions/actorAutoDetectionRules.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "611e033c82944b03a3d6882690c9d3df4cb7e42dd1b30bf7810a25bdf7f2b9b9",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/actorAutoDetectionRules.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/actorAutoDetectionRules.json"
       },
       "status": "dependency"
     },
@@ -27,10 +27,10 @@
       "receipt": {
         "bytes": 11318,
         "path": "platform/definitions/catalog.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "79e91252f35ca7dd0bc7fffda5161198c42bcedd7ab534b5d675709e894eb81c",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/catalog.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/catalog.json"
       },
       "status": "dependency"
     },
@@ -38,10 +38,10 @@
       "receipt": {
         "bytes": 66422,
         "path": "platform/definitions/connections.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "ab9e467ae26787b3f0997b3d9b468d552db5ebef1c2ddc3cf9edaa324d412f28",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/connections.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/connections.json"
       },
       "status": "dependency"
     },
@@ -49,10 +49,10 @@
       "receipt": {
         "bytes": 33940,
         "path": "platform/definitions/deploymentPipelines.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "65aefb7d0a8c84204fdd1654d525ed1fa98915eee01802743dd421edc2aef858",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/deploymentPipelines.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/deploymentPipelines.json"
       },
       "status": "dependency"
     },
@@ -60,10 +60,10 @@
       "receipt": {
         "bytes": 20352,
         "path": "platform/definitions/externaldatasharing.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "f5d99ffef13ee478ec031e7d52ffe7913d661c57019d19657a4ad904d05d96a1",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/externaldatasharing.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/externaldatasharing.json"
       },
       "status": "dependency"
     },
@@ -71,10 +71,10 @@
       "receipt": {
         "bytes": 26084,
         "path": "platform/definitions/gateways.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "89569fcf14aa9fc9051329dd701de6676b5a66edb940fba1ba3ec2b8c0c6b2f6",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/gateways.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/gateways.json"
       },
       "status": "dependency"
     },
@@ -82,10 +82,10 @@
       "receipt": {
         "bytes": 35240,
         "path": "platform/definitions/gitIntegration.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "7984fe2e9e66ce45d42bae75c33b85e13dccb750b9c83a39b0c29aa1983f3073",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/gitIntegration.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/gitIntegration.json"
       },
       "status": "dependency"
     },
@@ -93,10 +93,10 @@
       "receipt": {
         "bytes": 7508,
         "path": "platform/definitions/managedPrivateEndpoint.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "07733a54189d2608d4daf59d88925c49193ed2bca32eb5ec25e79448334cdb1e",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/managedPrivateEndpoint.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/managedPrivateEndpoint.json"
       },
       "status": "dependency"
     },
@@ -104,10 +104,21 @@
       "receipt": {
         "bytes": 14675,
         "path": "platform/definitions/microsoftIQ.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "d30a7b12b1b0a87c456055576747f792cb61479d1657461f3fdb3b3c1ec257ee",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/microsoftIQ.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/microsoftIQ.json"
+      },
+      "status": "dependency"
+    },
+    {
+      "receipt": {
+        "bytes": 9245,
+        "path": "platform/definitions/outboundIpFirewallRule.json",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "sha256": "70015f537ad4c972dfbfd99c7a5a9f7d58e57c89a94364b695cf9dd079d985d5",
+        "source": "fabric",
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/outboundIpFirewallRule.json"
       },
       "status": "dependency"
     },
@@ -115,10 +126,10 @@
       "receipt": {
         "bytes": 124964,
         "path": "platform/definitions/platform.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "cddbff54209650306e616383f16929c309e16b8d58074f7d142907a9f887c851",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/platform.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/platform.json"
       },
       "status": "dependency"
     },
@@ -126,10 +137,10 @@
       "receipt": {
         "bytes": 7106,
         "path": "platform/definitions/relations.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "937e53883b2820ffa27ff22bb51346b9fed42d88e0f207d69be618f8860b5ffd",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/relations.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/relations.json"
       },
       "status": "dependency"
     },
@@ -137,10 +148,10 @@
       "receipt": {
         "bytes": 4338,
         "path": "platform/definitions/surgeProtection.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "440532b988d60dbe2425cf2dc9291f120126a198e158040f4bb38b1f19e9dd5a",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/surgeProtection.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/surgeProtection.json"
       },
       "status": "dependency"
     },
@@ -148,10 +159,10 @@
       "receipt": {
         "bytes": 7645,
         "path": "platform/definitions/surgeProtectionActors.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "a754e1ab7b622e8e4d0056a2e21671bdb95bfe4c22a45792b4f2e846e947449e",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/surgeProtectionActors.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/surgeProtectionActors.json"
       },
       "status": "dependency"
     },
@@ -159,10 +170,10 @@
       "receipt": {
         "bytes": 2269,
         "path": "platform/definitions/tags.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "f469cfe26b1f06944b9e7869aac28ebb96f366e0e96808c395c8c242b30d9a90",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/tags.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/tags.json"
       },
       "status": "dependency"
     },
@@ -170,10 +181,10 @@
       "receipt": {
         "bytes": 4605,
         "path": "platform/definitions/workspaceCmk.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "8e1e893da25bd3a97dafe6f126acd4756014dd72f0e2f4e8a8ff7c6c3ec5ac65",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/workspaceCmk.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/workspaceCmk.json"
       },
       "status": "dependency"
     },
@@ -181,21 +192,21 @@
       "receipt": {
         "bytes": 15789,
         "path": "platform/definitions/workspaceNetworkingPolicy.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
         "sha256": "1c269c6669f4b30495078ca8a52752bc85f5f2876c3231cd9541a0360c323758",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/definitions/workspaceNetworkingPolicy.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/workspaceNetworkingPolicy.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
-        "bytes": 18690,
+        "bytes": 19009,
         "path": "common/job_scheduling.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
-        "sha256": "b3718bab14bb5a3c53e40c8000752f168967466dc3d9d1c83333936cbf119948",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "sha256": "8a1b9bd16a31391dd0165dc568f75295ff0388d98b3d03d61a26c64ec41979de",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/common/job_scheduling.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/common/job_scheduling.json"
       },
       "status": "dependency"
     }
@@ -203,12 +214,12 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 700549,
+        "bytes": 724115,
         "path": "platform/swagger.json",
-        "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
-        "sha256": "d8245cec48f1928f5931726634af9506498f85e4807db4cc3fca8e64c2820a5f",
+        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "sha256": "b9f3e1a4dac58099977e89effe5f39a69d27fb038518a93eb5d95cbfb0294fce",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/swagger.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/swagger.json"
       },
       "status": "imported"
     }
@@ -217,14 +228,14 @@
   "inventory": {
     "documents": [
       {
-        "blob_sha": "00ea2271d9b3c2a52380dd27eed0872f1bfe5bfc",
-        "bytes": 700549,
+        "blob_sha": "a6fac27c1c989e2b648fe8f9369839f9774f17d8",
+        "bytes": 724115,
         "path": "platform/swagger.json",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/e2ebfafd2650b41017d85e5dbfa5cf15af96efd6/platform/swagger.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/swagger.json"
       }
     ],
-    "revision": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6",
+    "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
     "source": "fabric",
-    "tree_sha": "e2ebfafd2650b41017d85e5dbfa5cf15af96efd6"
+    "tree_sha": "178f5df1e332c10356ca37d5a2262dc2090f8691"
   }
 }

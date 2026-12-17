@@ -1,15 +1,15 @@
 {
-  "bytes": 45272484,
+  "bytes": 45284989,
   "dependencies": [],
   "documents": [
     {
       "receipt": {
-        "bytes": 45272484,
+        "bytes": 45284989,
         "path": "openapi/v1.0/openapi.yaml",
-        "revision": "060cc9c14be4c609042c96681794009353d936a6",
-        "sha256": "bf8382bd2413ae11b32d43d2ff381be4e70e1519a0363a99b3d7a76c1298c638",
+        "revision": "3b4f454d217534ce29fe01d4132dd17a3ce3f415",
+        "sha256": "6e5794f5885c391b0d3cee1d966451f55a283fbf947fcd2c51445ee9d8fe0497",
         "source": "graph",
-        "upstream": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/060cc9c14be4c609042c96681794009353d936a6/openapi/v1.0/openapi.yaml"
+        "upstream": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/3b4f454d217534ce29fe01d4132dd17a3ce3f415/openapi/v1.0/openapi.yaml"
       },
       "status": "imported"
     }
@@ -18,14 +18,14 @@
   "inventory": {
     "documents": [
       {
-        "blob_sha": "99fa3bcb2a3f04a4acf28b1fbb0096e06360600b",
-        "bytes": 45272484,
+        "blob_sha": "84884265ed8ea21e260f10e95f089860a0d855cd",
+        "bytes": 45284989,
         "path": "openapi/v1.0/openapi.yaml",
-        "upstream": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/060cc9c14be4c609042c96681794009353d936a6/openapi/v1.0/openapi.yaml"
+        "upstream": "https://raw.githubusercontent.com/microsoftgraph/msgraph-metadata/3b4f454d217534ce29fe01d4132dd17a3ce3f415/openapi/v1.0/openapi.yaml"
       }
     ],
-    "revision": "060cc9c14be4c609042c96681794009353d936a6",
+    "revision": "3b4f454d217534ce29fe01d4132dd17a3ce3f415",
     "source": "graph",
-    "tree_sha": "060cc9c14be4c609042c96681794009353d936a6"
+    "tree_sha": "3b4f454d217534ce29fe01d4132dd17a3ce3f415"
   }
 }

@@ -452,9 +452,9 @@
     },
     {
       "receipt": {
-        "bytes": 3558,
+        "bytes": 3875,
         "path": "api/get-all-vulnerabilities-by-machines",
-        "sha256": "53647cd1d92fb3e37cb458de91c41407e365ecddf350e91aad788fa823f1efe1",
+        "sha256": "029442fa47edce405fcf797fa035b87b32602fecb073ec5b0e19403854c92c56",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-all-vulnerabilities-by-machines"
       },
@@ -482,9 +482,9 @@
     },
     {
       "receipt": {
-        "bytes": 22083,
+        "bytes": 22509,
         "path": "api/get-assessment-methods-properties",
-        "sha256": "d8a44ba6f2dc25ced3403e52aab41744e07cfd80580905bcd1ec1338bcfe7774",
+        "sha256": "9b308cbb18a37ac4ce93a5752017909a0d8c202a8a03496bda95e1a1455dc1e4",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-methods-properties"
       },
@@ -512,9 +512,9 @@
     },
     {
       "receipt": {
-        "bytes": 14478,
+        "bytes": 14769,
         "path": "api/get-assessment-software-inventory",
-        "sha256": "7c5149349c075b5fa068674c2f484d5d08ed3d33c15a02eeb78bfb9fea53ef10",
+        "sha256": "63e085bd38c26ab41ed05140e3cb3118d8cd2790bf3b759658bbef493343b7c1",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-inventory"
       },
@@ -522,9 +522,9 @@
     },
     {
       "receipt": {
-        "bytes": 35817,
+        "bytes": 36400,
         "path": "api/get-assessment-software-vulnerabilities",
-        "sha256": "91a5b3d0737d9e9c022f49fc14943eebbc62a045d9713661c9c9109a32bbda38",
+        "sha256": "c3b285cc961022447d744172a43f43fa9ce2b17f543f398090b0bdbe12e8c7c5",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-vulnerabilities"
       },
@@ -562,9 +562,9 @@
     },
     {
       "receipt": {
-        "bytes": 2750,
+        "bytes": 3049,
         "path": "api/get-discovered-vulnerabilities",
-        "sha256": "bc08b7f880d0d9dbe1d548ca9bd0a5438d6456467fe37fafd27790efac267ba5",
+        "sha256": "6b61f79885bb1537aae71291e92534d6f2054377c002fcccbed65619a86e0824",
         "source": "defender-endpoint",
         "upstream": "https://learn.microsoft.com/en-us/defender-endpoint/api/get-discovered-vulnerabilities"
       },
@@ -1353,5 +1353,5 @@
   ],
   "imported": 135,
   "kind": "documentation",
-  "revision": "b5d608f31f9accf501a55f56198cef2485a720cd7d318ad76aabfdd98e689b76"
+  "revision": "e67c28734cbc181d163dce0175ae5de3b96a583e3cc6b6a151e39c59ccadeed0"
 }
