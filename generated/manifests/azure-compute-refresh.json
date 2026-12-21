@@ -5,10 +5,10 @@
       "receipt": {
         "bytes": 21347,
         "path": "specification/common-types/resource-management/v3/types.json",
-        "revision": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+        "revision": "32702149e983ba474397dc5e5f5db719bff3a7d0",
         "sha256": "8f69ddbcdd8f3df61a156a129e70db08b3a03f2ec710de07f30273ec27492de3",
         "source": "azure-compute",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/da3bbe59ba9d7c03f07679671bbdf2112a86abf0/specification/common-types/resource-management/v3/types.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/32702149e983ba474397dc5e5f5db719bff3a7d0/specification/common-types/resource-management/v3/types.json"
       },
       "status": "dependency"
     },
@@ -16,10 +16,10 @@
       "receipt": {
         "bytes": 7631,
         "path": "specification/compute/resource-manager/Microsoft.Compute/Compute/common-types/v1/common.json",
-        "revision": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+        "revision": "32702149e983ba474397dc5e5f5db719bff3a7d0",
         "sha256": "0339076f3c6bbbeaa6a4d017b3216c50b92c4bf8d7282807480e682afe3e13c1",
         "source": "azure-compute",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/da3bbe59ba9d7c03f07679671bbdf2112a86abf0/specification/compute/resource-manager/Microsoft.Compute/Compute/common-types/v1/common.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/32702149e983ba474397dc5e5f5db719bff3a7d0/specification/compute/resource-manager/Microsoft.Compute/Compute/common-types/v1/common.json"
       },
       "status": "dependency"
     }
@@ -29,10 +29,10 @@
       "receipt": {
         "bytes": 1064701,
         "path": "specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json",
-        "revision": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+        "revision": "32702149e983ba474397dc5e5f5db719bff3a7d0",
         "sha256": "47d4ceaceda9edf1f64f5f4b5ed50b30de089d2a8ba8170ca680dea66c2fec86",
         "source": "azure-compute",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/da3bbe59ba9d7c03f07679671bbdf2112a86abf0/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/32702149e983ba474397dc5e5f5db719bff3a7d0/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json"
       },
       "status": "imported"
     }
@@ -44,11 +44,11 @@
         "blob_sha": "f1eea099c35868ecc17063b763b516354f1a9754",
         "bytes": 1064701,
         "path": "specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/da3bbe59ba9d7c03f07679671bbdf2112a86abf0/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/32702149e983ba474397dc5e5f5db719bff3a7d0/specification/compute/resource-manager/Microsoft.Compute/Compute/stable/2026-04-01/ComputeRP.json"
       }
     ],
-    "revision": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0",
+    "revision": "32702149e983ba474397dc5e5f5db719bff3a7d0",
     "source": "azure-compute",
-    "tree_sha": "da3bbe59ba9d7c03f07679671bbdf2112a86abf0"
+    "tree_sha": "32702149e983ba474397dc5e5f5db719bff3a7d0"
   }
 }
