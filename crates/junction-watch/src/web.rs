@@ -22,7 +22,7 @@ use axum::{
     response::{IntoResponse, Redirect, Response},
     routing::{get, post},
 };
-use maud::{DOCTYPE, Markup, PreEscaped, html};
+use maud::{DOCTYPE, Html, html};
 use serde::Deserialize;
 use std::{sync::Arc, time::Duration};
 
@@ -153,7 +153,7 @@ fn csrf_ok(session: &Session, supplied: &str) -> bool {
 }
 
 enum Page {
-    Html(Markup),
+    Html(Html),
     Redirect(&'static str),
     Status(StatusCode, &'static str),
 }
@@ -173,7 +173,7 @@ impl IntoResponse for Page {
 
 // ---------- layout ----------
 
-fn layout(title: &str, session: Option<&Session>, active: &str, body: Markup) -> Markup {
+fn layout(title: &str, session: Option<&Session>, active: &str, body: Html) -> Html {
     html! {
         (DOCTYPE)
         html lang="en-AU" {
@@ -207,7 +207,7 @@ fn layout(title: &str, session: Option<&Session>, active: &str, body: Markup) ->
     }
 }
 
-fn badge(state: CapabilityState) -> Markup {
+fn badge(state: CapabilityState) -> Html {
     let (class, label) = match state {
         CapabilityState::Available => ("ok", "Available"),
         CapabilityState::AvailableWithLimitations => ("warn", "Available, with limits"),
@@ -221,7 +221,7 @@ fn badge(state: CapabilityState) -> Markup {
     html! { span class={"badge " (class)} { (label) } }
 }
 
-fn when(ts: Option<&str>) -> Markup {
+fn when(ts: Option<&str>) -> Html {
     match ts.and_then(|t| Instant::parse(t).ok()) {
         Some(t) => {
             let ago = Instant::now().since(t).as_secs();
@@ -694,10 +694,7 @@ async fn action_subscribe<U: Upstream + 'static>(
 }
 
 async fn css() -> impl IntoResponse {
-    (
-        [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
-        PreEscaped(CSS).into_string(),
-    )
+    ([(header::CONTENT_TYPE, "text/css; charset=utf-8")], CSS)
 }
 
 const CSS: &str = r#"
