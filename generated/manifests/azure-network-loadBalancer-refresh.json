@@ -1,80 +1,80 @@
 {
-  "bytes": 2165969,
+  "bytes": 2168153,
   "dependencies": [
     {
       "receipt": {
         "bytes": 23221,
         "path": "specification/common-types/resource-management/v5/types.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
         "sha256": "66767620b8edfbc04093c76b78d168cc59822cd9da1e726d35a9d45b73e642c1",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/common-types/resource-management/v5/types.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/common-types/resource-management/v5/types.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
-        "bytes": 276638,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/common.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "cf2432c775e9633afcdbb967a39c4f2254f8f904028cb11ee22bf0d05c4b56d2",
+        "bytes": 277358,
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/common.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "a323588c0f8527d1bb1e2850e439522d3c72a324d7f4beaf88fa48b78e58182d",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/common.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/common.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
         "bytes": 789744,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/virtualNetwork.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "147e56f0ace99782eb6a24f60f425e0e8901f3358bf2cdd6ee2bae914303d461",
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/virtualNetwork.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "a917f37f417939e774a2a98d56bd2a0d7775c30dab6c608894977c81db256eba",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/virtualNetwork.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/virtualNetwork.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
-        "bytes": 205673,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/applicationGateway.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "53dfae1370762c437dfe17ff1cd7d5d446fa68cc55840271be7660518d3d45ab",
+        "bytes": 207137,
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/applicationGateway.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "681931108a5e49e5ed253ce078c5da35f5fd8c45288cd35e386890de99fafc09",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/applicationGateway.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/applicationGateway.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
         "bytes": 343809,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/expressRoute.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "1bfc96576bb69f7925a9d81b0a2ed8edae91415d43a6eec33693ee02ba75b90e",
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/expressRoute.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "72600450cc4091988d29596cac7aae991db74f4f4528a0500e8e08490d3d7de4",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/expressRoute.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/expressRoute.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
         "bytes": 231988,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/networkGateway.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "7155d0271ac13f0a1ce06883d87cedeee9a64c0b852092bf806b0389b7677356",
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/networkGateway.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "536e3439fae3ac2945efcbd28b589009c41d080461eec86051d7027984325911",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/networkGateway.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/networkGateway.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
         "bytes": 190012,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/networkWatcher.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "70d5965a4ff793689718420354c071eaf7cdcc565a1c33c62d05464d878e1340",
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/networkWatcher.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "27346c7ca48cf2f4bfaca052b9ff8aae0bd57073c98d499d7d9ad20adca62535",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/networkWatcher.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/networkWatcher.json"
       },
       "status": "dependency"
     }
@@ -83,11 +83,11 @@
     {
       "receipt": {
         "bytes": 104884,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "755b138e024907f31afe3cf06a9a029d76c127f084f61207d0996f8ca2cd522b",
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/loadBalancer.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "22f78695a4871bf27167f082e2137da2c1e069d7e74ed138a34880e2456a3588",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/loadBalancer.json"
       },
       "status": "imported"
     }
@@ -96,14 +96,14 @@
   "inventory": {
     "documents": [
       {
-        "blob_sha": "b7e593a2e76c3d77984cc89bafbd4fc1a430f0a0",
+        "blob_sha": "58002827a4d64cc763f95289db4f3b512e12f826",
         "bytes": 104884,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/loadBalancer.json"
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/loadBalancer.json",
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/loadBalancer.json"
       }
     ],
-    "revision": "070dfb67323640a861c5503b240732ad14641acd",
+    "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
     "source": "azure-network",
-    "tree_sha": "070dfb67323640a861c5503b240732ad14641acd"
+    "tree_sha": "5bdf8f572b8438e054797e949ea3486d951a2f46"
   }
 }

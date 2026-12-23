@@ -1,25 +1,25 @@
 {
-  "bytes": 353560,
+  "bytes": 354628,
   "dependencies": [
     {
       "receipt": {
         "bytes": 23221,
         "path": "specification/common-types/resource-management/v5/types.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
         "sha256": "66767620b8edfbc04093c76b78d168cc59822cd9da1e726d35a9d45b73e642c1",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/common-types/resource-management/v5/types.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/common-types/resource-management/v5/types.json"
       },
       "status": "dependency"
     },
     {
       "receipt": {
-        "bytes": 276638,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/common.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "cf2432c775e9633afcdbb967a39c4f2254f8f904028cb11ee22bf0d05c4b56d2",
+        "bytes": 277358,
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/common.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "a323588c0f8527d1bb1e2850e439522d3c72a324d7f4beaf88fa48b78e58182d",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/common.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/common.json"
       },
       "status": "dependency"
     }
@@ -27,12 +27,12 @@
   "documents": [
     {
       "receipt": {
-        "bytes": 53701,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/firewall.json",
-        "revision": "070dfb67323640a861c5503b240732ad14641acd",
-        "sha256": "c581e8e6d74a4d2e7766dae14ebe943cdcdf3e7c48638ed546ae6073c7387ed6",
+        "bytes": 54049,
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/firewall.json",
+        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "sha256": "3f38b7141ca32787d3855648b960b533968a790f73e07189d00bd2c391fbdc61",
         "source": "azure-network",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/firewall.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/firewall.json"
       },
       "status": "imported"
     }
@@ -41,14 +41,14 @@
   "inventory": {
     "documents": [
       {
-        "blob_sha": "e411d3f28fe041256037c968ba8256f8aab65c16",
-        "bytes": 53701,
-        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/firewall.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/070dfb67323640a861c5503b240732ad14641acd/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-05-01/firewall.json"
+        "blob_sha": "88ebb015dc7c5941eec71c4073543b66dfeabd1a",
+        "bytes": 54049,
+        "path": "specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/firewall.json",
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/network/resource-manager/Microsoft.Network/Network/stable/2026-07-01/firewall.json"
       }
     ],
-    "revision": "070dfb67323640a861c5503b240732ad14641acd",
+    "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
     "source": "azure-network",
-    "tree_sha": "070dfb67323640a861c5503b240732ad14641acd"
+    "tree_sha": "5bdf8f572b8438e054797e949ea3486d951a2f46"
   }
 }

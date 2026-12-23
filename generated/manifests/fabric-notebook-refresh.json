@@ -5,10 +5,10 @@
       "receipt": {
         "bytes": 53458,
         "path": "common/definitions.json",
-        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
         "sha256": "4070bdd96e281f585ef0aee96ada1e2b98ccac85aaa719698613b97a5125481f",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/common/definitions.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/common/definitions.json"
       },
       "status": "dependency"
     },
@@ -16,10 +16,10 @@
       "receipt": {
         "bytes": 14360,
         "path": "common/spark_definitions.json",
-        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
         "sha256": "67807ffd489805e338b13a2830a958eca8fb210081acd09e43b7692be9b29f8e",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/common/spark_definitions.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/common/spark_definitions.json"
       },
       "status": "dependency"
     },
@@ -27,10 +27,10 @@
       "receipt": {
         "bytes": 31511,
         "path": "notebook/definitions.json",
-        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
         "sha256": "ca9771788844257425328cf7086ce7cc17844b2bdc7be1624c3c27581b48fd20",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/notebook/definitions.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/notebook/definitions.json"
       },
       "status": "dependency"
     },
@@ -38,10 +38,10 @@
       "receipt": {
         "bytes": 19009,
         "path": "common/job_scheduling.json",
-        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
         "sha256": "8a1b9bd16a31391dd0165dc568f75295ff0388d98b3d03d61a26c64ec41979de",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/common/job_scheduling.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/common/job_scheduling.json"
       },
       "status": "dependency"
     },
@@ -49,10 +49,10 @@
       "receipt": {
         "bytes": 124964,
         "path": "platform/definitions/platform.json",
-        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
         "sha256": "cddbff54209650306e616383f16929c309e16b8d58074f7d142907a9f887c851",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/platform/definitions/platform.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/platform/definitions/platform.json"
       },
       "status": "dependency"
     }
@@ -62,10 +62,10 @@
       "receipt": {
         "bytes": 47327,
         "path": "notebook/swagger.json",
-        "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+        "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
         "sha256": "3e5ddc14cbe3c31d6bfcbcb15fdb7543254b0c8de487deff38cd1f548daca246",
         "source": "fabric",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/notebook/swagger.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/notebook/swagger.json"
       },
       "status": "imported"
     }
@@ -77,11 +77,11 @@
         "blob_sha": "89702fd54d91b0fc6f31b67ed0f9f89ec85a9296",
         "bytes": 47327,
         "path": "notebook/swagger.json",
-        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/178f5df1e332c10356ca37d5a2262dc2090f8691/notebook/swagger.json"
+        "upstream": "https://raw.githubusercontent.com/microsoft/fabric-rest-api-specs/13c6764e0b2e213b8a3df5ce58b04bbff841aa56/notebook/swagger.json"
       }
     ],
-    "revision": "178f5df1e332c10356ca37d5a2262dc2090f8691",
+    "revision": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56",
     "source": "fabric",
-    "tree_sha": "178f5df1e332c10356ca37d5a2262dc2090f8691"
+    "tree_sha": "13c6764e0b2e213b8a3df5ce58b04bbff841aa56"
   }
 }
