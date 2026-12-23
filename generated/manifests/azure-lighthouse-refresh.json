@@ -5,10 +5,10 @@
       "receipt": {
         "bytes": 21347,
         "path": "specification/common-types/resource-management/v3/types.json",
-        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "revision": "8698bdaff368040f1ef06b442fd978df5bd3a152",
         "sha256": "8f69ddbcdd8f3df61a156a129e70db08b3a03f2ec710de07f30273ec27492de3",
         "source": "azure-lighthouse",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/common-types/resource-management/v3/types.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/8698bdaff368040f1ef06b442fd978df5bd3a152/specification/common-types/resource-management/v3/types.json"
       },
       "status": "dependency"
     }
@@ -18,10 +18,10 @@
       "receipt": {
         "bytes": 43634,
         "path": "specification/managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices/stable/2022-10-01/managedservices.json",
-        "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+        "revision": "8698bdaff368040f1ef06b442fd978df5bd3a152",
         "sha256": "d59a7f8afee78071e15cb0914c1002a60374db7912b8c53dd971c00b8e414b3c",
         "source": "azure-lighthouse",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices/stable/2022-10-01/managedservices.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/8698bdaff368040f1ef06b442fd978df5bd3a152/specification/managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices/stable/2022-10-01/managedservices.json"
       },
       "status": "imported"
     }
@@ -33,11 +33,11 @@
         "blob_sha": "15e21bb00823234c9acb85ee1a73030f58314dce",
         "bytes": 43634,
         "path": "specification/managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices/stable/2022-10-01/managedservices.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/5bdf8f572b8438e054797e949ea3486d951a2f46/specification/managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices/stable/2022-10-01/managedservices.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/8698bdaff368040f1ef06b442fd978df5bd3a152/specification/managedservices/resource-manager/Microsoft.ManagedServices/ManagedServices/stable/2022-10-01/managedservices.json"
       }
     ],
-    "revision": "5bdf8f572b8438e054797e949ea3486d951a2f46",
+    "revision": "8698bdaff368040f1ef06b442fd978df5bd3a152",
     "source": "azure-lighthouse",
-    "tree_sha": "5bdf8f572b8438e054797e949ea3486d951a2f46"
+    "tree_sha": "8698bdaff368040f1ef06b442fd978df5bd3a152"
   }
 }
