@@ -197,7 +197,64 @@ impl MicrosoftCloud {
         })
     }
 }
+impl CloudService {
+    /// For automatic (session) routing: the service whose host serves an
+    /// operation, and the service whose token audience it needs. Defender for
+    /// Endpoint is served from the Defender XDR host with its own audience.
+    /// `None` means the operation has no automatic route (customer-specific
+    /// hosts such as Key Vault data planes, or non-Entra API keys).
+    pub fn route(operation_id: &str) -> Option<(Self, Self)> {
+        let prefix = |p: &str| operation_id.starts_with(p);
+        let both = |service| Some((service, service));
+        if prefix("defender.endpoint.") {
+            Some((Self::DefenderXdr, Self::DefenderEndpoint))
+        } else if prefix("defender.xdr.") {
+            both(Self::DefenderXdr)
+        } else if prefix("graph.") {
+            both(Self::Graph)
+        } else if prefix("azure.log_analytics_query.") {
+            both(Self::LogAnalytics)
+        } else if prefix("fabric.") {
+            both(Self::Fabric)
+        } else if prefix("power_bi.") {
+            both(Self::PowerBi)
+        } else if prefix("power_platform.") {
+            both(Self::PowerPlatform)
+        } else if prefix("m365.office_365_management.") {
+            both(Self::Office365Management)
+        } else if prefix("azure.key_vault_") || prefix("defender.cloud_apps.") {
+            None
+        } else if prefix("azure.")
+            || prefix("sentinel.")
+            || prefix("defender.cloud.")
+            || prefix("purview.")
+        {
+            both(Self::Arm)
+        } else {
+            None
+        }
+    }
+}
 impl CloudEndpoints {
+    /// Every token audience this cloud defines, for clearing cached tokens.
+    pub fn audiences(&self) -> Vec<String> {
+        [
+            &self.graph,
+            &self.arm,
+            &self.defender_xdr,
+            &self.defender_endpoint,
+            &self.azure_devops,
+            &self.fabric,
+            &self.power_platform,
+            &self.power_bi,
+            &self.log_analytics,
+            &self.office365_management,
+        ]
+        .into_iter()
+        .flatten()
+        .filter_map(|target| target.audience.clone())
+        .collect()
+    }
     pub fn validate(&self) -> Result<()> {
         validate_endpoint(&self.authority, true)?;
         for target in [
@@ -316,6 +373,30 @@ fn validate_endpoint(value: &str, origin_only: bool) -> Result<Url> {
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn session_routes_cover_entra_services_and_skip_customer_hosts() {
+        use super::CloudService::*;
+        let route = super::CloudService::route;
+        assert_eq!(route("graph.users.list"), Some((Graph, Graph)));
+        assert_eq!(
+            route("defender.endpoint.machines.list"),
+            Some((DefenderXdr, DefenderEndpoint))
+        );
+        assert_eq!(
+            route("defender.xdr.incidents.list"),
+            Some((DefenderXdr, DefenderXdr))
+        );
+        assert_eq!(route("sentinel.incidents.list"), Some((Arm, Arm)));
+        assert_eq!(route("defender.cloud.alerts.list"), Some((Arm, Arm)));
+        assert_eq!(
+            route("azure.log_analytics_query.query.execute"),
+            Some((LogAnalytics, LogAnalytics))
+        );
+        assert_eq!(route("power_bi.rest.groups.list"), Some((PowerBi, PowerBi)));
+        assert_eq!(route("azure.key_vault_secrets.secrets.list"), None);
+        assert_eq!(route("defender.cloud_apps.alerts.list"), None);
+        assert_eq!(route("unknown.thing"), None);
+    }
     #[test]
     fn fabric_has_a_service_audience_without_sovereign_fallback() {
         use super::*;

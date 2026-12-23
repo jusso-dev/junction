@@ -210,6 +210,9 @@ impl<S: CredentialStore> StoredTokens<S> {
     pub fn new(store: S) -> Self {
         Self { store }
     }
+    pub(crate) fn store(&self) -> &S {
+        &self.store
+    }
     pub fn save(&self, request: &TokenRequest, token: &AccessToken) -> Result<()> {
         self.save_with_refresh(request, token, None)
     }
@@ -357,7 +360,11 @@ fn account(request: &TokenRequest) -> Result<String> {
     let key = request.key()?;
     if !matches!(
         request.flow,
-        AuthFlow::DeviceCode | AuthFlow::Pkce | AuthFlow::AuthorizationCode | AuthFlow::ApiKey
+        AuthFlow::DeviceCode
+            | AuthFlow::Pkce
+            | AuthFlow::AuthorizationCode
+            | AuthFlow::ApiKey
+            | AuthFlow::Session
     ) {
         bail!("persistent tokens require an interactive or operator-supplied credential profile");
     }

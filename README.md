@@ -100,6 +100,7 @@ runs. MCP and HTTP agents never see a prompt; they get a structured
 | --- | --- |
 | `client_credentials`, `certificate`, `workload_identity`, `external_bearer`, `on_behalf_of` | Environment-supplied app credentials |
 | `managed_identity` | Azure VMs (IMDS), App Service/Functions, Azure Arc and Cloud Shell, detected from each host's environment |
+| `session` | `junction login --tenant <t>`: one `az login`-style sign-in for Graph/Intune, Azure, Defender and Log Analytics; no `--context` needed afterwards ([details](docs/AUTHENTICATION.md#sign-in-once-junction-login)) |
 | `device_code`, `pkce` | `junction auth login` (device code or browser with a loopback redirect), with renewal |
 | `azure_cli` | Optional: reuse an existing `az login` (Junction never requires the Azure CLI) |
 | `api_key` | Out-of-band keys: Defender for Cloud Apps tokens, Azure DevOps PATs, subscription/function keys, SAS query strings |

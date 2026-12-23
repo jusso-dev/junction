@@ -9,13 +9,46 @@ use junction_auth::{
 use serde_json::json;
 use std::{path::PathBuf, time::Duration};
 
+/// Falls back to the `junction login` session when no context is selected.
 fn request(cli: &Cli, file: &Option<PathBuf>) -> Result<TokenRequest> {
-    let bytes = match (file, crate::one_context(&cli.context)?) {
-        (Some(file), None) => context_store::read_file(file)?,
-        (None, Some(name)) => context_store::read(&cli.contexts_directory, name)?,
-        _ => bail!("select exactly one named context or context file"),
-    };
+    let bytes = crate::selected_context(&cli.context, &cli.contexts_directory, file.as_deref())?;
     context_token_request(&bytes)
+}
+/// Device-code sign-in shared by `auth login` and `junction login`. The
+/// human-facing user code is printed; the secret device code never is.
+pub async fn device_login(
+    request: &TokenRequest,
+    client_id: &str,
+    timeout: Duration,
+) -> Result<(
+    AccessToken,
+    Option<junction_auth::refresh::RefreshCredential>,
+)> {
+    let provider = DeviceCodeProvider::new(client_id.to_owned())?;
+    let login = async {
+        let mut session = provider.begin(request).await?;
+        eprintln!(
+            "Open {} and enter {}",
+            session.prompt().verification_uri,
+            session.prompt().user_code
+        );
+        loop {
+            match provider.poll(&mut session).await? {
+                DevicePoll::Pending {
+                    retry_after_seconds,
+                } => tokio::time::sleep(Duration::from_secs(retry_after_seconds.max(1))).await,
+                DevicePoll::Authenticated(token) => {
+                    return Ok::<_, anyhow::Error>((token, session.take_refresh_credential()));
+                }
+            }
+        }
+    };
+    tokio::select! {
+        result = tokio::time::timeout(timeout, login) => {
+            result.map_err(|_| anyhow::anyhow!("interactive login timed out"))?
+        }
+        _ = tokio::signal::ctrl_c() => bail!("interactive login cancelled"),
+    }
 }
 /// No interactive fallback: an agent cannot accidentally initiate a login prompt.
 pub async fn acquire(request: &TokenRequest) -> Result<AccessToken> {
@@ -31,6 +64,17 @@ async fn acquire_with(request: &TokenRequest, interactive: bool) -> Result<Acces
     }
     if request.flow == AuthFlow::AzureCli {
         return junction_auth::azure_cli::acquire(request).await;
+    }
+    if request.flow == AuthFlow::Session {
+        if !OsCredentialStore::available() {
+            bail!("OS credential storage is unavailable on this platform");
+        }
+        let _lock = crate::credential_lock::CredentialLock::acquire_id(
+            &junction_auth::session::lock_id(request)?,
+        )?;
+        return junction_auth::session::Sessions::new(OsCredentialStore)
+            .acquire(request, crate::session_cli::slot(&request.audience))
+            .await;
     }
     if matches!(request.flow, AuthFlow::DeviceCode | AuthFlow::Pkce) {
         if !OsCredentialStore::available() {
@@ -78,6 +122,20 @@ where
     Ok(renewed.access_token)
 }
 fn status(request: &TokenRequest) -> Result<serde_json::Value> {
+    if request.flow == AuthFlow::Session {
+        let sign_ins = if OsCredentialStore::available() {
+            junction_auth::session::Sessions::new(OsCredentialStore).status(request)?
+        } else {
+            vec![]
+        };
+        return Ok(json!({
+            "tenant": request.tenant,
+            "credential_profile": request.credential_profile,
+            "flow": request.flow,
+            "status": if sign_ins.is_empty() { "login_required" } else { "signed_in" },
+            "sign_ins": sign_ins,
+        }));
+    }
     saved_status(request, &StoredTokens::new(OsCredentialStore))
 }
 fn saved_status<S: junction_auth::storage::CredentialStore>(
@@ -122,7 +180,7 @@ pub async fn run(cli: &Cli, command: &AuthCommand, output: &OutputOptions) -> Re
                     context_token_request(&context_store::read(&cli.contexts_directory, &name)?)?;
                 if matches!(
                     request.flow,
-                    AuthFlow::DeviceCode | AuthFlow::Pkce | AuthFlow::ApiKey
+                    AuthFlow::DeviceCode | AuthFlow::Pkce | AuthFlow::ApiKey | AuthFlow::Session
                 ) {
                     let mut account = status(&request)?;
                     account["context"] = json!(name);
@@ -134,6 +192,10 @@ pub async fn run(cli: &Cli, command: &AuthCommand, output: &OutputOptions) -> Re
         AuthCommand::Status { context_file } => output.emit(&status(&request(cli, context_file)?)?),
         AuthCommand::Logout { context_file } => {
             let request = request(cli, context_file)?;
+            if request.flow == AuthFlow::Session {
+                crate::session_cli::clear(&request)?;
+                return output.emit(&json!({"status": "logged_out", "tenant": request.tenant, "credential_profile": request.credential_profile}));
+            }
             if !OsCredentialStore::available() {
                 bail!("OS credential storage is unavailable on this platform");
             }
@@ -152,6 +214,9 @@ pub async fn run(cli: &Cli, command: &AuthCommand, output: &OutputOptions) -> Re
             no_browser,
         } => {
             let request = request(cli, context_file)?;
+            if request.flow == AuthFlow::Session {
+                bail!("session contexts sign in with junction login --tenant <tenant>");
+            }
             if request.flow == AuthFlow::ApiKey {
                 // Out-of-band keys are typed by the operator, never passed as arguments.
                 let token = crate::api_key::prompt(&request, false)?;
@@ -184,43 +249,14 @@ pub async fn run(cli: &Cli, command: &AuthCommand, output: &OutputOptions) -> Re
                 return output
                     .emit(&json!({"status": "authenticated", "metadata": token.metadata()}));
             }
-            let provider = DeviceCodeProvider::new(client_id.clone())?;
             let _lock = crate::credential_lock::CredentialLock::acquire(&request)?;
-            let login = async {
-                let mut session = provider.begin(&request).await?;
-                // The human-facing user_code is intended for display; the secret
-                // device_code never enters this message or structured output.
-                eprintln!(
-                    "Open {} and enter {}",
-                    session.prompt().verification_uri,
-                    session.prompt().user_code
-                );
-                loop {
-                    match provider.poll(&mut session).await? {
-                        DevicePoll::Pending {
-                            retry_after_seconds,
-                        } => {
-                            tokio::time::sleep(Duration::from_secs(retry_after_seconds.max(1)))
-                                .await
-                        }
-                        DevicePoll::Authenticated(token) => {
-                            let refresh = session.take_refresh_credential();
-                            StoredTokens::new(OsCredentialStore).save_with_refresh(
-                                &request,
-                                &token,
-                                refresh.as_ref(),
-                            )?;
-                            return Ok::<_, anyhow::Error>(token);
-                        }
-                    }
-                }
-            };
-            let token = tokio::select! {
-                result = tokio::time::timeout(Duration::from_secs(*timeout_seconds), login) => {
-                    result.map_err(|_| anyhow::anyhow!("interactive login timed out"))??
-                }
-                _ = tokio::signal::ctrl_c() => bail!("interactive login cancelled"),
-            };
+            let (token, refresh) =
+                device_login(&request, client_id, Duration::from_secs(*timeout_seconds)).await?;
+            StoredTokens::new(OsCredentialStore).save_with_refresh(
+                &request,
+                &token,
+                refresh.as_ref(),
+            )?;
             output.emit(&json!({"status": "authenticated", "metadata": token.metadata()}))
         }
     }

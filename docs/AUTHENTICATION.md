@@ -3,6 +3,77 @@
 > Junction is independent and not affiliated with or endorsed by Microsoft. Use of Microsoft services is governed by Microsoft's terms; the software is provided as is, without warranty or liability. See [DISCLAIMER.md](../DISCLAIMER.md).
 
 
+## Sign in once (`junction login`)
+
+`junction login` works like `az login`: one sign-in per tenant serves every
+Entra-protected service, and later commands need no `--context`.
+
+```sh
+junction login --tenant contoso.onmicrosoft.com          # opens the browser
+junction login --tenant <tenant-id> --use-device-code    # hosts without a browser
+junction intune devices list --input '{}'                # Graph
+junction execute azure.resources.resource_groups.list --input '{}' --subscription <id>  # ARM
+junction defender incidents list --input '{}'            # Graph security
+junction execute defender.endpoint.machines.list --input '{}'  # Defender for Endpoint
+junction auth status                                     # signed-in clients, no network call
+junction logout
+```
+
+Each operation is routed to its own service and token audience: Graph
+(Entra, Intune, M365, Graph security), Azure Resource Manager (Azure, Sentinel,
+Defender for Cloud, Purview), Defender XDR, Defender for Endpoint, Log
+Analytics query, Fabric, Power BI, Power Platform and the Office 365 Management
+Activity API. The first call to each audience redeems the saved sign-in for a
+`.default` token, which is cached in the OS credential store until it expires.
+Key Vault data planes and Defender for Cloud Apps API tokens have no automatic
+route; use an explicit context for those.
+
+By default Junction signs in twice in the same browser session (the second
+sign-in normally completes without a prompt):
+
+| Services | Client application |
+| --- | --- |
+| Azure Resource Manager, Defender XDR, Defender for Endpoint, Log Analytics and the rest | Microsoft Azure CLI (`04b07795-8ddb-461a-bbee-02f9e1bf7b46`) |
+| Microsoft Graph (Entra, Intune, M365, Graph security) | Microsoft Graph Command Line Tools (`14d82eec-204b-4c2f-b7e8-296a70dab67e`) |
+
+These are Microsoft's public client applications. Junction is not affiliated
+with Microsoft. Your tenant's policies (Conditional Access, consent settings,
+app restrictions) apply to them as to any client. Graph uses its own client
+because the Azure CLI client's Graph access is fixed by Microsoft and cannot
+include Intune permissions. Graph Command Line Tools receives the Graph
+permissions already consented for it. To consent to more at sign-in (admin
+consent may be required), request them:
+
+```sh
+junction login --tenant <tenant> \
+  --graph-scope DeviceManagementManagedDevices.Read.All \
+  --graph-scope DeviceManagementConfiguration.Read.All \
+  --graph-scope SecurityIncident.Read.All
+```
+
+`--client-id <app-id>` signs in once with your own public-client application
+(register `http://localhost` as a mobile/desktop redirect URI) and redeems that
+single grant for every service. The app needs delegated permissions on each API
+you call.
+
+The tokens carry only the delegated permissions the client has for each API and
+the signed-in user's roles. A missing permission or role shows up as an
+`authorization_failed` response from that service. If Entra refuses to issue a
+token, Junction reports `session_token_rejected` with the AADSTS code: either
+consent is missing for that API, or the sign-in expired and you need to run
+`junction login` again.
+
+Storage and coordination follow the rest of this page. Refresh credentials stay
+in the OS credential store and rotate when Entra issues new ones. One
+per-session lock covers login, redemption and logout. `junction login` writes a
+secret-free context to `~/.junction/session.json`, which every command uses when
+no `--context` is given. Pass `--context-file ~/.junction/session.json` to `mcp
+serve` or `serve` to give an agent host the same session; those hosts never
+start a sign-in. `junction logout` removes the saved grants, the cached tokens
+and that file. It does not revoke Microsoft tokens or end browser sessions.
+
+## Per-context sign-in
+
 Device-code CLI login currently requires macOS Keychain. The native adapter
 uses Apple's Security framework through Rust bindings. Windows and Linux native
 storage adapters remain pending; interactive login returns an error on those

@@ -15,6 +15,7 @@ mod mcp_pages;
 mod operation_store;
 mod output;
 mod scope;
+mod session_cli;
 use anyhow::Result;
 use clap::{Parser, Subcommand};
 use junction_core::RegistryManifest;
@@ -131,6 +132,11 @@ enum Command {
         #[command(subcommand)]
         command: ApprovalsCommand,
     },
+    /// Sign in once per tenant for Graph (Entra, Intune), Azure, Defender and
+    /// Log Analytics, like `az login`. Later commands need no --context.
+    Login(session_cli::LoginArgs),
+    /// Remove the saved `junction login` session.
+    Logout(session_cli::LogoutArgs),
     /// Inspect credentials without exposing token values.
     Auth {
         #[command(subcommand)]
@@ -544,6 +550,7 @@ impl ExecutionConfig {
                 | junction_auth::AuthFlow::ApiKey
                 | junction_auth::AuthFlow::AzureCli
                 | junction_auth::AuthFlow::Pkce
+                | junction_auth::AuthFlow::Session
         ) {
             anyhow::bail!("unsupported CLI authentication flow");
         }
@@ -560,7 +567,10 @@ impl ExecutionConfig {
 struct CloudExecutionConfig {
     cloud: junction_core::cloud::MicrosoftCloud,
     tenant: String,
-    service: junction_core::cloud::CloudService,
+    /// Omitted for `session` contexts: each operation is routed to its own
+    /// service and token audience (Graph, ARM, Defender, Log Analytics, ...).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    service: Option<junction_core::cloud::CloudService>,
     credential_profile: String,
     #[serde(default = "default_auth_flow")]
     flow: junction_auth::AuthFlow,
@@ -597,6 +607,7 @@ impl CloudExecutionConfig {
                 | junction_auth::AuthFlow::ApiKey
                 | junction_auth::AuthFlow::AzureCli
                 | junction_auth::AuthFlow::Pkce
+                | junction_auth::AuthFlow::Session
         ) {
             anyhow::bail!("unsupported CLI authentication flow");
         }
@@ -608,15 +619,21 @@ impl CloudExecutionConfig {
             (cloud, None) => cloud.endpoints()?,
         };
         endpoints.validate()?;
-        let target = endpoints.target(self.service)?;
-        let audience = target
-            .audience
-            .as_deref()
-            .ok_or_else(|| anyhow::anyhow!("service audience requires explicit configuration"))?;
+        let audience = match self.service {
+            Some(service) => endpoints.target(service)?.audience.clone().ok_or_else(|| {
+                anyhow::anyhow!("service audience requires explicit configuration")
+            })?,
+            None if self.flow == junction_auth::AuthFlow::Session => endpoints
+                .audiences()
+                .into_iter()
+                .next()
+                .ok_or_else(|| anyhow::anyhow!("cloud defines no service audiences"))?,
+            None => anyhow::bail!("service is required unless the flow is session"),
+        };
         junction_auth::TokenRequest {
             tenant: self.tenant.clone(),
             authority: endpoints.authority.clone(),
-            audience: audience.into(),
+            audience,
             scopes: self.scopes.clone(),
             credential_profile: self.credential_profile.clone(),
             flow: self.flow,
@@ -634,11 +651,40 @@ impl CloudExecutionConfig {
             (cloud, None) => cloud.endpoints()?,
         };
         let upstream = match &operation.endpoint_template {
+            // Session routing binds variables with exactly one documented
+            // choice (such as Log Analytics `apiVersion`), as `check` does.
+            Some(template) if self.service.is_none() => {
+                let mut bindings = self.endpoint_variables.clone();
+                for (name, variable) in &template.variables {
+                    if let (None, Some([only])) = (&variable.default, variable.choices.as_deref()) {
+                        bindings.entry(name.clone()).or_insert_with(|| only.clone());
+                    }
+                }
+                template.resolve(&bindings)?
+            }
             Some(template) => template.resolve(&self.endpoint_variables)?,
             None if self.endpoint_variables.is_empty() => operation.base_url.clone(),
             None => anyhow::bail!("operation has no endpoint variables"),
         };
-        let target = endpoints.resolve(self.service, &upstream)?;
+        let (target, audience) = match self.service {
+            Some(service) => {
+                let target = endpoints.resolve(service, &upstream)?;
+                let audience = target.audience.clone();
+                (target, audience)
+            }
+            None => {
+                let (host, token) = junction_core::cloud::CloudService::route(&operation.id)
+                    .ok_or_else(|| {
+                        anyhow::anyhow!(
+                            "{} has no automatic service route; use a context with an explicit service",
+                            operation.id
+                        )
+                    })?;
+                let target = endpoints.resolve(host, &upstream)?;
+                let audience = endpoints.target(token)?.audience.clone();
+                (target, audience)
+            }
+        };
         let config = ExecutionConfig {
             cloud: Some(self.cloud),
             endpoint: target.endpoint,
@@ -647,9 +693,7 @@ impl CloudExecutionConfig {
             token_request: junction_auth::TokenRequest {
                 tenant: self.tenant,
                 authority: endpoints.authority.clone(),
-                audience: target
-                    .audience
-                    .ok_or_else(|| anyhow::anyhow!("missing audience"))?,
+                audience: audience.ok_or_else(|| anyhow::anyhow!("missing audience"))?,
                 scopes: self.scopes,
                 credential_profile: self.credential_profile,
                 flow: self.flow,
@@ -703,14 +747,16 @@ fn context_token_request(bytes: &[u8]) -> Result<junction_auth::TokenRequest> {
         (junction_core::cloud::MicrosoftCloud::Custom, Some(endpoints)) => endpoints.clone(),
         (cloud, _) => cloud.endpoints()?,
     };
-    let target = endpoints.target(config.service)?;
+    // Session contexts name no service; their status covers the whole sign-in,
+    // so the first audience the cloud defines stands in for it.
+    let audience = match config.service {
+        Some(service) => endpoints.target(service)?.audience.clone(),
+        None => endpoints.audiences().into_iter().next(),
+    };
     let request = junction_auth::TokenRequest {
         tenant: config.tenant,
         authority: endpoints.authority.clone(),
-        audience: target
-            .audience
-            .clone()
-            .ok_or_else(|| anyhow::anyhow!("service audience unavailable"))?,
+        audience: audience.ok_or_else(|| anyhow::anyhow!("service audience unavailable"))?,
         scopes: config.scopes,
         credential_profile: config.credential_profile,
         flow: config.flow,
@@ -725,6 +771,38 @@ fn one_context(contexts: &[String]) -> Result<Option<&str>> {
         [] => Ok(None),
         [one] => Ok(Some(one.as_str())),
         _ => anyhow::bail!("select at most one named context"),
+    }
+}
+/// The secret-free context `junction login` writes, used whenever no context
+/// is selected (like the Azure CLI's current account).
+fn session_context_path() -> Option<PathBuf> {
+    std::env::var_os("HOME")
+        .map(PathBuf::from)
+        .filter(|home| home.is_absolute())
+        .map(|home| home.join(".junction").join("session.json"))
+}
+fn session_context() -> Result<Option<Vec<u8>>> {
+    match session_context_path() {
+        Some(path) if path.is_file() => Ok(Some(context_store::read_file(&path)?)),
+        _ => Ok(None),
+    }
+}
+/// A selected context file or named context, else the signed-in session.
+fn selected_context(
+    contexts: &[String],
+    directory: &std::path::Path,
+    file: Option<&std::path::Path>,
+) -> Result<Vec<u8>> {
+    match (file, one_context(contexts)?) {
+        (Some(file), None) => context_store::read_file(file),
+        (None, Some(name)) => context_store::read(directory, name),
+        (None, None) => session_context()?.ok_or_else(|| {
+            junction_auth::session::SessionError::login_required(
+                "no context selected and not signed in; run junction login --tenant <tenant> or pass --context",
+            )
+            .into()
+        }),
+        _ => anyhow::bail!("select exactly one named context or context file"),
     }
 }
 fn parse_input(input: &str) -> Result<serde_json::Value> {
@@ -848,6 +926,14 @@ async fn run() -> Result<()> {
     }
     if let Command::Auth { command } = &cli.command {
         auth_cli::run(&cli, command, &output_options).await?;
+        return Ok(());
+    }
+    if let Command::Login(args) = &cli.command {
+        session_cli::login(args, &output_options).await?;
+        return Ok(());
+    }
+    if let Command::Logout(args) = &cli.command {
+        session_cli::logout(args, &output_options)?;
         return Ok(());
     }
     if let Command::Refresh {
@@ -1096,7 +1182,7 @@ async fn run() -> Result<()> {
             let bytes = match (context_file, one_context(&cli.context)?) {
                 (Some(file), None) => Some(context_store::read_file(&file)?),
                 (None, Some(name)) => Some(context_store::read(&cli.contexts_directory, name)?),
-                (None, None) => None,
+                (None, None) => session_context()?,
                 _ => anyhow::bail!("select at most one named context or context file"),
             };
             let runner = bytes.map(|bytes| tui_runner(manifest.clone(), bytes, allow_preview));
@@ -1185,11 +1271,11 @@ async fn run() -> Result<()> {
                 None => junction_policy::Policy::default(),
             };
             let mut plan = junction_runtime::batch::BatchPlan::build(request, &policy.limits)?;
-            let bytes = match (context_file, one_context(&cli.context)?) {
-                (Some(file), None) => context_store::read_file(&file)?,
-                (None, Some(name)) => context_store::read(&cli.contexts_directory, name)?,
-                _ => anyhow::bail!("select exactly one named context or context file"),
-            };
+            let bytes = selected_context(
+                &cli.context,
+                &cli.contexts_directory,
+                context_file.as_deref(),
+            )?;
             let first = &plan.request.operations[0];
             let selected = registry.resolve(
                 &first.operation,
@@ -1366,11 +1452,11 @@ async fn run() -> Result<()> {
             {
                 anyhow::bail!("wait requires a declared LRO and valid timeout/poll bounds");
             }
-            let bytes = match (context_file, one_context(&cli.context)?) {
-                (Some(file), None) => context_store::read_file(&file)?,
-                (None, Some(name)) => context_store::read(&cli.contexts_directory, name)?,
-                _ => anyhow::bail!("select exactly one named context or context file"),
-            };
+            let bytes = selected_context(
+                &cli.context,
+                &cli.contexts_directory,
+                context_file.as_deref(),
+            )?;
             let context = load_execution_config(&bytes, selected)?;
             scope::apply(
                 selected,
@@ -1650,11 +1736,11 @@ async fn run() -> Result<()> {
                     parse_input(&input::load(input.as_deref(), input_file.as_deref())?)?;
                 let selected =
                     registry.resolve(&operation, api_version.as_deref(), allow_preview)?;
-                let bytes = match (context_file, one_context(&cli.context)?) {
-                    (Some(file), None) => context_store::read_file(&file)?,
-                    (None, Some(name)) => context_store::read(&cli.contexts_directory, name)?,
-                    _ => anyhow::bail!("select exactly one named context or context file"),
-                };
+                let bytes = selected_context(
+                    &cli.context,
+                    &cli.contexts_directory,
+                    context_file.as_deref(),
+                )?;
                 let context = load_execution_config(&bytes, selected)?;
                 scope::apply(
                     selected,
@@ -1747,11 +1833,11 @@ async fn run() -> Result<()> {
                     stored.handle.api_version(),
                     stored.handle.allows_preview(),
                 )?;
-                let bytes = match (context_file, one_context(&cli.context)?) {
-                    (Some(file), None) => context_store::read_file(&file)?,
-                    (None, Some(name)) => context_store::read(&cli.contexts_directory, name)?,
-                    _ => anyhow::bail!("select exactly one named context or context file"),
-                };
+                let bytes = selected_context(
+                    &cli.context,
+                    &cli.contexts_directory,
+                    context_file.as_deref(),
+                )?;
                 let context = load_execution_config(&bytes, selected)?;
                 let policy = match policy {
                     Some(path) => junction_policy::Policy::parse(&std::fs::read_to_string(path)?)?,
@@ -1812,11 +1898,11 @@ async fn run() -> Result<()> {
                     stored.handle.api_version(),
                     stored.handle.allows_preview(),
                 )?;
-                let bytes = match (context_file, one_context(&cli.context)?) {
-                    (Some(file), None) => context_store::read_file(&file)?,
-                    (None, Some(name)) => context_store::read(&cli.contexts_directory, name)?,
-                    _ => anyhow::bail!("select exactly one named context or context file"),
-                };
+                let bytes = selected_context(
+                    &cli.context,
+                    &cli.contexts_directory,
+                    context_file.as_deref(),
+                )?;
                 let context = load_execution_config(&bytes, selected)?;
                 let policy = match policy {
                     Some(path) => junction_policy::Policy::parse(&std::fs::read_to_string(path)?)?,
@@ -1951,6 +2037,8 @@ async fn run() -> Result<()> {
         | Command::Fetch { .. }
         | Command::Openapi { .. }
         | Command::Auth { .. }
+        | Command::Login(_)
+        | Command::Logout(_)
         | Command::Operation(_)
         | Command::Import { .. }
         | Command::Schema { .. }
@@ -2140,6 +2228,11 @@ async fn async_main() {
             eprintln!(
                 "{}",
                 serde_json::to_string(failure).expect("authorization failures serialize")
+            );
+        } else if let Some(session) = error.downcast_ref::<junction_auth::session::SessionError>() {
+            eprintln!(
+                "{}",
+                serde_json::to_string(session).expect("session errors serialize")
             );
         } else if let Some(input) = error.downcast_ref::<junction_runtime::InputError>() {
             let mut diagnostic = serde_json::json!({"error":"invalid_input"});
@@ -2381,6 +2474,69 @@ mod execution_tests {
                 ..
             }
         ));
+    }
+    #[test]
+    fn session_context_routes_each_operation_to_its_own_audience() {
+        let operation = |id: &str, base: &str| -> junction_core::JunctionOperation {
+            serde_json::from_value(serde_json::json!({
+                "id":id,"product":"x","service":"x","resource":"x","operation":"list",
+                "description":"","method":"GET","base_url":base,"path":"/x","parameters":[],
+                "responses":{},"security":[],"risk":"read_only","preview":false,
+                "source":{"id":"official","upstream":"official","operation_id":"X"}
+            }))
+            .unwrap()
+        };
+        let context = serde_json::to_vec(&serde_json::json!({
+            "cloud":"public","tenant":"customer-a","credential_profile":"default","flow":"session"
+        }))
+        .unwrap();
+        assert!(validated_context(&context).is_ok());
+        for (id, base, endpoint, audience) in [
+            (
+                "graph.device_management.managed_devices.list",
+                "https://graph.microsoft.com/v1.0",
+                "https://graph.microsoft.com/v1.0",
+                "https://graph.microsoft.com",
+            ),
+            (
+                "azure.resources.groups.list",
+                "https://management.azure.com",
+                "https://management.azure.com/",
+                "https://management.core.windows.net/",
+            ),
+            (
+                "defender.endpoint.machines.list",
+                "https://api.security.microsoft.com",
+                "https://api.security.microsoft.com/",
+                "https://api.securitycenter.microsoft.com",
+            ),
+            (
+                "defender.xdr.incidents.list",
+                "https://api.security.microsoft.com",
+                "https://api.security.microsoft.com/",
+                "https://api.security.microsoft.com",
+            ),
+        ] {
+            let resolved = load_execution_config(&context, &operation(id, base)).unwrap();
+            assert_eq!(resolved.endpoint, endpoint, "{id}");
+            assert_eq!(resolved.token_request.audience, audience, "{id}");
+            assert_eq!(
+                resolved.token_request.flow,
+                junction_auth::AuthFlow::Session
+            );
+            assert!(resolved.token_request.scopes.is_empty());
+        }
+        let vault = operation(
+            "azure.key_vault_secrets.secrets.list",
+            "https://vault.azure.net",
+        );
+        assert!(load_execution_config(&context, &vault).is_err());
+        // Only session contexts may omit the service.
+        let headless = serde_json::to_vec(&serde_json::json!({
+            "cloud":"public","tenant":"customer-a","credential_profile":"default"
+        }))
+        .unwrap();
+        assert!(validated_context(&headless).is_err());
     }
     #[test]
     fn cloud_context_resolves_dod_and_rejects_cross_service() {

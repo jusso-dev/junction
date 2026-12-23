@@ -180,7 +180,7 @@ pub(crate) fn decode_interactive(
     };
     Ok((token, refresh))
 }
-fn granted_scopes(scope: Option<&str>) -> Vec<String> {
+pub(crate) fn granted_scopes(scope: Option<&str>) -> Vec<String> {
     let mut scopes: Vec<String> = scope
         .unwrap_or_default()
         .split_whitespace()

@@ -28,14 +28,24 @@ pub struct CredentialLock {
 }
 impl CredentialLock {
     pub fn acquire(request: &TokenRequest) -> Result<Self> {
+        Self::acquire_id(&junction_auth::storage::credential_id(request)?)
+    }
+    /// Lock a secret-free credential identifier, such as a whole session.
+    pub fn acquire_id(id: &str) -> Result<Self> {
         let home = std::env::var_os("HOME")
             .map(std::path::PathBuf::from)
             .filter(|path| path.is_absolute())
             .ok_or_else(|| anyhow::anyhow!("credential lock home unavailable"))?;
-        Self::in_directory(&home.join(".junction-credential-locks"), request)
+        Self::in_directory_id(&home.join(".junction-credential-locks"), id)
     }
+    #[cfg(test)]
     fn in_directory(directory: &Path, request: &TokenRequest) -> Result<Self> {
-        let id = junction_auth::storage::credential_id(request)?;
+        Self::in_directory_id(directory, &junction_auth::storage::credential_id(request)?)
+    }
+    fn in_directory_id(directory: &Path, id: &str) -> Result<Self> {
+        if id.len() != 64 || !id.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+            bail!("invalid credential lock identifier");
+        }
         let mut builder = std::fs::DirBuilder::new();
         #[cfg(unix)]
         {

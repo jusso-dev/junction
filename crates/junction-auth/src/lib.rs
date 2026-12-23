@@ -44,6 +44,8 @@ pub enum AuthFlow {
     ApiKey,
     /// Optional convenience: reuse an existing Azure CLI sign-in.
     AzureCli,
+    /// One `junction login` per tenant, redeemed for each service audience.
+    Session,
 }
 /// Where an out-of-band API key is sent. Only credential headers that declared
 /// operation parameters can never set are permitted.
@@ -379,6 +381,7 @@ pub mod device_code;
 pub mod pkce;
 
 pub mod refresh;
+pub mod session;
 pub mod storage;
 
 pub mod azure_cli;
