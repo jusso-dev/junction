@@ -210,51 +210,6 @@ fn substitute(value: &Value, results: &BTreeMap<String, Value>, depth: usize) ->
     })
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-    fn plan(value: Value) -> Result<BatchPlan> {
-        BatchPlan::build(
-            serde_json::from_value(value)?,
-            &junction_policy::Limits::default(),
-        )
-    }
-    #[test]
-    fn dependencies_include_result_references_and_preserve_submission_order() {
-        let plan = plan(json!({"operations":[
-            {"id":"child","operation":"graph.users.get","input":{"parameters":{"id":{"$result":"parent","pointer":"/body/id"}}}},
-            {"id":"parent","operation":"graph.users.list"},
-            {"id":"independent","operation":"graph.groups.list"}
-        ]})).unwrap();
-        assert_eq!(plan.waves, vec![vec![1, 2], vec![0]]);
-        let results = BTreeMap::from([(
-            "parent".into(),
-            json!({"body":{"id":{"$result":"do_not_execute"}}}),
-        )]);
-        assert_eq!(
-            plan.resolve_input(0, &results).unwrap(),
-            json!({"parameters":{"id":{"$result":"do_not_execute"}}})
-        );
-        assert!(plan.resolve_input(0, &BTreeMap::new()).is_err());
-    }
-    #[test]
-    fn rejects_cycles_unknown_ids_duplicates_limits_and_malformed_references() {
-        for value in [
-            json!({"operations":[]}),
-            json!({"max_parallel":11,"operations":[{"id":"a","operation":"x"}]}),
-            json!({"timeout_seconds":3601,"operations":[{"id":"a","operation":"x"}]}),
-            json!({"operations":[{"id":"a","operation":"x","depends_on":["b"]}]}),
-            json!({"operations":[{"id":"a","operation":"x"},{"id":"a","operation":"x"}]}),
-            json!({"operations":[{"id":"a","operation":"x","depends_on":["b"]},{"id":"b","operation":"x","depends_on":["a"]}]}),
-            json!({"operations":[{"id":"a","operation":"x","input":{"body":{"$result":"a"}}}]}),
-            json!({"operations":[{"id":"a","operation":"x","input":{"body":{"$result":"b","pointer":"/~2"}}},{"id":"b","operation":"x"}]}),
-        ] {
-            assert!(plan(value).is_err());
-        }
-    }
-}
-
 #[derive(Serialize)]
 #[serde(tag = "status", rename_all = "snake_case")]
 pub enum BatchOutcome {
@@ -396,6 +351,51 @@ where
                 }),
             })
             .collect(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+    fn plan(value: Value) -> Result<BatchPlan> {
+        BatchPlan::build(
+            serde_json::from_value(value)?,
+            &junction_policy::Limits::default(),
+        )
+    }
+    #[test]
+    fn dependencies_include_result_references_and_preserve_submission_order() {
+        let plan = plan(json!({"operations":[
+            {"id":"child","operation":"graph.users.get","input":{"parameters":{"id":{"$result":"parent","pointer":"/body/id"}}}},
+            {"id":"parent","operation":"graph.users.list"},
+            {"id":"independent","operation":"graph.groups.list"}
+        ]})).unwrap();
+        assert_eq!(plan.waves, vec![vec![1, 2], vec![0]]);
+        let results = BTreeMap::from([(
+            "parent".into(),
+            json!({"body":{"id":{"$result":"do_not_execute"}}}),
+        )]);
+        assert_eq!(
+            plan.resolve_input(0, &results).unwrap(),
+            json!({"parameters":{"id":{"$result":"do_not_execute"}}})
+        );
+        assert!(plan.resolve_input(0, &BTreeMap::new()).is_err());
+    }
+    #[test]
+    fn rejects_cycles_unknown_ids_duplicates_limits_and_malformed_references() {
+        for value in [
+            json!({"operations":[]}),
+            json!({"max_parallel":11,"operations":[{"id":"a","operation":"x"}]}),
+            json!({"timeout_seconds":3601,"operations":[{"id":"a","operation":"x"}]}),
+            json!({"operations":[{"id":"a","operation":"x","depends_on":["b"]}]}),
+            json!({"operations":[{"id":"a","operation":"x"},{"id":"a","operation":"x"}]}),
+            json!({"operations":[{"id":"a","operation":"x","depends_on":["b"]},{"id":"b","operation":"x","depends_on":["a"]}]}),
+            json!({"operations":[{"id":"a","operation":"x","input":{"body":{"$result":"a"}}}]}),
+            json!({"operations":[{"id":"a","operation":"x","input":{"body":{"$result":"b","pointer":"/~2"}}},{"id":"b","operation":"x"}]}),
+        ] {
+            assert!(plan(value).is_err());
+        }
     }
 }
 

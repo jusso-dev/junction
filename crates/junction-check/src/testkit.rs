@@ -495,167 +495,6 @@ pub fn scan_fixture_tree(root: &Path) -> Vec<String> {
     problems
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-
-    #[tokio::test]
-    async fn pages_follow_next_links() {
-        let gateway = FixtureGateway::new(TENANT);
-        gateway
-            .push(serde_json::from_value(json!({
-                "operation": "graph.users.list",
-                "responses": [{"body": {"value": [{"id": "1"}], "@odata.nextLink": "fixture:users-2"}}]
-            })).unwrap())
-            .unwrap();
-        gateway
-            .push(
-                serde_json::from_value(json!({
-                    "url": "fixture:users-2",
-                    "responses": [{"body": {"value": [{"id": "2"}]}}]
-                }))
-                .unwrap(),
-            )
-            .unwrap();
-        let listing = gateway.list("graph.users.list", json!({})).await.unwrap();
-        assert_eq!(listing.items, [json!({"id": "1"}), json!({"id": "2"})]);
-        assert!(!listing.truncated);
-    }
-
-    #[tokio::test]
-    async fn throttling_is_retried_by_the_governed_wrapper() {
-        use crate::gateway::Governed;
-        let gateway = std::sync::Arc::new(FixtureGateway::new(TENANT));
-        gateway
-            .push(
-                serde_json::from_value(json!({
-                    "operation": "graph.organization.list",
-                    "responses": [
-                        {"status": 429, "retry_after": 0, "error": {"code": "TooManyRequests"}},
-                        {"status": 503},
-                        {"body": {"value": [{"id": "org"}]}}
-                    ]
-                }))
-                .unwrap(),
-            )
-            .unwrap();
-        let governed = Governed::new(
-            gateway.clone(),
-            2,
-            junction_watch::backoff::Backoff::IMMEDIATE,
-        );
-        let body = governed
-            .get("graph.organization.list", json!({}))
-            .await
-            .unwrap();
-        assert_eq!(body["value"][0]["id"], "org");
-        assert_eq!(gateway.calls().len(), 3);
-    }
-
-    #[tokio::test]
-    async fn forbidden_maps_to_call_error_and_missing_fixture_is_clear() {
-        let gateway = FixtureGateway::new(TENANT).with_error(
-            "graph.users.list",
-            403,
-            "Authorization_RequestDenied",
-        );
-        match gateway
-            .list("graph.users.list", json!({}))
-            .await
-            .unwrap_err()
-        {
-            GatewayError::Call(e) => {
-                assert_eq!(e.status, Some(403));
-                assert_eq!(e.code.as_deref(), Some("Authorization_RequestDenied"));
-            }
-            other => panic!("{other}"),
-        }
-        let missing = gateway
-            .get("graph.organization.list", json!({}))
-            .await
-            .unwrap_err();
-        assert!(
-            matches!(missing, GatewayError::Unavailable(m) if m.contains("no fixture for graph.organization.list"))
-        );
-    }
-
-    #[tokio::test]
-    async fn fixtures_still_pass_through_registry_and_policy() {
-        let gateway = FixtureGateway::new(TENANT).with("graph.users.list", json!({"value": []}));
-        // Unknown input fields are rejected by Junction's input validation, before any fixture.
-        let error = gateway
-            .list("graph.users.list", json!({"parameters": {"$nope": "1"}}))
-            .await
-            .unwrap_err();
-        assert!(
-            matches!(error, GatewayError::Unavailable(m) if m.contains("invalid operation input"))
-        );
-        assert!(
-            FixtureGateway::new(TENANT)
-                .push(
-                    serde_json::from_value(
-                        json!({"operation": "graph.users.delete", "responses": [{}]})
-                    )
-                    .unwrap()
-                )
-                .is_err()
-        );
-    }
-
-    #[tokio::test]
-    async fn the_most_specific_match_wins() {
-        let gateway =
-            FixtureGateway::new(TENANT).with("graph.users.list", json!({"value": [{"id": "all"}]}));
-        gateway
-            .push(
-                serde_json::from_value(json!({
-                    "operation": "graph.users.list",
-                    "match": {"parameters": {"$filter": "accountEnabled eq true"}},
-                    "responses": [{"body": {"value": [{"id": "enabled"}]}}]
-                }))
-                .unwrap(),
-            )
-            .unwrap();
-        let enabled = gateway
-            .list(
-                "graph.users.list",
-                json!({"parameters": {"$filter": "accountEnabled eq true"}}),
-            )
-            .await
-            .unwrap();
-        assert_eq!(enabled.items[0]["id"], "enabled");
-        let all = gateway.list("graph.users.list", json!({})).await.unwrap();
-        assert_eq!(all.items[0]["id"], "all");
-    }
-
-    #[test]
-    fn scanner_flags_tokens_and_real_domains() {
-        assert!(
-            scan_fixture_text(
-                "a",
-                r#"{"upn":"ann@contoso.example","t":"https://graph.microsoft.com/v1.0/users"}"#
-            )
-            .is_empty()
-        );
-        assert!(
-            scan_fixture_text("a", r##"{"x":"@odata.type","y":"#microsoft.graph.user"}"##)
-                .is_empty()
-        );
-        let bad = scan_fixture_text(
-            "a",
-            r#"{"upn":"ann@realcustomer.com.au","token":"eyJhbGciOi"}"#,
-        );
-        assert_eq!(bad.len(), 2, "{bad:?}");
-    }
-
-    #[test]
-    fn committed_fixtures_are_synthetic() {
-        let problems = scan_fixture_tree(&fixtures_root());
-        assert!(problems.is_empty(), "{}", problems.join("\n"));
-    }
-}
-
 /// Optional `case.toml` in a fixture case: tenant facts the fixtures alone do
 /// not carry.
 ///
@@ -869,4 +708,165 @@ pub fn assert_snapshot(result: &crate::model::CheckResult, pack: &str, case: &st
         )
     });
     assert_eq!(expected, actual, "snapshot {} differs", path.display());
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[tokio::test]
+    async fn pages_follow_next_links() {
+        let gateway = FixtureGateway::new(TENANT);
+        gateway
+            .push(serde_json::from_value(json!({
+                "operation": "graph.users.list",
+                "responses": [{"body": {"value": [{"id": "1"}], "@odata.nextLink": "fixture:users-2"}}]
+            })).unwrap())
+            .unwrap();
+        gateway
+            .push(
+                serde_json::from_value(json!({
+                    "url": "fixture:users-2",
+                    "responses": [{"body": {"value": [{"id": "2"}]}}]
+                }))
+                .unwrap(),
+            )
+            .unwrap();
+        let listing = gateway.list("graph.users.list", json!({})).await.unwrap();
+        assert_eq!(listing.items, [json!({"id": "1"}), json!({"id": "2"})]);
+        assert!(!listing.truncated);
+    }
+
+    #[tokio::test]
+    async fn throttling_is_retried_by_the_governed_wrapper() {
+        use crate::gateway::Governed;
+        let gateway = std::sync::Arc::new(FixtureGateway::new(TENANT));
+        gateway
+            .push(
+                serde_json::from_value(json!({
+                    "operation": "graph.organization.list",
+                    "responses": [
+                        {"status": 429, "retry_after": 0, "error": {"code": "TooManyRequests"}},
+                        {"status": 503},
+                        {"body": {"value": [{"id": "org"}]}}
+                    ]
+                }))
+                .unwrap(),
+            )
+            .unwrap();
+        let governed = Governed::new(
+            gateway.clone(),
+            2,
+            junction_watch::backoff::Backoff::IMMEDIATE,
+        );
+        let body = governed
+            .get("graph.organization.list", json!({}))
+            .await
+            .unwrap();
+        assert_eq!(body["value"][0]["id"], "org");
+        assert_eq!(gateway.calls().len(), 3);
+    }
+
+    #[tokio::test]
+    async fn forbidden_maps_to_call_error_and_missing_fixture_is_clear() {
+        let gateway = FixtureGateway::new(TENANT).with_error(
+            "graph.users.list",
+            403,
+            "Authorization_RequestDenied",
+        );
+        match gateway
+            .list("graph.users.list", json!({}))
+            .await
+            .unwrap_err()
+        {
+            GatewayError::Call(e) => {
+                assert_eq!(e.status, Some(403));
+                assert_eq!(e.code.as_deref(), Some("Authorization_RequestDenied"));
+            }
+            other => panic!("{other}"),
+        }
+        let missing = gateway
+            .get("graph.organization.list", json!({}))
+            .await
+            .unwrap_err();
+        assert!(
+            matches!(missing, GatewayError::Unavailable(m) if m.contains("no fixture for graph.organization.list"))
+        );
+    }
+
+    #[tokio::test]
+    async fn fixtures_still_pass_through_registry_and_policy() {
+        let gateway = FixtureGateway::new(TENANT).with("graph.users.list", json!({"value": []}));
+        // Unknown input fields are rejected by Junction's input validation, before any fixture.
+        let error = gateway
+            .list("graph.users.list", json!({"parameters": {"$nope": "1"}}))
+            .await
+            .unwrap_err();
+        assert!(
+            matches!(error, GatewayError::Unavailable(m) if m.contains("invalid operation input"))
+        );
+        assert!(
+            FixtureGateway::new(TENANT)
+                .push(
+                    serde_json::from_value(
+                        json!({"operation": "graph.users.delete", "responses": [{}]})
+                    )
+                    .unwrap()
+                )
+                .is_err()
+        );
+    }
+
+    #[tokio::test]
+    async fn the_most_specific_match_wins() {
+        let gateway =
+            FixtureGateway::new(TENANT).with("graph.users.list", json!({"value": [{"id": "all"}]}));
+        gateway
+            .push(
+                serde_json::from_value(json!({
+                    "operation": "graph.users.list",
+                    "match": {"parameters": {"$filter": "accountEnabled eq true"}},
+                    "responses": [{"body": {"value": [{"id": "enabled"}]}}]
+                }))
+                .unwrap(),
+            )
+            .unwrap();
+        let enabled = gateway
+            .list(
+                "graph.users.list",
+                json!({"parameters": {"$filter": "accountEnabled eq true"}}),
+            )
+            .await
+            .unwrap();
+        assert_eq!(enabled.items[0]["id"], "enabled");
+        let all = gateway.list("graph.users.list", json!({})).await.unwrap();
+        assert_eq!(all.items[0]["id"], "all");
+    }
+
+    #[test]
+    fn scanner_flags_tokens_and_real_domains() {
+        assert!(
+            scan_fixture_text(
+                "a",
+                r#"{"upn":"ann@contoso.example","t":"https://graph.microsoft.com/v1.0/users"}"#
+            )
+            .is_empty()
+        );
+        assert!(
+            scan_fixture_text("a", r##"{"x":"@odata.type","y":"#microsoft.graph.user"}"##)
+                .is_empty()
+        );
+        let bad = scan_fixture_text(
+            "a",
+            r#"{"upn":"ann@realcustomer.com.au","token":"eyJhbGciOi"}"#,
+        );
+        assert_eq!(bad.len(), 2, "{bad:?}");
+    }
+
+    #[test]
+    fn committed_fixtures_are_synthetic() {
+        let problems = scan_fixture_tree(&fixtures_root());
+        assert!(problems.is_empty(), "{}", problems.join("\n"));
+    }
 }

@@ -296,6 +296,25 @@ impl TokenCache {
         Ok(())
     }
 }
+pub mod client_credentials;
+
+pub mod environment;
+
+pub mod external;
+pub mod on_behalf_of;
+
+pub mod device_code;
+
+pub mod pkce;
+
+pub mod refresh;
+pub mod session;
+pub mod storage;
+
+pub mod azure_cli;
+pub mod certificate;
+pub mod managed_identity;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -368,22 +387,3 @@ mod tests {
         assert!(r.key().is_err());
     }
 }
-
-pub mod client_credentials;
-
-pub mod environment;
-
-pub mod external;
-pub mod on_behalf_of;
-
-pub mod device_code;
-
-pub mod pkce;
-
-pub mod refresh;
-pub mod session;
-pub mod storage;
-
-pub mod azure_cli;
-pub mod certificate;
-pub mod managed_identity;

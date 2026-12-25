@@ -287,73 +287,6 @@ fn normalize(value: &Value, depth: usize) -> Result<SchemaType> {
     Ok(result)
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-    #[test]
-    fn microsoft_extensions_and_constraints_are_retained() {
-        let value = json!({"type":"string","format":"uuid","nullable":true,"enum":["a"],"x-ms-enum":{"name":"Id"},"maxLength":32});
-        let schema = CanonicalSchema::normalize(&value).unwrap();
-        assert_eq!(schema.original, value);
-        assert!(matches!(schema.schema_type, SchemaType::Nullable { .. }));
-    }
-    #[test]
-    fn maps_arrays_required_and_references() {
-        let schema = CanonicalSchema::normalize(&json!({"type":"object","required":["items"],"properties":{"items":{"type":"array","items":{"$ref":"#/components/schemas/Item"}}},"additionalProperties":{"type":"integer"}})).unwrap();
-        let SchemaType::Object {
-            properties,
-            additional,
-        } = schema.schema_type
-        else {
-            panic!()
-        };
-        assert!(properties["items"].required);
-        assert!(matches!(*additional, SchemaType::Integer { .. }));
-        let SchemaType::Array { items } = &properties["items"].schema else {
-            panic!()
-        };
-        assert!(matches!(**items, SchemaType::Reference { .. }));
-    }
-    #[test]
-    fn discriminated_union_and_reference_siblings() {
-        let schema = CanonicalSchema::normalize(&json!({"oneOf":[{"$ref":"#/A"},{"$ref":"#/B"}],"discriminator":{"propertyName":"kind","mapping":{"a":"#/A"}}})).unwrap();
-        let SchemaType::Union {
-            exclusive,
-            discriminator,
-            ..
-        } = schema.schema_type
-        else {
-            panic!()
-        };
-        assert!(exclusive);
-        assert_eq!(discriminator.unwrap().mapping["a"], "#/A");
-        assert!(matches!(
-            CanonicalSchema::normalize(&json!({"$ref":"#/A","type":"object"}))
-                .unwrap()
-                .schema_type,
-            SchemaType::Intersection { .. }
-        ));
-    }
-    #[test]
-    fn json_schema_null_union_and_boolean_schemas() {
-        assert!(matches!(
-            CanonicalSchema::normalize(&json!({"type":["string","null"]}))
-                .unwrap()
-                .schema_type,
-            SchemaType::Union { .. }
-        ));
-        assert_eq!(
-            CanonicalSchema::normalize(&json!(false))
-                .unwrap()
-                .schema_type,
-            SchemaType::Never
-        );
-        assert!(CanonicalSchema::normalize(&json!({"type":"unknown"})).is_err());
-        assert!(CanonicalSchema::normalize(&json!({"oneOf":[]})).is_err());
-    }
-}
-
 /// Compile and validate local JSON Schema without network or filesystem resolvers.
 /// OpenAPI dialect adaptation must run before this for nullable/exclusive keywords.
 pub fn validate_json_schema(schema: &Value, instance: &Value) -> Result<()> {
@@ -408,44 +341,6 @@ fn bounded_pointer(pointer: &str) -> String {
         .take(256)
         .collect()
 }
-#[cfg(test)]
-mod validation_tests {
-    use super::*;
-    use serde_json::json;
-    #[test]
-    fn constraints_and_local_references_are_enforced() {
-        let schema = json!({"type":"object","required":["count","id"],"additionalProperties":false,"properties":{"count":{"type":"integer","minimum":1,"maximum":10},"id":{"$ref":"#/$defs/id"}},"$defs":{"id":{"type":"string","format":"uuid"}}});
-        assert!(
-            validate_json_schema(
-                &schema,
-                &json!({"count":2,"id":"550e8400-e29b-41d4-a716-446655440000"})
-            )
-            .is_ok()
-        );
-        for value in [
-            json!({"count":0,"id":"bad"}),
-            json!({"count":2}),
-            json!({"count":2,"id":"sensitive"}),
-            json!({"count":"2","id":"bad"}),
-        ] {
-            let error = validate_json_schema(&schema, &value)
-                .unwrap_err()
-                .to_string();
-            assert_eq!(error, "input_schema_violation");
-            assert!(!error.contains("sensitive"));
-        }
-    }
-    #[test]
-    fn external_references_are_not_fetched() {
-        for reference in [
-            "https://example.invalid/schema",
-            "file:///tmp/credential.json",
-        ] {
-            assert!(validate_json_schema(&json!({"$ref":reference}), &json!({})).is_err());
-        }
-    }
-}
-
 /// Translate Swagger 2/OpenAPI 3.0 schema keywords to JSON Schema 2020-12.
 /// Only schema-bearing keywords are traversed; examples/defaults remain literal data.
 pub fn adapt_openapi_schema(schema: &Value) -> Result<Value> {
@@ -528,6 +423,144 @@ pub fn adapt_openapi_schema(schema: &Value) -> Result<Value> {
 pub fn validate_openapi_schema(schema: &Value, instance: &Value) -> Result<()> {
     validate_json_schema(&adapt_openapi_schema(schema)?, instance)
 }
+/// Bind an operation schema to retained OpenAPI definitions without inlining cycles.
+pub fn validate_with_definitions(
+    schema: &Value,
+    definitions: &Value,
+    instance: &Value,
+) -> Result<()> {
+    let mut document = serde_json::json!({"allOf":[adapt_openapi_schema(schema)?]});
+    if let Some(schemas) = definitions.get("definitions").filter(|v| !v.is_null()) {
+        let map = schemas
+            .as_object()
+            .ok_or_else(|| anyhow::anyhow!("invalid definitions"))?;
+        let converted = map
+            .iter()
+            .map(|(name, value)| Ok((name.clone(), adapt_openapi_schema(value)?)))
+            .collect::<Result<serde_json::Map<String, Value>>>()?;
+        document["definitions"] = Value::Object(converted);
+    }
+    if let Some(schemas) = definitions
+        .pointer("/components/schemas")
+        .filter(|v| !v.is_null())
+    {
+        let map = schemas
+            .as_object()
+            .ok_or_else(|| anyhow::anyhow!("invalid components schemas"))?;
+        let converted = map
+            .iter()
+            .map(|(name, value)| Ok((name.clone(), adapt_openapi_schema(value)?)))
+            .collect::<Result<serde_json::Map<String, Value>>>()?;
+        document["components"] = serde_json::json!({"schemas":converted});
+    }
+    validate_json_schema(&document, instance)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn microsoft_extensions_and_constraints_are_retained() {
+        let value = json!({"type":"string","format":"uuid","nullable":true,"enum":["a"],"x-ms-enum":{"name":"Id"},"maxLength":32});
+        let schema = CanonicalSchema::normalize(&value).unwrap();
+        assert_eq!(schema.original, value);
+        assert!(matches!(schema.schema_type, SchemaType::Nullable { .. }));
+    }
+    #[test]
+    fn maps_arrays_required_and_references() {
+        let schema = CanonicalSchema::normalize(&json!({"type":"object","required":["items"],"properties":{"items":{"type":"array","items":{"$ref":"#/components/schemas/Item"}}},"additionalProperties":{"type":"integer"}})).unwrap();
+        let SchemaType::Object {
+            properties,
+            additional,
+        } = schema.schema_type
+        else {
+            panic!()
+        };
+        assert!(properties["items"].required);
+        assert!(matches!(*additional, SchemaType::Integer { .. }));
+        let SchemaType::Array { items } = &properties["items"].schema else {
+            panic!()
+        };
+        assert!(matches!(**items, SchemaType::Reference { .. }));
+    }
+    #[test]
+    fn discriminated_union_and_reference_siblings() {
+        let schema = CanonicalSchema::normalize(&json!({"oneOf":[{"$ref":"#/A"},{"$ref":"#/B"}],"discriminator":{"propertyName":"kind","mapping":{"a":"#/A"}}})).unwrap();
+        let SchemaType::Union {
+            exclusive,
+            discriminator,
+            ..
+        } = schema.schema_type
+        else {
+            panic!()
+        };
+        assert!(exclusive);
+        assert_eq!(discriminator.unwrap().mapping["a"], "#/A");
+        assert!(matches!(
+            CanonicalSchema::normalize(&json!({"$ref":"#/A","type":"object"}))
+                .unwrap()
+                .schema_type,
+            SchemaType::Intersection { .. }
+        ));
+    }
+    #[test]
+    fn json_schema_null_union_and_boolean_schemas() {
+        assert!(matches!(
+            CanonicalSchema::normalize(&json!({"type":["string","null"]}))
+                .unwrap()
+                .schema_type,
+            SchemaType::Union { .. }
+        ));
+        assert_eq!(
+            CanonicalSchema::normalize(&json!(false))
+                .unwrap()
+                .schema_type,
+            SchemaType::Never
+        );
+        assert!(CanonicalSchema::normalize(&json!({"type":"unknown"})).is_err());
+        assert!(CanonicalSchema::normalize(&json!({"oneOf":[]})).is_err());
+    }
+}
+
+#[cfg(test)]
+mod validation_tests {
+    use super::*;
+    use serde_json::json;
+    #[test]
+    fn constraints_and_local_references_are_enforced() {
+        let schema = json!({"type":"object","required":["count","id"],"additionalProperties":false,"properties":{"count":{"type":"integer","minimum":1,"maximum":10},"id":{"$ref":"#/$defs/id"}},"$defs":{"id":{"type":"string","format":"uuid"}}});
+        assert!(
+            validate_json_schema(
+                &schema,
+                &json!({"count":2,"id":"550e8400-e29b-41d4-a716-446655440000"})
+            )
+            .is_ok()
+        );
+        for value in [
+            json!({"count":0,"id":"bad"}),
+            json!({"count":2}),
+            json!({"count":2,"id":"sensitive"}),
+            json!({"count":"2","id":"bad"}),
+        ] {
+            let error = validate_json_schema(&schema, &value)
+                .unwrap_err()
+                .to_string();
+            assert_eq!(error, "input_schema_violation");
+            assert!(!error.contains("sensitive"));
+        }
+    }
+    #[test]
+    fn external_references_are_not_fetched() {
+        for reference in [
+            "https://example.invalid/schema",
+            "file:///tmp/credential.json",
+        ] {
+            assert!(validate_json_schema(&json!({"$ref":reference}), &json!({})).is_err());
+        }
+    }
+}
+
 #[cfg(test)]
 mod dialect_tests {
     use super::*;
@@ -562,38 +595,6 @@ mod dialect_tests {
     }
 }
 
-/// Bind an operation schema to retained OpenAPI definitions without inlining cycles.
-pub fn validate_with_definitions(
-    schema: &Value,
-    definitions: &Value,
-    instance: &Value,
-) -> Result<()> {
-    let mut document = serde_json::json!({"allOf":[adapt_openapi_schema(schema)?]});
-    if let Some(schemas) = definitions.get("definitions").filter(|v| !v.is_null()) {
-        let map = schemas
-            .as_object()
-            .ok_or_else(|| anyhow::anyhow!("invalid definitions"))?;
-        let converted = map
-            .iter()
-            .map(|(name, value)| Ok((name.clone(), adapt_openapi_schema(value)?)))
-            .collect::<Result<serde_json::Map<String, Value>>>()?;
-        document["definitions"] = Value::Object(converted);
-    }
-    if let Some(schemas) = definitions
-        .pointer("/components/schemas")
-        .filter(|v| !v.is_null())
-    {
-        let map = schemas
-            .as_object()
-            .ok_or_else(|| anyhow::anyhow!("invalid components schemas"))?;
-        let converted = map
-            .iter()
-            .map(|(name, value)| Ok((name.clone(), adapt_openapi_schema(value)?)))
-            .collect::<Result<serde_json::Map<String, Value>>>()?;
-        document["components"] = serde_json::json!({"schemas":converted});
-    }
-    validate_json_schema(&document, instance)
-}
 #[cfg(test)]
 mod definition_tests {
     use super::*;
