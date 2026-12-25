@@ -284,6 +284,9 @@ pub fn body_continuation(
             .ends_with("/providers/microsoft.resourcegraph/resources"))
     .then_some(("/options/$skipToken", "/$skipToken", "/data"))
 }
+pub mod cloud;
+pub mod endpoint;
+
 #[cfg(test)]
 mod media_tests {
     #[test]
@@ -309,6 +312,7 @@ mod media_tests {
         }
     }
 }
+
 #[cfg(test)]
 mod tests {
     #[test]
@@ -323,6 +327,3 @@ mod tests {
         );
     }
 }
-
-pub mod cloud;
-pub mod endpoint;

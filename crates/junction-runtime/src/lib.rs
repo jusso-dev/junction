@@ -315,121 +315,6 @@ fn validate_body(
     }
     Ok(())
 }
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use serde_json::json;
-    pub(super) fn operation() -> JunctionOperation {
-        serde_json::from_value(json!({"id":"graph.users.get","product":"graph","service":"users","resource":"users","operation":"get","description":"","method":"GET","base_url":"https://graph.microsoft.com/v1.0","path":"/users/{id}","api_version":"v1.0","parameters":[{"name":"id","location":"path","required":true,"schema":{"type":"string"}},{"name":"$select","location":"query","required":false,"schema":{"type":"string"}}],"request_body":null,"responses":{},"security":[],"risk":"read_only","preview":false,"source":{"id":"official","upstream":"official","operation_id":"Users_Get"}})).unwrap()
-    }
-    #[test]
-    fn json_patch_bodies_declare_their_media_type() {
-        let mut patch = operation();
-        patch.method = "PATCH".into();
-        patch.risk = junction_core::OperationRisk::Write;
-        patch.request_body = Some(
-            json!({"required":true,"content":{"application/json-patch+json":{
-                "schema":{"type":"array","items":{"type":"object"}}
-            }}}),
-        );
-        let policy = Policy::parse("[agent]\nmode='safe-write'").unwrap();
-        let input =
-            json!({"parameters":{"id":"a"},"body":[{"op":"replace","path":"/name","value":"x"}]});
-        let request = prepare(
-            &patch,
-            &input,
-            "a",
-            "https://graph.microsoft.com/v1.0",
-            &policy,
-        )
-        .unwrap();
-        assert_eq!(
-            request.headers["content-type"],
-            "application/json-patch+json"
-        );
-        // Schema validation uses the declared JSON Patch media type.
-        assert!(
-            prepare(
-                &patch,
-                &json!({"parameters":{"id":"a"},"body":{}}),
-                "a",
-                "https://graph.microsoft.com/v1.0",
-                &policy
-            )
-            .is_err()
-        );
-        let mut plain = patch;
-        plain.request_body = Some(
-            json!({"required":true,"content":{"application/json":{"schema":{"type":"array"}}}}),
-        );
-        let request = prepare(
-            &plain,
-            &input,
-            "a",
-            "https://graph.microsoft.com/v1.0",
-            &policy,
-        )
-        .unwrap();
-        assert!(request.headers.get("content-type").is_none());
-    }
-    #[test]
-    fn path_and_odata_values_are_encoded() {
-        let request = prepare(
-            &operation(),
-            &json!({"parameters":{"id":"a/b","$select":"displayName,id"}}),
-            "a",
-            "https://graph.microsoft.com/v1.0",
-            &Policy::default(),
-        )
-        .unwrap();
-        assert_eq!(request.url.path(), "/v1.0/users/a%2Fb");
-        assert_eq!(
-            request.url.query_pairs().next().unwrap(),
-            ("$select".into(), "displayName,id".into())
-        );
-    }
-    #[test]
-    fn declared_headers_and_query_arrays_are_planned_without_injection() {
-        let mut op = operation();
-        op.parameters[1].schema = json!({"type":"array","items":{"type":"string"}});
-        op.parameters[1].serialization.explode = Some(false);
-        op.parameters.push(serde_json::from_value(json!({"name":"ConsistencyLevel","location":"header","required":true,"schema":{"type":"string","enum":["eventual"]}})).unwrap());
-        let request = prepare(&op, &json!({"parameters":{"id":"a","$select":["a,b","c&x=1"],"ConsistencyLevel":"eventual"}}), "a", "https://graph.microsoft.com/v1.0", &Policy::default()).unwrap();
-        assert_eq!(request.url.query(), Some("%24select=a%2Cb,c%26x%3D1"));
-        assert_eq!(request.headers["consistencylevel"], "eventual");
-        op.parameters[1].schema = json!({"type":"object"});
-        op.parameters[1].serialization.explode = Some(true);
-        assert!(prepare(&op, &json!({"parameters":{"id":"a","$select":{"api-version":"beta"},"ConsistencyLevel":"eventual"}}), "a", "https://graph.microsoft.com/v1.0", &Policy::default()).is_err());
-    }
-    #[test]
-    fn rejects_policy_bypass_and_invalid_inputs() {
-        let mut op = operation();
-        op.risk = junction_core::OperationRisk::Destructive;
-        assert_eq!(
-            prepare(
-                &op,
-                &json!({}),
-                "a",
-                "https://example.com",
-                &Policy::default()
-            )
-            .err()
-            .unwrap()
-            .to_string(),
-            "policy_rejected"
-        );
-        op = operation();
-        for input in [
-            json!({}),
-            json!({"parameters":{"id":".."}}),
-            json!({"parameters":{"id":"a","unknown":1}}),
-            json!({"parameters":{"id":"a"},"approved":true}),
-        ] {
-            assert!(prepare(&op, &input, "a", "https://example.com", &Policy::default()).is_err());
-        }
-    }
-}
-
 /// Trusted caller configuration, kept outside the operation input envelope.
 #[derive(Clone, Copy)]
 pub struct ExecutionContext<'a> {
@@ -1084,6 +969,185 @@ fn page_request<'a>(
         None => (operation, "GET", None),
     }
 }
+pub mod pagination;
+
+/// Result of request-body paging; `next_token` resumes the next page.
+pub struct BodyPages {
+    pub items: Vec<Value>,
+    pub pages: usize,
+    pub next_token: Option<String>,
+}
+/// Create intermediate objects along a JSON pointer and set its value.
+fn set_pointer(target: &mut Value, pointer: &str, value: Value) -> Result<()> {
+    let mut current = target;
+    let parts: Vec<String> = pointer
+        .split('/')
+        .skip(1)
+        .map(|part| part.replace("~1", "/").replace("~0", "~"))
+        .collect();
+    for (index, part) in parts.iter().enumerate() {
+        let object = current
+            .as_object_mut()
+            .ok_or_else(|| anyhow::anyhow!("continuation field is not an object"))?;
+        if index + 1 == parts.len() {
+            object.insert(part.clone(), value);
+            return Ok(());
+        }
+        current = object
+            .entry(part.clone())
+            .or_insert_with(|| serde_json::json!({}));
+    }
+    bail!("invalid continuation pointer")
+}
+/// Bounded retrieval settings, independent of API parameters.
+#[derive(Clone, serde::Deserialize, serde::Serialize)]
+#[serde(default, deny_unknown_fields)]
+pub struct PageOptions {
+    pub max_items: usize,
+    pub max_pages: usize,
+    pub api_version: Option<String>,
+    pub allow_preview: bool,
+}
+impl Default for PageOptions {
+    fn default() -> Self {
+        Self {
+            max_items: 100,
+            max_pages: 5,
+            api_version: None,
+            allow_preview: false,
+        }
+    }
+}
+fn validate_credential(context: ExecutionContext<'_>) -> Result<()> {
+    let metadata = context.token.metadata();
+    if !metadata.tenant.eq_ignore_ascii_case(context.tenant)
+        || metadata.audience != context.audience
+    {
+        bail!("credential_context_mismatch");
+    }
+    if metadata.expires_at <= std::time::SystemTime::now() + std::time::Duration::from_secs(60) {
+        bail!("credential_expired");
+    }
+    Ok(())
+}
+
+pub mod batch;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+    pub(super) fn operation() -> JunctionOperation {
+        serde_json::from_value(json!({"id":"graph.users.get","product":"graph","service":"users","resource":"users","operation":"get","description":"","method":"GET","base_url":"https://graph.microsoft.com/v1.0","path":"/users/{id}","api_version":"v1.0","parameters":[{"name":"id","location":"path","required":true,"schema":{"type":"string"}},{"name":"$select","location":"query","required":false,"schema":{"type":"string"}}],"request_body":null,"responses":{},"security":[],"risk":"read_only","preview":false,"source":{"id":"official","upstream":"official","operation_id":"Users_Get"}})).unwrap()
+    }
+    #[test]
+    fn json_patch_bodies_declare_their_media_type() {
+        let mut patch = operation();
+        patch.method = "PATCH".into();
+        patch.risk = junction_core::OperationRisk::Write;
+        patch.request_body = Some(
+            json!({"required":true,"content":{"application/json-patch+json":{
+                "schema":{"type":"array","items":{"type":"object"}}
+            }}}),
+        );
+        let policy = Policy::parse("[agent]\nmode='safe-write'").unwrap();
+        let input =
+            json!({"parameters":{"id":"a"},"body":[{"op":"replace","path":"/name","value":"x"}]});
+        let request = prepare(
+            &patch,
+            &input,
+            "a",
+            "https://graph.microsoft.com/v1.0",
+            &policy,
+        )
+        .unwrap();
+        assert_eq!(
+            request.headers["content-type"],
+            "application/json-patch+json"
+        );
+        // Schema validation uses the declared JSON Patch media type.
+        assert!(
+            prepare(
+                &patch,
+                &json!({"parameters":{"id":"a"},"body":{}}),
+                "a",
+                "https://graph.microsoft.com/v1.0",
+                &policy
+            )
+            .is_err()
+        );
+        let mut plain = patch;
+        plain.request_body = Some(
+            json!({"required":true,"content":{"application/json":{"schema":{"type":"array"}}}}),
+        );
+        let request = prepare(
+            &plain,
+            &input,
+            "a",
+            "https://graph.microsoft.com/v1.0",
+            &policy,
+        )
+        .unwrap();
+        assert!(request.headers.get("content-type").is_none());
+    }
+    #[test]
+    fn path_and_odata_values_are_encoded() {
+        let request = prepare(
+            &operation(),
+            &json!({"parameters":{"id":"a/b","$select":"displayName,id"}}),
+            "a",
+            "https://graph.microsoft.com/v1.0",
+            &Policy::default(),
+        )
+        .unwrap();
+        assert_eq!(request.url.path(), "/v1.0/users/a%2Fb");
+        assert_eq!(
+            request.url.query_pairs().next().unwrap(),
+            ("$select".into(), "displayName,id".into())
+        );
+    }
+    #[test]
+    fn declared_headers_and_query_arrays_are_planned_without_injection() {
+        let mut op = operation();
+        op.parameters[1].schema = json!({"type":"array","items":{"type":"string"}});
+        op.parameters[1].serialization.explode = Some(false);
+        op.parameters.push(serde_json::from_value(json!({"name":"ConsistencyLevel","location":"header","required":true,"schema":{"type":"string","enum":["eventual"]}})).unwrap());
+        let request = prepare(&op, &json!({"parameters":{"id":"a","$select":["a,b","c&x=1"],"ConsistencyLevel":"eventual"}}), "a", "https://graph.microsoft.com/v1.0", &Policy::default()).unwrap();
+        assert_eq!(request.url.query(), Some("%24select=a%2Cb,c%26x%3D1"));
+        assert_eq!(request.headers["consistencylevel"], "eventual");
+        op.parameters[1].schema = json!({"type":"object"});
+        op.parameters[1].serialization.explode = Some(true);
+        assert!(prepare(&op, &json!({"parameters":{"id":"a","$select":{"api-version":"beta"},"ConsistencyLevel":"eventual"}}), "a", "https://graph.microsoft.com/v1.0", &Policy::default()).is_err());
+    }
+    #[test]
+    fn rejects_policy_bypass_and_invalid_inputs() {
+        let mut op = operation();
+        op.risk = junction_core::OperationRisk::Destructive;
+        assert_eq!(
+            prepare(
+                &op,
+                &json!({}),
+                "a",
+                "https://example.com",
+                &Policy::default()
+            )
+            .err()
+            .unwrap()
+            .to_string(),
+            "policy_rejected"
+        );
+        op = operation();
+        for input in [
+            json!({}),
+            json!({"parameters":{"id":".."}}),
+            json!({"parameters":{"id":"a","unknown":1}}),
+            json!({"parameters":{"id":"a"},"approved":true}),
+        ] {
+            assert!(prepare(&op, &input, "a", "https://example.com", &Policy::default()).is_err());
+        }
+    }
+}
+
 #[cfg(test)]
 mod executor_tests {
     use super::*;
@@ -1924,67 +1988,3 @@ mod executor_tests {
         );
     }
 }
-
-pub mod pagination;
-
-/// Result of request-body paging; `next_token` resumes the next page.
-pub struct BodyPages {
-    pub items: Vec<Value>,
-    pub pages: usize,
-    pub next_token: Option<String>,
-}
-/// Create intermediate objects along a JSON pointer and set its value.
-fn set_pointer(target: &mut Value, pointer: &str, value: Value) -> Result<()> {
-    let mut current = target;
-    let parts: Vec<String> = pointer
-        .split('/')
-        .skip(1)
-        .map(|part| part.replace("~1", "/").replace("~0", "~"))
-        .collect();
-    for (index, part) in parts.iter().enumerate() {
-        let object = current
-            .as_object_mut()
-            .ok_or_else(|| anyhow::anyhow!("continuation field is not an object"))?;
-        if index + 1 == parts.len() {
-            object.insert(part.clone(), value);
-            return Ok(());
-        }
-        current = object
-            .entry(part.clone())
-            .or_insert_with(|| serde_json::json!({}));
-    }
-    bail!("invalid continuation pointer")
-}
-/// Bounded retrieval settings, independent of API parameters.
-#[derive(Clone, serde::Deserialize, serde::Serialize)]
-#[serde(default, deny_unknown_fields)]
-pub struct PageOptions {
-    pub max_items: usize,
-    pub max_pages: usize,
-    pub api_version: Option<String>,
-    pub allow_preview: bool,
-}
-impl Default for PageOptions {
-    fn default() -> Self {
-        Self {
-            max_items: 100,
-            max_pages: 5,
-            api_version: None,
-            allow_preview: false,
-        }
-    }
-}
-fn validate_credential(context: ExecutionContext<'_>) -> Result<()> {
-    let metadata = context.token.metadata();
-    if !metadata.tenant.eq_ignore_ascii_case(context.tenant)
-        || metadata.audience != context.audience
-    {
-        bail!("credential_context_mismatch");
-    }
-    if metadata.expires_at <= std::time::SystemTime::now() + std::time::Duration::from_secs(60) {
-        bail!("credential_expired");
-    }
-    Ok(())
-}
-
-pub mod batch;

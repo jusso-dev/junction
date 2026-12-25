@@ -390,87 +390,6 @@ pub fn destination_id(kind: &str, target: &str) -> String {
     format!("{kind}-{}", &sha256_hex(target.as_bytes())[..16])
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use junction_watch::clock::Instant;
-
-    fn audit(op: &str, result: &str) -> ArchiveRecord {
-        let raw = json!({"id": op, "activityDateTime": "2026-11-01T10:00:00Z", "activityDisplayName": op,
-                         "result": result, "initiatedBy": {"user": {"userPrincipalName": "admin@example.test"}}});
-        let e = junction_watch::graph::normalise(
-            "11111111-1111-4111-8111-111111111111",
-            "graph:directoryAudits",
-            &raw,
-            Instant::parse("2026-11-02T00:00:00Z").unwrap(),
-        )
-        .unwrap();
-        ArchiveRecord::from_event(&e, &raw, None)
-    }
-
-    #[test]
-    fn selector_is_narrow() {
-        assert_eq!(
-            select(&audit("Add member to role", "success"), &[])
-                .unwrap()
-                .id,
-            "role-assignment-added"
-        );
-        assert!(
-            select(&audit("Add member to role", "failure"), &[]).is_none(),
-            "failed writes are not forwarded"
-        );
-        assert!(
-            select(&audit("Update user", "success"), &[]).is_none(),
-            "ordinary changes stay in the archive"
-        );
-        assert!(
-            select(
-                &audit("Add member to role", "success"),
-                &["app-consent-granted".into()]
-            )
-            .is_none()
-        );
-        assert!(validate_only(&["everything".into()]).is_err());
-        for rule in SELECTOR {
-            assert!(
-                !rule.why.is_empty() && !rule.sources.is_empty(),
-                "{}",
-                rule.id
-            );
-        }
-    }
-
-    #[test]
-    fn rows_and_envelopes_carry_no_direct_identifiers() {
-        let r = audit("Consent to application", "success");
-        let rule = select(&r, &[]).unwrap();
-        for v in [sentinel_row(&r, rule), bower_event(&r, rule, "production")] {
-            let text = v.to_string();
-            assert!(!text.contains("admin@example.test"), "{text}");
-            assert!(!text.contains("\"raw\""), "{text}");
-        }
-        let e = bower_event(&r, rule, "production");
-        assert_eq!(e["eventType"], "m365_app_consent_granted");
-        assert_eq!(e["eventResult"], "success");
-    }
-
-    #[test]
-    fn bower_endpoint_is_validated() {
-        // SAFETY: tests in this module run single-threaded with respect to this env var.
-        unsafe { std::env::remove_var(BOWER_TOKEN_ENV) };
-        assert!(
-            LiveBower::new("http://collector.example:4319").is_err(),
-            "plain http off loopback"
-        );
-        assert!(LiveBower::new("https://user:pw@collector.example").is_err());
-        assert!(
-            LiveBower::new("https://collector.example").is_err(),
-            "token required"
-        );
-    }
-}
-
 // ---------------------------------------------------------------------------
 // One forward pass
 
@@ -622,4 +541,85 @@ pub async fn forward(
         checkpoint.save()?;
     }
     Ok(summary)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use junction_watch::clock::Instant;
+
+    fn audit(op: &str, result: &str) -> ArchiveRecord {
+        let raw = json!({"id": op, "activityDateTime": "2026-11-01T10:00:00Z", "activityDisplayName": op,
+                         "result": result, "initiatedBy": {"user": {"userPrincipalName": "admin@example.test"}}});
+        let e = junction_watch::graph::normalise(
+            "11111111-1111-4111-8111-111111111111",
+            "graph:directoryAudits",
+            &raw,
+            Instant::parse("2026-11-02T00:00:00Z").unwrap(),
+        )
+        .unwrap();
+        ArchiveRecord::from_event(&e, &raw, None)
+    }
+
+    #[test]
+    fn selector_is_narrow() {
+        assert_eq!(
+            select(&audit("Add member to role", "success"), &[])
+                .unwrap()
+                .id,
+            "role-assignment-added"
+        );
+        assert!(
+            select(&audit("Add member to role", "failure"), &[]).is_none(),
+            "failed writes are not forwarded"
+        );
+        assert!(
+            select(&audit("Update user", "success"), &[]).is_none(),
+            "ordinary changes stay in the archive"
+        );
+        assert!(
+            select(
+                &audit("Add member to role", "success"),
+                &["app-consent-granted".into()]
+            )
+            .is_none()
+        );
+        assert!(validate_only(&["everything".into()]).is_err());
+        for rule in SELECTOR {
+            assert!(
+                !rule.why.is_empty() && !rule.sources.is_empty(),
+                "{}",
+                rule.id
+            );
+        }
+    }
+
+    #[test]
+    fn rows_and_envelopes_carry_no_direct_identifiers() {
+        let r = audit("Consent to application", "success");
+        let rule = select(&r, &[]).unwrap();
+        for v in [sentinel_row(&r, rule), bower_event(&r, rule, "production")] {
+            let text = v.to_string();
+            assert!(!text.contains("admin@example.test"), "{text}");
+            assert!(!text.contains("\"raw\""), "{text}");
+        }
+        let e = bower_event(&r, rule, "production");
+        assert_eq!(e["eventType"], "m365_app_consent_granted");
+        assert_eq!(e["eventResult"], "success");
+    }
+
+    #[test]
+    fn bower_endpoint_is_validated() {
+        // SAFETY: tests in this module run single-threaded with respect to this env var.
+        unsafe { std::env::remove_var(BOWER_TOKEN_ENV) };
+        assert!(
+            LiveBower::new("http://collector.example:4319").is_err(),
+            "plain http off loopback"
+        );
+        assert!(LiveBower::new("https://user:pw@collector.example").is_err());
+        assert!(
+            LiveBower::new("https://collector.example").is_err(),
+            "token required"
+        );
+    }
 }
