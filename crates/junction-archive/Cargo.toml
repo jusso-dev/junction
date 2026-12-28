@@ -26,11 +26,11 @@ toml = "1.1"
 sha2 = "0.11"
 ring = "0.17.14"
 flate2 = "1"
-quick-xml = "0.42"
+quick-xml = "0.43"
 httpdate = "1"
 zeroize = "1"
 getrandom = "0.4"
 
 [dev-dependencies]
 tempfile = "3"
-jsonschema = { version = "0.66", default-features = false }
+jsonschema = { version = "0.67", default-features = false }

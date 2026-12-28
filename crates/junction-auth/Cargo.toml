@@ -20,7 +20,10 @@ ring = "0.17.14"
 [target.'cfg(windows)'.dependencies]
 keyring = { version = "3", default-features = false, features = ["windows-native"] }
 [target.'cfg(target_os = "linux")'.dependencies]
-keyring = { version = "3", default-features = false, features = ["sync-secret-service", "crypto-rust", "vendored"] }
+keyring = { version = "3", default-features = false, features = ["sync-secret-service", "vendored"] }
+# Selects the crypto backend here rather than through keyring's `crypto-rust` feature, which also
+# locks the unused async backend (secret-service, zbus 4: RUSTSEC-2026-0724).
+dbus-secret-service = { version = "4", default-features = false, features = ["crypto-rust"] }
 [target.'cfg(target_os = "macos")'.dependencies]
 security-framework = { version = "3.7", default-features = false }
 [dev-dependencies]
