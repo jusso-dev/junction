@@ -5,10 +5,10 @@
       "receipt": {
         "bytes": 22268,
         "path": "specification/common-types/resource-management/v2/types.json",
-        "revision": "fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e",
+        "revision": "d3bcbfaa6d922b52f8e7a49268b234e3930c628b",
         "sha256": "ccb3b6327aad7d108bdaffca3eefcd15737032ec655ca3f933300e828047d723",
         "source": "azure-monitor",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e/specification/common-types/resource-management/v2/types.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/d3bcbfaa6d922b52f8e7a49268b234e3930c628b/specification/common-types/resource-management/v2/types.json"
       },
       "status": "dependency"
     }
@@ -18,10 +18,10 @@
       "receipt": {
         "bytes": 20507,
         "path": "specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2026-01-01/activityLogAlerts_API.json",
-        "revision": "fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e",
+        "revision": "d3bcbfaa6d922b52f8e7a49268b234e3930c628b",
         "sha256": "3489bddb68543376494f0911bfc114dc6243a1801eb2b5b4255133864ffbd063",
         "source": "azure-monitor",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2026-01-01/activityLogAlerts_API.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/d3bcbfaa6d922b52f8e7a49268b234e3930c628b/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2026-01-01/activityLogAlerts_API.json"
       },
       "status": "imported"
     }
@@ -33,11 +33,11 @@
         "blob_sha": "23e2525d48f190e306ab55fa7111cb0a276d3c2c",
         "bytes": 20507,
         "path": "specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2026-01-01/activityLogAlerts_API.json",
-        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2026-01-01/activityLogAlerts_API.json"
+        "upstream": "https://raw.githubusercontent.com/Azure/azure-rest-api-specs/d3bcbfaa6d922b52f8e7a49268b234e3930c628b/specification/monitor/resource-manager/Microsoft.Insights/Insights/stable/2026-01-01/activityLogAlerts_API.json"
       }
     ],
-    "revision": "fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e",
+    "revision": "d3bcbfaa6d922b52f8e7a49268b234e3930c628b",
     "source": "azure-monitor",
-    "tree_sha": "fd8d35ac5f44a6102549eaa3f9f2a2c3f74b130e"
+    "tree_sha": "d3bcbfaa6d922b52f8e7a49268b234e3930c628b"
   }
 }
